@@ -15,7 +15,7 @@
 
 <div class="w-full">
     @if ($label !== 'none')
-        <label for="{{ $name }}" class="block mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+        <label for="{{ $name }}" class="block mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300">
             {{ $label }}
             @if ($required)
                 <span class="text-red-500">*</span>
@@ -28,7 +28,7 @@
             value="{{ old($name, $slot ?: $value) }}" placeholder="{{ $placeholder }}" {{ $required ? 'required' : '' }}
             {{ $attributes->merge([
                 'class' =>
-                    'peer block w-full px-4 py-2.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/50 focus:outline-none transition duration-300 ease-in-out',
+                    'peer block w-full px-3.5 py-2.5 text-sm bg-slate-50/70 dark:bg-slate-800/60 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-xl shadow-sm focus:bg-white dark:focus:bg-slate-900 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition duration-200 ease-in-out',
             ]) }} />
 
         {{-- Password Toggle --}}

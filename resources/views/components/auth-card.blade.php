@@ -3,7 +3,9 @@
     <!-- Left Side: Branding / Showcase (Hidden on mobile & tablet, visible on lg screens) -->
     <div class="hidden lg:flex lg:w-1/2 relative items-center justify-center overflow-hidden bg-slate-900">
         <!-- Abstract Premium Background Gradients -->
-        <div class="absolute inset-0 bg-gradient-to-br from-primary via-indigo-800 to-slate-900 opacity-95 z-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-800 via-emerald-950 to-slate-950 opacity-95 z-0"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl z-0"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-500/15 blur-3xl z-0"></div>
 
         <!-- Geometric Pattern Overlay for Texture -->
         <div class="absolute inset-0 z-0 opacity-10"
@@ -28,10 +30,21 @@
                 </h1>
             </a>
 
-            <p class="text-lg font-medium text-indigo-100/80 max-w-md mx-auto leading-relaxed drop-shadow-sm mt-4">
-                Empowering agricultural officers with real-time data for effective pest monitoring and management across
-                Sri Lanka.
+            <p class="text-base font-normal text-emerald-100/85 max-w-md mx-auto leading-relaxed drop-shadow-sm mt-4">
+                Empowering agricultural officers with real-time data for effective rice pest monitoring and management across Sri Lanka.
             </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-2.5 max-w-md">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-emerald-100 border border-white/15 backdrop-blur-sm">
+                    <i class="fas fa-satellite-dish text-emerald-400"></i> Real-time Surveillance
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-emerald-100 border border-white/15 backdrop-blur-sm">
+                    <i class="fas fa-bell text-emerald-400"></i> Risk Alerts
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-emerald-100 border border-white/15 backdrop-blur-sm">
+                    <i class="fas fa-chart-line text-emerald-400"></i> Seasonal Analytics
+                </span>
+            </div>
         </div>
     </div>
 

@@ -3,7 +3,6 @@ module.exports = {
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
-        './resources/views/**/*.blade.php',
         './resources/**/*.blade.php',
         './resources/**/*.js',
         './resources/**/*.vue',
@@ -11,25 +10,27 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
+                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             },
             colors: {
                 primary: {
-                    DEFAULT: 'var(--primary)',
-                    hover: 'var(--primary-hover)',
-                    light: 'var(--primary-light)',
+                    DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
+                    hover: 'rgb(var(--primary-hover) / <alpha-value>)',
+                    light: 'rgb(var(--primary-light) / <alpha-value>)',
                 },
-                secondary: 'var(--secondary)',
-                accent: 'var(--accent)',
+                secondary: 'rgb(var(--secondary) / <alpha-value>)',
+                accent: 'rgb(var(--accent) / <alpha-value>)',
+                background: 'rgb(var(--background) / <alpha-value>)',
+                card: 'rgb(var(--card) / <alpha-value>)',
                 surface: {
-                    light: 'var(--background)',
-                    DEFAULT: 'var(--surface)',
-                    dark: 'var(--card)',
+                    light: 'rgb(var(--background) / <alpha-value>)',
+                    DEFAULT: 'rgb(var(--surface) / <alpha-value>)',
+                    dark: 'rgb(var(--card) / <alpha-value>)',
                 },
-                success: 'var(--success)',
-                warning: 'var(--warning)',
-                danger: 'var(--danger)',
-                info: 'var(--info)',
+                success: 'rgb(var(--success) / <alpha-value>)',
+                warning: 'rgb(var(--warning) / <alpha-value>)',
+                danger: 'rgb(var(--danger) / <alpha-value>)',
+                info: 'rgb(var(--info) / <alpha-value>)',
             },
         },
     },

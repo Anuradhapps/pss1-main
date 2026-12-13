@@ -83,15 +83,15 @@
         @auth
             <!-- Desktop Sidebar (Full Height) -->
             <aside
-                class="hidden md:flex flex-col w-56 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300 z-40 flex-shrink-0">
+                class="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-colors duration-300 z-40 flex-shrink-0">
                 <!-- Sidebar Header (Logo) -->
-                <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+                <div class="h-16 flex items-center px-5 border-b border-slate-200/80 dark:border-slate-800 flex-shrink-0">
                     <a href="{{ route('dashboard') }}" class="block w-full">
                         <x-logo />
                     </a>
                 </div>
                 <!-- Navigation -->
-                <nav aria-label="Primary" class="flex-1 overflow-y-auto custom-scrollbar">
+                <nav aria-label="Primary" class="flex-1 overflow-y-auto px-3 py-4 custom-scrollbar">
                     @include('layouts.app.navigation')
                 </nav>
             </aside>
@@ -137,17 +137,28 @@
             @auth
                 <!-- Top Navbar (Right Side Only) -->
                 <header
-                    class="sticky top-0 z-30 flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-300 flex-shrink-0">
-                    <!-- Left side: Mobile Toggle & Mobile Logo -->
-                    <div class="flex items-center">
+                    class="sticky top-0 z-30 flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-300 flex-shrink-0">
+                    <!-- Left side: Mobile Toggle, Mobile Logo & Desktop Page Context -->
+                    <div class="flex items-center gap-3 min-w-0">
                         <button @click="sidebarOpen = !sidebarOpen" aria-label="Open menu" :aria-expanded="sidebarOpen"
-                            class="md:hidden text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 p-2 -ml-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            class="md:hidden text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 p-2 -ml-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                             <i class="fas fa-bars text-xl" aria-hidden="true"></i>
                         </button>
                         <!-- Mobile Logo in Header when Drawer is closed -->
-                        <a href="{{ route('dashboard') }}" class="md:hidden ml-2 block w-36">
+                        <a href="{{ route('dashboard') }}" class="md:hidden block w-36">
                             <x-logo />
                         </a>
+                        <!-- Desktop Current Page Indicator -->
+                        <div class="hidden md:flex items-center gap-2.5 min-w-0">
+                            <span class="h-2 w-2 rounded-full bg-primary flex-shrink-0"></span>
+                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
+                                @hasSection('title')
+                                    @yield('title')
+                                @else
+                                    National Pest Surveillance System
+                                @endif
+                            </span>
+                        </div>
                     </div>
 
                     <!-- Right side: Controls & Profile -->
@@ -229,7 +240,7 @@
             <main id="main-content" tabindex="-1"
                 class="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950 transition-colors duration-300 custom-scrollbar flex flex-col focus:outline-none">
                 <!-- Page Content -->
-                <div class="flex-1 w-full max-w-[1800px] mx-auto p-4 sm:p-0 lg:p-1">
+                <div class="flex-1 w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8">
                     {{ $slot ?? '' }}
                 </div>
 
