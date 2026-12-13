@@ -1,6 +1,7 @@
 @props([
     'route' => '',
     'icon' => '',
+    'badge' => null,
     'class' => '',
 ])
 
@@ -19,8 +20,18 @@
         $class,
     ])>
     @if ($icon)
-        <x-icon :name="$icon" size="md"
-            class="{{ $active ? 'text-white' : 'text-sidebar-muted group-hover:text-white transition-colors' }}" />
+        <span class="relative inline-flex items-center justify-center shrink-0">
+            <x-icon :name="$icon" size="md"
+                class="{{ $active ? 'text-white' : 'text-sidebar-muted group-hover:text-white transition-colors' }}" />
+            @if (is_numeric($badge) && (int) $badge > 0)
+                <span class="hidden [.npss-sidebar-collapsed_&]:block absolute -top-1 -right-1 w-2 h-2 rounded-full bg-danger"></span>
+            @endif
+        </span>
     @endif
-    <span class="sidebar-label truncate">{{ $slot }}</span>
+    <span class="sidebar-label truncate flex-1">{{ $slot }}</span>
+    @if (is_numeric($badge) && (int) $badge > 0)
+        <span class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full tabular-nums {{ $active ? 'bg-white/20 text-white' : 'bg-danger text-white' }}">
+            {{ (int) $badge > 99 ? '99+' : (int) $badge }}
+        </span>
+    @endif
 </a>

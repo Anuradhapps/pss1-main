@@ -28,6 +28,10 @@
                     Extension &amp; Training
                 </x-nav.link>
             @endif
+
+            <x-nav.link route="notifications.index" icon="bell" :badge="$unreadNotificationsCount ?? 0">
+                Notifications
+            </x-nav.link>
         </div>
     </div>
 

@@ -126,7 +126,7 @@
             @auth
                 <!-- Sticky Top Navigation Bar (64px height, Pure White surface) -->
                 <header
-                    class="sticky top-0 z-30 flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8 bg-surface/95 backdrop-blur-md border-b border-line shadow-ds-xs flex-shrink-0">
+                    class="sticky top-0 z-30 flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8 bg-surface border-b border-line shadow-ds-xs flex-shrink-0">
                     <!-- Left: Mobile Trigger, Mobile Logo & Desktop Page Context -->
                     <div class="flex items-center gap-3 min-w-0">
                         <button type="button" @click="sidebarOpen = !sidebarOpen" aria-label="Open menu"

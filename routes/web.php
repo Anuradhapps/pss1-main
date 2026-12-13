@@ -21,6 +21,7 @@ use App\Http\Controllers\{
 use App\Http\Livewire\{
     Admin\Dashboard,
     Admin\AuditTrails,
+    Admin\NotificationsCenter,
     Admin\SentEmails\SentEmails,
     Admin\SentEmails\SentEmailsBody,
     Admin\Settings\Settings,
@@ -73,6 +74,7 @@ Route::middleware(['guest'])->group(function () {
 Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware'])->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
     Route::get('/profile', EditUser::class)->name('profile.edit');
+    Route::get('/notifications', NotificationsCenter::class)->name('notifications.index');
 
     // Two-Factor Authentication
     Route::prefix('admin')->group(function () {
