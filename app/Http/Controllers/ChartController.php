@@ -14,17 +14,20 @@ use App\Models\Collector;
 use App\Models\district;
 use App\Models\Province;
 use App\Models\RiceSeason;
+use App\Services\Surveillance\PestRiskCalculator;
+use App\Services\Surveillance\RiceSeasonService;
 use Illuminate\Http\Request;
 
 class ChartController extends Controller
 {
-    protected $PestDataCollectController;
+    protected PestRiskCalculator $calculator;
     public $season;
-    public function __construct()
+
+    public function __construct(?RiceSeasonService $seasonService = null, ?PestRiskCalculator $calculator = null)
     {
-        $season = new RiceSeasonController;
-        $this->season = $season->getSeasson();
-        $this->PestDataCollectController = new PestDataCollectController();
+        $seasonService = $seasonService ?? app(RiceSeasonService::class);
+        $this->calculator = $calculator ?? app(PestRiskCalculator::class);
+        $this->season = $seasonService->resolveSeason();
     }
     public function index()
     {
@@ -54,6 +57,7 @@ class ChartController extends Controller
             'allDistricts' => $allDistricts,
             'dataHaveProvinces' => $dataHaveProvinces,
             'dataHaveDistricts' => $dataHaveDistricts,
+            'collectorCount' => Collector::count(),
         ]);
     }
 
@@ -117,7 +121,7 @@ class ChartController extends Controller
                 return redirect()->route('chart.index')->with('error', 'No data found');
             }
 
-            $pestData = $this->PestDataCollectController->avarageCalculate($ascCollectors);
+            $pestData = $this->calculator->averageByCollectors($ascCollectors);
             $pestData['as_center'] = $request->as_center;
             $pestData['season'] = $request->season;
 
@@ -134,7 +138,7 @@ class ChartController extends Controller
                 return redirect()->route('chart.index')->with('error', 'No data found');
             }
 
-            $pestData = $this->PestDataCollectController->avarageCalculate($districtCollectors);
+            $pestData = $this->calculator->averageByCollectors($districtCollectors);
             $pestData['district'] = $request->district;
             $pestData['season'] = $request->season;
 
@@ -151,7 +155,7 @@ class ChartController extends Controller
                 return redirect()->route('chart.index')->with('error', 'No data found');
             }
 
-            $pestData = $this->PestDataCollectController->avarageCalculate($provinceCollectors);
+            $pestData = $this->calculator->averageByCollectors($provinceCollectors);
             $pestData['province'] = $request->province;
             $pestData['season'] = $request->season;
 
@@ -167,7 +171,7 @@ class ChartController extends Controller
                 return redirect()->route('chart.index')->with('error', 'No data found');
             }
 
-            $pestData = $this->PestDataCollectController->avarageCalculate($seasonCollectors);
+            $pestData = $this->calculator->averageByCollectors($seasonCollectors);
             $pestData['season'] = $request->season;
 
             return view('chart.showSeason', [
@@ -204,7 +208,7 @@ class ChartController extends Controller
                 if (!$collectors->count() == 0) {
 
                     $collectorCount += $collectors->count();
-                    $pestData = $this->PestDataCollectController->avarageCalculate($collectors);
+                    $pestData = $this->calculator->averageByCollectors($collectors);
                     $result['pestNames'] = array_keys($pestData['pests']);
 
                     $pestCodes = array_values($pestData['pests']);
@@ -249,7 +253,7 @@ class ChartController extends Controller
                 if (!$collectors->count() == 0) {
 
                     $collectorCount += $collectors->count();
-                    $pestData = $this->PestDataCollectController->avarageCalculate($collectors);
+                    $pestData = $this->calculator->averageByCollectors($collectors);
                     $result['pestNames'] = array_keys($pestData['pests']);
                     $pestCodes = array_values($pestData['pests']);
                     array_push($result['data'], ['seasonName' => $season->name, 'pestCodes' => $pestCodes, 'collectorCount' => $collectors->count()]);
@@ -291,7 +295,7 @@ class ChartController extends Controller
                     ->get();
                 if (!$collectors->count() == 0) {
                     $collectorCount += $collectors->count();
-                    $pestData = $this->PestDataCollectController->avarageCalculate($collectors);
+                    $pestData = $this->calculator->averageByCollectors($collectors);
                     $result['pestNames'] = array_keys($pestData['pests']);
                     $pestCodes = array_values($pestData['pests']);
                     array_push($result['data'], ['seasonName' => $season->name, 'pestCodes' => $pestCodes, 'collectorCount' => $collectors->count()]);

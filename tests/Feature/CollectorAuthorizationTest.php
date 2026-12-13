@@ -1,6 +1,12 @@
 <?php
 
+use App\Models\AiRange;
+use App\Models\As_center;
 use App\Models\Collector;
+use App\Models\district;
+use App\Models\Province;
+use App\Models\Region;
+use App\Models\RiceSeason;
 use App\Models\Roles\Role;
 use App\Models\Roles\RoleUser;
 use App\Models\User;
@@ -9,6 +15,16 @@ beforeEach(function () {
     Role::query()->delete();
     User::query()->delete();
     Collector::query()->delete();
+
+    Region::firstOrCreate(['id' => 1], ['name' => 'Provincial']);
+    $province = Province::firstOrCreate(['id' => 1], ['name' => 'Central']);
+    $dist = district::firstOrCreate(['id' => 1], ['name' => 'Kandy', 'province_id' => $province->id]);
+    $asc = As_center::firstOrCreate(['id' => 1], ['name' => 'Peradeniya', 'district_id' => $dist->id]);
+    AiRange::firstOrCreate(['id' => 1], ['name' => 'Range 1', 'as_center_id' => $asc->id]);
+    RiceSeason::firstOrCreate(
+        ['id' => 2025],
+        ['name' => '2025 Yala', 'start_date' => '2025-03-01', 'end_date' => '2025-09-30']
+    );
 });
 
 function attachRole(User $user, string $roleName): void

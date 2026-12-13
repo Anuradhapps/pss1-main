@@ -59,6 +59,7 @@ class LocationManager extends Component
 
     public function mount()
     {
+        abort_unless(is_admin(), 403);
         $this->loadProvinces();
     }
 
@@ -95,6 +96,7 @@ class LocationManager extends Component
 
     public function addProvince()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -124,6 +126,7 @@ class LocationManager extends Component
 
     public function updateProvince()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -146,6 +149,7 @@ class LocationManager extends Component
 
     public function deleteProvince($id)
     {
+        abort_unless(is_admin(), 403);
         $province = Province::find($id);
         $name = $province?->name;
         $province?->delete();
@@ -217,6 +221,7 @@ class LocationManager extends Component
 
     public function addDistrict()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -254,6 +259,7 @@ class LocationManager extends Component
 
     public function updateDistrict()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -278,6 +284,7 @@ class LocationManager extends Component
 
     public function deleteDistrict($id)
     {
+        abort_unless(is_admin(), 403);
         $district = district::find($id);
         $name = $district?->name;
         $district?->delete();
@@ -348,6 +355,7 @@ class LocationManager extends Component
 
     public function addAsCenter()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -385,6 +393,7 @@ class LocationManager extends Component
 
     public function updateAsCenter()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -409,6 +418,7 @@ class LocationManager extends Component
 
     public function deleteAsCenter($id)
     {
+        abort_unless(is_admin(), 403);
         $asCenter = As_center::find($id);
         $name = $asCenter?->name;
         $asCenter?->delete();
@@ -464,6 +474,7 @@ class LocationManager extends Component
 
     public function addAiRange()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -501,6 +512,7 @@ class LocationManager extends Component
 
     public function updateAiRange()
     {
+        abort_unless(is_admin(), 403);
         $this->resetErrorBag();
 
         $this->validate([
@@ -525,6 +537,7 @@ class LocationManager extends Component
 
     public function deleteAiRange($id)
     {
+        abort_unless(is_admin(), 403);
         $aiRange = AiRange::find($id);
         $name = $aiRange?->name;
         $aiRange?->delete();

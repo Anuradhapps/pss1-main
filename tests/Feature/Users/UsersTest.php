@@ -19,21 +19,27 @@ test('can see users edit page')
     ->assertOk();
 
 test('can search users', function () {
+    $this->authenticate();
+
     Livewire::test(Users::class)
         ->set('name', 'joe')
         ->assertSet('name', 'joe');
 });
 
 test('can set property', function () {
+    $this->authenticate();
+
     Livewire::test(Users::class)
         ->set('sortField', 'name')
         ->assertSet('sortField', 'name');
 });
 
 test('can sort users', function () {
+    $this->authenticate();
+
     Livewire::test(Users::class)
         ->call('sortBy', 'name')
         ->assertSet('sortField', 'name')
-        ->call('users')
+        ->call('render')
         ->assertStatus(200);
 });

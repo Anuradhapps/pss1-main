@@ -3,7 +3,11 @@
 namespace App\Providers;
 
 use App\Models\Collector;
+use App\Models\CommonDataCollect;
+use App\Models\Pest;
 use App\Policies\CollectorPolicy;
+use App\Policies\CommonDataCollectPolicy;
+use App\Policies\PestPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -15,6 +19,8 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         Collector::class => CollectorPolicy::class,
+        CommonDataCollect::class => CommonDataCollectPolicy::class,
+        Pest::class => PestPolicy::class,
     ];
 
     /**

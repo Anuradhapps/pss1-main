@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CollectorResource;
 use App\Models\Collector;
 use Illuminate\Http\Request;
 
@@ -88,7 +89,7 @@ class allDetailsController extends Controller
                                                                                 // NAME instead of AI Range ID
                                                                                 'ai_range' => $first->getAiRange?->name,
 
-                                                                                'collectors' => $aiRangeGroup->values(),
+                                                                                'collectors' => CollectorResource::collection($aiRangeGroup->values()),
                                                                             ];
                                                                         })
                                                                         ->values(),

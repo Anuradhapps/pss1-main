@@ -3,7 +3,7 @@
     @if (Route::has('login'))
         <div class="fixed top-0 right-0 hidden px-6 py-4 sm:block">
             @auth
-                <a href="{{ route('admin') }}" class="text-sm text-slate-100 underline">Dashboard</a>
+                <a href="{{ route('dashboard') }}" class="text-sm text-slate-100 underline">Dashboard</a>
             @else
                 <a href="{{ route('login') }}" class="text-sm text-slate-100 underline">Log in</a>
 
@@ -16,13 +16,6 @@
 
     <div
         class="flex min-h-screen flex-col items-center bg-slate-100 pt-6 text-slate-900 sm:justify-center sm:pt-0 dark:bg-slate-800 dark:text-white">
-        @php
-            //cache the logo setting to reduce calling the database
-            $loginLogo = Cache::rememberForever('loginLogo', function () {
-                return \App\Models\Setting::where('key', 'loginLogo')->value('value');
-            });
-        @endphp
-
         @if (storage_exists($loginLogo))
             <picture>
                 <source srcset="{{ storage_url($loginLogo) }}" media="(prefers-color-scheme: dark)">

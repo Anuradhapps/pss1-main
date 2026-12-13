@@ -30,10 +30,6 @@
                         </div>
                     </div>
                     <div class="p-5 space-y-4">
-                        @php
-                            $CollectorCount = \App\Models\Collector::count();
-                        @endphp
-
                         {{-- Registered Collectors Stat --}}
                         <div
                             class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
@@ -44,7 +40,7 @@
                                 </div>
                                 <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Registered Collectors</span>
                             </div>
-                            <span class="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">{{ number_format($CollectorCount) }}</span>
+                            <span class="text-xl font-extrabold tabular-nums text-slate-900 dark:text-white">{{ number_format($collectorCount ?? 0) }}</span>
                         </div>
 
                         <x-form action="{{ route('chart.show') }}">

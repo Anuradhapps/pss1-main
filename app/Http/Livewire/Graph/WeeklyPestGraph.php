@@ -3,13 +3,14 @@
 namespace App\Http\Livewire\Graph;
 
 use App\Models\Collector;
-use App\Models\Region;
-use App\Models\Province;
 use App\Models\district;
-use Livewire\Component;
+use App\Models\Province;
+use App\Models\Region;
+use App\Services\Surveillance\PestRiskCalculator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Livewire\Component;
 
 class WeeklyPestGraph extends Component
 {
@@ -116,97 +117,14 @@ class WeeklyPestGraph extends Component
 
     public function averageCalculate($collectors)
     {
-        if ($collectors->count() == 0) {
-            return [
-                "pests" => [
-                    "thrips" => 0,
-                    "gallMidge" => 0,
-                    "leaffolder" => 0,
-                    "yellowStemBorer" => 0,
-                    "bphWbph" => 0,
-                    "paddyBug" => 0
-                ]
-            ];
-        }
-
-        $noOfTillers = 0;
-        $thrips = 0;
-        $gallMidge = 0;
-        $leaffolder = 0;
-        $yellowStemBorer = 0;
-        $bphWbph = 0;
-        $paddyBug = 0;
-        $thripsCount = 0;
-
-        foreach ($collectors as $collector) {
-            foreach ($collector->commonDataCollect as $commonData) {
-                foreach ($commonData->pestDataCollect as $pestData) {
-                    switch ($pestData->pest_name) {
-                        case 'Number_Of_Tillers':
-                            $noOfTillers += $pestData->total;
-                            break;
-                        case 'Thrips':
-                            $thripsCount++;
-                            $thrips += $pestData->code;
-                            break;
-                        case 'Gall Midge':
-                            $gallMidge += $pestData->total;
-                            break;
-                        case 'Leaffolder':
-                            $leaffolder += $pestData->total;
-                            break;
-                        case 'Yellow Stem Borer':
-                            $yellowStemBorer += $pestData->total;
-                            break;
-                        case 'BPH+WBPH':
-                            $bphWbph += $pestData->total;
-                            break;
-                        case 'Paddy Bug':
-                            $paddyBug += $pestData->total;
-                            break;
-                    }
-                }
-            }
-        }
-
-        $possibleCodes = [0, 1, 3, 5, 7, 9];
-        $thripsCode = $thripsCount > 0 ? $this->getNearestCode($thrips / $thripsCount, $possibleCodes) : 0;
-
-        $pestCodes = [
-            "thrips" => $thripsCode,
-            "gallMidge" => 0,
-            "leaffolder" => 0,
-            "yellowStemBorer" => 0,
-            "bphWbph" => 0,
-            "paddyBug" => 0
-        ];
-
-        if ($noOfTillers > 0) {
-            $pestCodes["gallMidge"] = $this->getPestCode($gallMidge / $noOfTillers);
-            $pestCodes["leaffolder"] = $this->getPestCode($leaffolder / $noOfTillers);
-            $pestCodes["yellowStemBorer"] = $this->getPestCode($yellowStemBorer / $noOfTillers);
-            $pestCodes["bphWbph"] = $this->getPestCode($bphWbph / $noOfTillers);
-            $pestCodes["paddyBug"] = $this->getPestCode($paddyBug / $noOfTillers);
-        }
-
-        return ["pests" => $pestCodes];
+        return app(PestRiskCalculator::class)->averageByCollectors(
+            $collectors instanceof \Illuminate\Support\Collection ? $collectors : collect($collectors)
+        );
     }
 
     public function getNearestCode($value, $possibleCodes)
     {
-        return array_reduce($possibleCodes, function ($carry, $item) use ($value) {
-            return (abs($item - $value) < abs($carry - $value)) ? $item : $carry;
-        }, $possibleCodes[0]);
-    }
-
-    private function getPestCode($ratio)
-    {
-        if ($ratio == 0) return 0;
-        if ($ratio <= 0.05) return 1;
-        if ($ratio <= 0.1) return 3;
-        if ($ratio <= 0.2) return 5;
-        if ($ratio <= 0.3) return 7;
-        return 9;
+        return app(PestRiskCalculator::class)->getNearestCode($value, $possibleCodes);
     }
 
     public function render()
@@ -222,7 +140,7 @@ class WeeklyPestGraph extends Component
                 ->select('id', 'name')
                 ->orderBy('name')
                 ->get();
-        }) : [];
+        }) : collect();
 
         $districts = $this->provinceId ? Cache::remember("districts_province_{$this->provinceId}", now()->addHours(1), function () {
             return district::whereIn('id', Collector::where('province', $this->provinceId)
@@ -231,8 +149,25 @@ class WeeklyPestGraph extends Component
                 ->select('id', 'name')
                 ->orderBy('name')
                 ->get();
-        }) : [];
+        }) : collect();
 
-        return view('livewire.graph.weekly-pest-graph', compact('regions', 'provinces', 'districts'));
+        $selectedRegionName = $this->regionId
+            ? ($regions->firstWhere('id', (int) $this->regionId)?->name ?? 'Unknown')
+            : null;
+        $selectedProvinceName = $this->provinceId
+            ? ($provinces->firstWhere('id', (int) $this->provinceId)?->name ?? 'Unknown')
+            : null;
+        $selectedDistrictName = $this->districtId
+            ? ($districts->firstWhere('id', (int) $this->districtId)?->name ?? 'Unknown')
+            : null;
+
+        return view('livewire.graph.weekly-pest-graph', compact(
+            'regions',
+            'provinces',
+            'districts',
+            'selectedRegionName',
+            'selectedProvinceName',
+            'selectedDistrictName'
+        ));
     }
 }

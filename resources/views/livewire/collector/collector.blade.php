@@ -297,7 +297,7 @@
             </div>
         </div>
         <div class="w-full relative z-0">
-            <livewire:map-view :collectors="\App\Models\Collector::with(['user', 'getAiRange'])->get()" height="600px" width="100%" />
+            <livewire:map-view :collectors="$mapCollectors" height="600px" width="100%" />
         </div>
     </x-ui.card>
 </div>

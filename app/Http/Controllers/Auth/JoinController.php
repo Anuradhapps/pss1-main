@@ -28,6 +28,10 @@ class JoinController extends Controller
     {
         $user = User::findOrFail($id);
 
+        if (empty($user->invite_token) || ! hash_equals((string) $user->invite_token, (string) $request->input('invite_token'))) {
+            abort(403, 'Invalid or expired invitation token.');
+        }
+
         $request->validate([
             'name'            => ['required', 'string', 'max:255'],
             'invite_token'    => ['required', 'string'],
@@ -47,10 +51,6 @@ class JoinController extends Controller
             'confirmPassword.required'  => 'Confirm password is required',
             'confirmPassword.same'      => 'Confirm password and new password must match',
         ]);
-
-        if (empty($user->invite_token) || ! hash_equals((string) $user->invite_token, (string) $request->input('invite_token'))) {
-            abort(403, 'Invalid or expired invitation token.');
-        }
 
         $user->name              = $request->input('name');
         $user->password          = Hash::make($request->input('newPassword'));

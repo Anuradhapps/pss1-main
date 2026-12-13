@@ -288,7 +288,7 @@
             <div class="p-6">
                 @if ($filteredCollectorsBy->isNotEmpty())
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                        {{ \App\Models\RiceSeason::find($selectedSeason)->name ?? 'All Seasons' }} |
+                        {{ $selectedSeasonName ?? 'All Seasons' }} |
                         {{ $district->name ?? 'N/A' }}
                     </p>
                 @endif

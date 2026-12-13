@@ -10,7 +10,7 @@ test('can_see_login_page', function () {
 
 test('can see app page')
     ->authenticate()
-    ->get(fn() => route('admin'))
+    ->get(fn() => route('dashboard'))
     ->assertOk();
 
 test('users cannot authenticate with invalid password', function () {
@@ -25,13 +25,13 @@ test('users cannot authenticate with invalid password', function () {
 });
 
 test('is redirected to login when not authenticated', function () {
-    $response = $this->get('admin');
-    $response->assertStatus(302);
+    $response = $this->get(route('dashboard'));
+    $response->assertRedirect(route('login'));
 });
 
 test('can login', function () {
     $this->authenticate();
 
     $response = $this->get('login');
-    $response->assertRedirect('/admin');
+    $response->assertRedirect(route('dashboard'));
 });

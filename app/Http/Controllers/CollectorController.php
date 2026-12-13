@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Surveillance\StoreCollectorRequest;
+use App\Http\Requests\Surveillance\UpdateCollectorRequest;
 use App\Models\AiRange;
-use Illuminate\Support\Facades\Auth;
+use App\Models\As_center;
 use App\Models\Collector;
 use App\Models\district;
-use App\Models\As_center;
 use App\Models\Province;
 use App\Models\RiceSeason;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Services\Surveillance\RiceSeasonService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class CollectorController extends Controller
@@ -25,11 +27,11 @@ class CollectorController extends Controller
      */
     public  $thisSeasonId;
     public $thisSeason;
-    public function __construct()
+    public function __construct(?RiceSeasonService $seasonService = null)
     {
-        $season = new RiceSeasonController;
-        $this->thisSeason =  $season->getSeasson(); // change this for add old data -  2024, 'yala'
-        $this->thisSeasonId =  $this->thisSeason['seasonId'];
+        $seasonService = $seasonService ?? app(RiceSeasonService::class);
+        $this->thisSeason = $seasonService->resolveSeason();
+        $this->thisSeasonId = $this->thisSeason['seasonId'];
     }
 
     public function index()
@@ -128,11 +130,9 @@ class CollectorController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(StoreCollectorRequest $request)
     {
-
-
-        if (!RiceSeason::find($this->thisSeason['seasonId'])) {
+        if (! RiceSeason::find($this->thisSeason['seasonId'])) {
             RiceSeason::create([
                 'id' => $this->thisSeason['seasonId'],
                 'name' => $this->thisSeason['seasonName'],
@@ -141,41 +141,24 @@ class CollectorController extends Controller
             ]);
         }
 
-
-        $request->validate([
-            'phone_no' => 'required',
-            'region' => 'required',
-            'province' => 'required',
-            'district' => 'required',
-            'as_center' => 'required',
-            'ai_range' => 'required',
-            'village' => 'required',
-            //  'gps_lati' => 'required',
-            //  'gps_long' => 'required',
-            'rice_variety' => 'required',
-            'date_establish' => 'required|date_format:d-m-Y',
-            'established_method' => 'required',
-
-        ]);
-
-        $dateEstablish = Carbon::createFromFormat('d-m-Y', $request->get('date_establish'))->format('Y-m-d');
+        $validated = $request->validated();
+        $dateEstablish = Carbon::createFromFormat('d-m-Y', $validated['date_establish'])->format('Y-m-d');
 
         $collector = new Collector([
             'user_id' => Auth::user()->id,
-            // 'rice_season_id' => 20242024,
             'rice_season_id' => $this->thisSeasonId,
-            'phone_no' => $request->get('phone_no'),
-            'region_id' => $request->get('region'),
-            'province' => $request->get('province'),
-            'district' => $request->get('district'),
-            'asc' => $request->get('as_center'),
-            'ai_range' => $request->get('ai_range'),
-            'village' => $request->get('village'),
-            'gps_lati' => $request->get('gps_lati'),
-            'gps_long' => $request->get('gps_long'),
-            'rice_variety' => $request->get('rice_variety'),
+            'phone_no' => $validated['phone_no'],
+            'region_id' => $validated['region'],
+            'province' => $validated['province'],
+            'district' => $validated['district'],
+            'asc' => $validated['as_center'],
+            'ai_range' => $validated['ai_range'],
+            'village' => $validated['village'],
+            'gps_lati' => $validated['gps_lati'] ?? null,
+            'gps_long' => $validated['gps_long'] ?? null,
+            'rice_variety' => $validated['rice_variety'],
             'date_establish' => $dateEstablish,
-            'established_method' => $request->get('established_method'),
+            'established_method' => $validated['established_method'],
         ]);
 
         $collector->save();
@@ -240,42 +223,29 @@ class CollectorController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $collectorId)
+    public function update(UpdateCollectorRequest $request, $collectorId)
     {
         $collector = Collector::findOrFail($collectorId);
         $this->authorize('update', $collector);
 
-        $request->validate([
-            'phone_no' => 'required',
-            'region' => 'required',
-            'province' => 'required',
-            'district' => 'required',
-            'as_center' => 'required',
-            'ai_range' => 'required',
-            'village' => 'required',
-            // 'gps_lati' => 'required',
-            // 'gps_long' => 'required',
-            'rice_variety' => 'required',
-            'date_establish' => 'required|date_format:d-m-Y',
-            'established_method' => 'required',
-        ]);
+        $validated = $request->validated();
+        $dateEstablish = Carbon::createFromFormat('d-m-Y', $validated['date_establish'])->format('Y-m-d');
 
-        $dateEstablish = Carbon::createFromFormat('d-m-Y', $request->get('date_establish'))->format('Y-m-d');
-        $collector->phone_no = $request->phone_no;
-        if (Auth::user()->name == 'npssoldata') {
-            $collector->rice_season_id = $request->season;
+        $collector->phone_no = $validated['phone_no'];
+        if (Auth::user()->name === 'npssoldata' && ! empty($validated['season'])) {
+            $collector->rice_season_id = $validated['season'];
         }
-        $collector->region_id = $request->region;
-        $collector->province = $request->province;
-        $collector->district = $request->district;
-        $collector->asc = $request->as_center;
-        $collector->ai_range = $request->ai_range;
-        $collector->village = $request->village;
-        $collector->gps_lati = $request->gps_lati;
-        $collector->gps_long = $request->gps_long;
-        $collector->rice_variety = $request->rice_variety;
+        $collector->region_id = $validated['region'];
+        $collector->province = $validated['province'];
+        $collector->district = $validated['district'];
+        $collector->asc = $validated['as_center'];
+        $collector->ai_range = $validated['ai_range'];
+        $collector->village = $validated['village'];
+        $collector->gps_lati = $validated['gps_lati'] ?? null;
+        $collector->gps_long = $validated['gps_long'] ?? null;
+        $collector->rice_variety = $validated['rice_variety'];
         $collector->date_establish = $dateEstablish;
-        $collector->established_method = $request->established_method;
+        $collector->established_method = $validated['established_method'];
         $collector->save();
         if (has_role('collector')) {
             session()->flash('success', 'Collector Updated successfully!');

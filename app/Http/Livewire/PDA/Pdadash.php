@@ -18,6 +18,8 @@ use App\Models\ConductedProgram;
 use App\Models\Province;
 use App\Models\Region;
 use App\Models\RiceSeason;
+use App\Services\Surveillance\CollectorDirectoryService;
+use App\Services\Surveillance\RiceSeasonService;
 use App\Services\toPDFService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Str;
@@ -77,8 +79,7 @@ class Pdadash extends Component
         $this->aiRanges = AiRange::whereIn('as_center_id', $this->as_centers)->get();
         $this->seasons = RiceSeason::all();
 
-        $seasonController = new RiceSeasonController;
-        $currentSeason = $seasonController->getSeasson()['seasonId'] ?? null;
+        $currentSeason = app(RiceSeasonService::class)->resolveSeason()['seasonId'] ?? null;
 
         if ($currentSeason) {
             $this->seasonUserCount = $this->getSeasonUserCount($currentSeason);
@@ -265,7 +266,7 @@ class Pdadash extends Component
         $this->resetPage();
     }
 
-    public function downloadCollectorsList(toPDFService $pdfService)
+    public function downloadCollectorsList(toPDFService $pdfService, CollectorDirectoryService $directoryService)
     {
         $season = RiceSeason::find($this->selectedSeason);
         $seasonName = $season ? $season->name : 'All Season';
@@ -273,43 +274,7 @@ class Pdadash extends Component
         // Pass array of District IDs or the single selected ID
         $districtsToExport = $this->selectedDistrict ? [$this->selectedDistrict] : $this->districtIds;
         $rawData = $pdfService->collectorsList($districtsToExport, $this->regionId, $this->selectedSeason);
-
-        $data = [];
-        $seasonEntry = [
-            'season' => $seasonName,
-            'regions' => []
-        ];
-
-        $regions = [];
-        $regionName = $this->regionId ? (Region::find($this->regionId)?->name ?? 'All Regions') : 'All Regions';
-        foreach ($rawData as $districtData) {
-            if (!isset($regions[$regionName])) {
-                $regions[$regionName] = [
-                    'region' => $regionName,
-                    'districts' => []
-                ];
-            }
-
-            $collectors = [];
-            foreach ($districtData['collectors'] as $col) {
-                $collectors[] = [
-                    'name' => $col[0] ?? '',
-                    'ai_range' => $col[2] ?? '',
-                    'phone' => $col[3] ?? '',
-                    'email' => $col[5] ?? '',
-                    'season' => $col[7] ?? $seasonName,
-                    'data_count' => $col[6] ?? 0,
-                ];
-            }
-
-            $regions[$regionName]['districts'][] = [
-                'district' => $districtData['district'],
-                'collectors' => $collectors
-            ];
-        }
-
-        $seasonEntry['regions'] = array_values($regions);
-        $data[] = $seasonEntry;
+        $data = $directoryService->formatCollectorsForPdf($rawData, $seasonName, (int) $this->regionId);
 
         // Label for the PDF Title
         $displayDistrictName = $this->selectedDistrict
@@ -333,6 +298,10 @@ class Pdadash extends Component
 
     public function render()
     {
+        $selectedSeasonName = $this->selectedSeason
+            ? ($this->seasons->firstWhere('id', (int) $this->selectedSeason)?->name ?? 'All Seasons')
+            : 'All Seasons';
+
         return view('livewire.p-d-a.pdadash', [
             'filteredCollectorsBy' => $this->filteredCollectorsBy,
             'filteredCollectors' => $this->filteredCollectors,
@@ -342,6 +311,7 @@ class Pdadash extends Component
             'newReports' => $this->newReports,
             'recentActivities' => $this->getRecentActivities(),
             'recentPrograms' => $this->getRecentPrograms(),
+            'selectedSeasonName' => $selectedSeasonName,
         ]);
     }
 }

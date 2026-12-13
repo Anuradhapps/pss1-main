@@ -41,13 +41,13 @@
         <div class="text-center text-slate-500 dark:text-slate-400">
             No data available for the selected period ({{ $startDate }} to {{ $endDate }}) or area.
             @if ($regionId)
-                Region: {{ App\Models\Region::find($regionId)?->name ?? 'Unknown' }}
+                Region: {{ $selectedRegionName ?? 'Unknown' }}
             @endif
             @if ($provinceId)
-                , Province: {{ App\Models\Province::find($provinceId)?->name ?? 'Unknown' }}
+                , Province: {{ $selectedProvinceName ?? 'Unknown' }}
             @endif
             @if ($districtId)
-                , District: {{ \App\Models\district::find($districtId)?->name ?? 'Unknown' }}
+                , District: {{ $selectedDistrictName ?? 'Unknown' }}
             @endif
         </div>
     @else

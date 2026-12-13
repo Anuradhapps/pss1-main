@@ -333,7 +333,7 @@
                         <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
                             @if ($filteredCollectorsBy->isNotEmpty())
                                 <span class="font-medium text-slate-700 dark:text-slate-200">
-                                    {{ \App\Models\RiceSeason::find($selectedSeason)->name ?? 'All Seasons' }} &middot;
+                                    {{ $selectedSeasonName ?? 'All Seasons' }} &middot;
                                     {{ $displayLocationName }}
                                 </span>
                             @else

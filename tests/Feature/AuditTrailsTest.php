@@ -18,6 +18,7 @@ test('is redirected when not authenticated', function () {
 });
 
 test('can search user logs', function () {
+    $this->authenticate();
     AuditTrail::factory()->create(['title' => 'created job']);
 
     livewire(AuditTrails::class)
@@ -27,12 +28,16 @@ test('can search user logs', function () {
 });
 
 test('can set property', function () {
+    $this->authenticate();
+
     livewire(AuditTrails::class)
         ->set('sortField', 'title')
         ->assertSet('sortField', 'title');
 });
 
 test('can sort user logs', function () {
+    $this->authenticate();
+
     livewire(AuditTrails::class)
         ->call('sortBy', 'title')
         ->assertSet('sortField', 'title')
@@ -41,6 +46,8 @@ test('can sort user logs', function () {
 });
 
 test('can sort user logs by user', function () {
+    $this->authenticate();
+
     livewire(AuditTrails::class)
         ->call('sortBy', 'user_id')
         ->assertSet('sortField', 'user_id')

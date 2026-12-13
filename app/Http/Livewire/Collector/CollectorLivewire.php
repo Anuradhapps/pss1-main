@@ -23,8 +23,10 @@ class CollectorLivewire extends Component
     public function render()
     {
         $allDistricts = district::orderBy('name')->get(['id', 'name']);
+
         return view('livewire.collector.collector', [
-            'allDistricts' => $allDistricts
+            'allDistricts' => $allDistricts,
+            'mapCollectors' => Collector::with(['user', 'getAiRange'])->get(),
         ]);
     }
     public function updatedQuery()

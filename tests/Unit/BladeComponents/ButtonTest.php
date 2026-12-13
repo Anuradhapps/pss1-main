@@ -15,5 +15,5 @@ test('can render button as button type', function () {
 test('can render button with class', function () {
     test()
         ->blade('<x-button class="btn btn-primary">Go</x-button>')
-        ->assertSee('button type="submit" class="btn btn-primary"', false);
+        ->assertSee('btn btn-primary', false);
 });

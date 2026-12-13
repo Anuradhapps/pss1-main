@@ -43,7 +43,6 @@
                     x-transition:leave-end="opacity-0 -translate-y-2" x-cloak
                     class="p-6 border-t border-slate-200 dark:border-slate-800">
                     <div class="space-y-6">
-                        @php $districts = App\Models\district::all(); @endphp
                         @foreach ($districts as $district)
                             <div
                                 class="bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-xl p-5 transition-all hover:border-slate-300 dark:hover:border-slate-700">

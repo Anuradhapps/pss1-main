@@ -16,6 +16,8 @@ use App\Models\AuditTrail;
 use App\Models\ConductedProgram;
 use App\Models\Region;
 use App\Models\RiceSeason;
+use App\Services\Surveillance\CollectorDirectoryService;
+use App\Services\Surveillance\RiceSeasonService;
 use App\Services\toPDFService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Livewire\WithPagination;
@@ -72,8 +74,7 @@ class DeputyDashboard extends Component
         $this->aiRanges = AiRange::whereIn('as_center_id', $this->as_centers)->get();
         $this->seasons = RiceSeason::all();
 
-        $seasonController = new RiceSeasonController;
-        $currentSeason = $seasonController->getSeasson()['seasonId'] ?? null;
+        $currentSeason = app(RiceSeasonService::class)->resolveSeason()['seasonId'] ?? null;
 
         if ($currentSeason) {
             $this->seasonUserCount = $this->getSeasonUserCount($currentSeason);
@@ -234,6 +235,10 @@ class DeputyDashboard extends Component
 
     public function render()
     {
+        $selectedSeasonName = $this->selectedSeason
+            ? ($this->seasons->firstWhere('id', (int) $this->selectedSeason)?->name ?? 'All Seasons')
+            : 'All Seasons';
+
         return view('livewire.deputy-director.deputy-dashboard', [
             'filteredCollectorsBy' => $this->filteredCollectorsBy,
             'filteredCollectors' => $this->filteredCollectors,
@@ -243,60 +248,17 @@ class DeputyDashboard extends Component
             'newReports' => $this->newReports,
             'recentActivities' => $this->recentActivities,
             'recentPrograms' => $this->recentPrograms,
+            'selectedSeasonName' => $selectedSeasonName,
         ]);
     }
 
-    public function downloadCollectorsList(toPDFService $pdfService)
+    public function downloadCollectorsList(toPDFService $pdfService, CollectorDirectoryService $directoryService)
     {
         $season = RiceSeason::find($this->selectedSeason);
         $seasonName = $season ? $season->name : 'All Season';
 
         $rawData = $pdfService->collectorsList($this->district->id, $this->regionId, $this->selectedSeason);
-
-        // Group data by season -> region -> district
-        $data = [];
-
-        // Assuming all raw data belong to the same season
-        $seasonEntry = [
-            'season' => $seasonName,
-            'regions' => []
-        ];
-
-        // Group by region
-        $regions = [];
-        $regionName = $this->regionId ? (Region::find($this->regionId)?->name ?? 'All Regions') : 'All Regions';
-        foreach ($rawData as $districtData) {
-            if (!isset($regions[$regionName])) {
-                $regions[$regionName] = [
-                    'region' => $regionName,
-                    'districts' => []
-                ];
-            }
-
-            // Collectors
-            $collectors = [];
-            foreach ($districtData['collectors'] as $col) {
-                $collectors[] = [
-                    'name' => $col[0] ?? '',
-                    'ai_range' => $col[2] ?? '',
-                    'phone' => $col[3] ?? '',
-                    'email' => $col[5] ?? '',
-                    'season' => $col[7] ?? $seasonName,
-                    'data_count' => $col[6] ?? 0,
-                ];
-            }
-
-            $regions[$regionName]['districts'][] = [
-                'district' => $districtData['district'],
-                'collectors' => $collectors
-            ];
-        }
-
-        // Push all regions under the season
-        $seasonEntry['regions'] = array_values($regions);
-
-        // Single season entry
-        $data[] = $seasonEntry;
+        $data = $directoryService->formatCollectorsForPdf($rawData, $seasonName, (int) $this->regionId);
 
         $pdf = Pdf::loadView('report.collectorsList', [
             'data' => $data,

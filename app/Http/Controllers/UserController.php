@@ -6,11 +6,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Exports\UsersExport;
+use App\Http\Requests\Reports\ExportPestDataRequest;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use App\Exports\UsersExport;
-use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 
 
@@ -18,13 +19,9 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class UserController extends Controller
 {
-    public function allpestdata(Request $request)
+    public function allpestdata(ExportPestDataRequest $request)
     {
-        // Validate the request
-        $data = $request->validate([
-            'start_date' => 'required|date',
-            'end_date'   => 'required|date|after_or_equal:start_date',
-        ]);
+        $data = $request->validated();
 
         $startDate = $data['start_date'];
         $endDate = $data['end_date'];
