@@ -61,8 +61,9 @@ class Edit extends Base
 
     public function render(): View
     {
-        $modules = Permission::select('module')->distinct()->orderBy('module')->pluck('module');
-        return view('livewire.admin.roles.edit', compact('modules'))
+        $permissionsByModule = Permission::orderBy('module')->orderBy('name')->get()->groupBy('module');
+        $modules = $permissionsByModule->keys();
+        return view('livewire.admin.roles.edit', compact('modules', 'permissionsByModule'))
             ->layout('layouts.app');
     }
 

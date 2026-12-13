@@ -92,7 +92,8 @@
     </div>
 
     <!-- Data Table -->
-    @if ($this->collectors()->isEmpty())
+    @php $collectorsList = $this->collectors(); @endphp
+    @if ($collectorsList->isEmpty())
         <x-data.empty-state icon="fas fa-users-slash" title="No Collectors Found"
             description="We couldn't find any collectors matching your search criteria." />
     @else
@@ -125,7 +126,7 @@
                 <th scope="col" class="px-6 py-1 text-center">Actions</th>
             </x-slot>
 
-            @foreach ($this->collectors() as $collector)
+            @foreach ($collectorsList as $collector)
                 <tr class="hover:bg-slate-200 dark:hover:bg-slate-800/50 transition-colors group bg-gray-50">
                     <td class="px-6 py-1">
                         <div class="flex items-center gap-4">
@@ -184,7 +185,7 @@
                                 <i class="fas fa-edit text-[13px]"></i>
                             </a>
 
-                            <a href="{{ route('admin.users.edit', ['user' => $collector->user->id]) }}"
+                            <a href="{{ route('admin.users.edit', ['user' => $collector->user_id]) }}"
                                 class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 hover:text-white hover:bg-secondary dark:hover:bg-secondary transition-all border border-slate-200 dark:border-slate-700 hover:border-secondary shadow-sm"
                                 title="Edit User Account">
                                 <i class="fas fa-user-cog text-[13px]"></i>
@@ -218,7 +219,7 @@
 
             <x-slot name="footer">
                 <div class="w-full">
-                    {{ $this->collectors()->links() }}
+                    {{ $collectorsList->links() }}
                 </div>
             </x-slot>
         </x-data.table>

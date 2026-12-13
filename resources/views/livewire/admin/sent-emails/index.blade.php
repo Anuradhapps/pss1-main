@@ -74,8 +74,9 @@
 
         <div
             class="relative flex w-full max-w-xs flex-grow flex-col border-l border-r border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-900">
+            @php $emailsList = $this->emails(); @endphp
             <div class="flex-1 overflow-y-auto">
-                @foreach ($this->emails() as $email)
+                @foreach ($emailsList as $email)
                     <a href="#" wire:click="view({{ $email->id }})"
                         class="emailitem block border-t border-slate-200 bg-white px-6 pb-4 pt-3 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700">
                         <div class="flex justify-between">
@@ -96,7 +97,7 @@
 
     </main>
 
-    {{ $this->emails()->links() }}
+    {{ $emailsList->links() }}
 
 
 </div>

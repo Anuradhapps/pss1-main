@@ -79,47 +79,48 @@ class PestTempComparisonChart extends Component
     protected function getPestData(): array
     {
         $cacheKey = sprintf(
-            'pest-season-comparison-%s-%s',
+            'pest-temp-comparison-%s-%s',
             $this->selectedPest,
             $this->districtId
         );
 
+        return Cache::remember($cacheKey, 600, function () {
+            $pestData = [];
+            $controller = new PestDataCollectController();
 
-        $pestData = [];
-        $controller = new PestDataCollectController();
+            foreach ($this->seasons as $season) {
+                $weeks = $this->getWeeksInRange($season->start_date, $season->end_date);
+                $commonData = $this->getCommonData($season->start_date, $season->end_date);
+                $seasonData = [];
+                $temperature = [];
 
-        foreach ($this->seasons as $season) {
-            $weeks = $this->getWeeksInRange($season->start_date, $season->end_date);
-            $commonData = $this->getCommonData($season->start_date, $season->end_date);
-            $seasonData = [];
-            $temperature = [];
+                foreach ($weeks as $weekStart) {
+                    $weekEnd = Carbon::parse($weekStart)->copy()->addDays(6);
 
-            foreach ($weeks as $weekStart) {
-                $weekEnd = Carbon::parse($weekStart)->copy()->addDays(6);
+                    $weeklyData = $commonData
+                        ->filter(fn($items, $date) => Carbon::parse($date)->between($weekStart, $weekEnd))
+                        ->flatten();
 
-                $weeklyData = $commonData
-                    ->filter(fn($items, $date) => Carbon::parse($date)->between($weekStart, $weekEnd))
-                    ->flatten();
+                    if ($weeklyData->isEmpty()) {
+                        $seasonData[] = 0;
+                        $temperature[] = 0;
+                    } else {
+                        $weeklyPests = $controller->avarageCalculateByCommonData($weeklyData);
 
-                if ($weeklyData->isEmpty()) {
-                    $seasonData[] = 0;
-                    $temperature[] = 0;
-                } else {
-                    $weeklyPests = $controller->avarageCalculateByCommonData($weeklyData);
-
-                    $seasonData[] = $weeklyPests['pests'][$this->selectedPest] ?? 0;
-                    $temperature[] = $weeklyPests['temperature'] ?? 0;
+                        $seasonData[] = $weeklyPests['pests'][$this->selectedPest] ?? 0;
+                        $temperature[] = $weeklyPests['temperature'] ?? 0;
+                    }
                 }
+
+                $pestData[$season->id] = [
+                    'name' => $season->name,
+                    'data' => $seasonData,
+                    'temperature' => $temperature
+                ];
             }
 
-            $pestData[$season->id] = [
-                'name' => $season->name,
-                'data' => $seasonData,
-                'temperature' => $temperature
-            ];
-        }
-
-        return $pestData;
+            return $pestData;
+        });
     }
 
     protected function getWeeksInRange($start, $end): array

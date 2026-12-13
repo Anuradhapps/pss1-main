@@ -3,7 +3,7 @@
         <option value="">-- Select Season --</option>
         @foreach ($seasons as $season)
             @php
-                $CollectorCount = \App\Models\Collector::where('rice_season_id', $season->id)->count();
+                $CollectorCount = $seasonCounts[$season->id] ?? 0;
             @endphp
             <option value="{{ $season->id }}">
                 &#x2705;{{ $season->name }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
@@ -15,9 +15,7 @@
             <option value="">-- Select Province --</option>
             @foreach ($provinces as $province)
                 @php
-                    $CollectorCount = \App\Models\Collector::where('rice_season_id', $selectedSeason)
-                        ->where('province', $province->id)
-                        ->count();
+                    $CollectorCount = $provinceCounts[$province->id] ?? 0;
                 @endphp
                 <option value="{{ $province->id }}">
                     @if ($liveProvinces)
@@ -38,9 +36,7 @@
             <option value="">-- Select District --</option>
             @foreach ($districts as $district)
                 @php
-                    $CollectorCount = \App\Models\Collector::where('rice_season_id', $selectedSeason)
-                        ->where('district', $district->id)
-                        ->count();
+                    $CollectorCount = $districtCounts[$district->id] ?? 0;
                 @endphp
                 <option value="{{ $district->id }}">
                     @if ($liveDistricts)
@@ -60,9 +56,7 @@
             <option value="">-- Select ASC --</option>
             @foreach ($asCenters as $asCenter)
                 @php
-                    $CollectorCount = \App\Models\Collector::where('rice_season_id', $selectedSeason)
-                        ->where('asc', $asCenter->id)
-                        ->count();
+                    $CollectorCount = $ascCounts[$asCenter->id] ?? 0;
                 @endphp
                 <option value="{{ $asCenter->id }}">
                     @if ($liveAsCenters)
@@ -82,9 +76,7 @@
             <option value="">-- Select AI Range --</option>
             @foreach ($aiRanges as $aiRange)
                 @php
-                    $CollectorCount = \App\Models\Collector::where('rice_season_id', $selectedSeason)
-                        ->where('ai_range', $aiRange->id)
-                        ->count();
+                    $CollectorCount = $aiRangeCounts[$aiRange->id] ?? 0;
                 @endphp
                 <option value="{{ $aiRange->id }}">
                     @if ($liveAiRanges)

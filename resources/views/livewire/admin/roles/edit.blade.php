@@ -3,6 +3,7 @@
 
 
 
+<div>
 <div class="mb-6 flex flex-wrap items-center justify-between">
     <a href="{{ route('admin.settings.roles.index') }}" class="text-indigo-500 transition hover:text-indigo-400">
         &larr; Roles
@@ -42,7 +43,7 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                                @foreach (\App\Models\Roles\Permission::where('module', $module)->orderby('name')->get() as $perm)
+                                @foreach ($permissionsByModule[$module] ?? [] as $perm)
                                     <tr class="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
                                         <td class="px-4 py-3">{{ $perm->label }}</td>
                                         <td class="px-4 py-3 text-center">
@@ -65,4 +66,5 @@
             </x-form.submit>
         </div>
     </x-form>
+</div>
 </div>

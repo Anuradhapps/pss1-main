@@ -26,14 +26,18 @@ class SeasonSelect extends Component
     public $selectedDistrict;
     public $selectedAsCenter;
     public $selectedAiRange;
-
-
-
-
+    public array $seasonCounts = [];
+    public array $provinceCounts = [];
+    public array $districtCounts = [];
+    public array $ascCounts = [];
+    public array $aiRangeCounts = [];
 
     public function mount(){
         $this->seasons = RiceSeason::all();
-
+        $this->seasonCounts = Collector::selectRaw('rice_season_id, COUNT(*) as total')
+            ->groupBy('rice_season_id')
+            ->pluck('total', 'rice_season_id')
+            ->toArray();
     }
 
     public function updatedselectedSeason(){
@@ -54,6 +58,10 @@ class SeasonSelect extends Component
         $this->liveAsCenters = $liveCollectors->pluck('asc')->filter()->unique()->values()->all();
         $this->liveAiRanges = $liveCollectors->pluck('ai_range')->filter()->unique()->values()->all();
 
+        $this->provinceCounts = $liveCollectors->countBy('province')->toArray();
+        $this->districtCounts = $liveCollectors->countBy('district')->toArray();
+        $this->ascCounts = $liveCollectors->countBy('asc')->toArray();
+        $this->aiRangeCounts = $liveCollectors->countBy('ai_range')->toArray();
     }
     public function updatedselectedProvince()
     {

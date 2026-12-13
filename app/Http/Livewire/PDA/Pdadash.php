@@ -81,11 +81,11 @@ class Pdadash extends Component
         $currentSeason = $seasonController->getSeasson()['seasonId'] ?? null;
 
         if ($currentSeason) {
-            $this->seasonUserCount = $this->getSeasonUserCount($currentSeason)->count();
+            $this->seasonUserCount = $this->getSeasonUserCount($currentSeason);
         }
 
         $this->pestChartData = $this->getPestChartData();
-        $this->totalUsersCount = $this->getTotalUsers()->count();
+        $this->totalUsersCount = $this->getTotalUsers();
         $this->recentActivities = $this->getRecentActivities();
         $this->recentPrograms = $this->getRecentPrograms();
     }
@@ -181,7 +181,7 @@ class Pdadash extends Component
         return Collector::when($this->selectedDistrict, fn($q) => $q->where('district', $this->selectedDistrict), fn($q) => $q->whereIn('district', $this->districtIds))
             ->where('region_id', $this->regionId)
             ->whereHas('user', fn($q) => $q->where('is_active', 1))
-            ->get();
+            ->count();
     }
 
     public function getSeasonUserCount($season)
@@ -190,7 +190,7 @@ class Pdadash extends Component
             ->where('region_id', $this->regionId)
             ->where('rice_season_id', $season)
             ->whereHas('user', fn($q) => $q->where('is_active', 1))
-            ->get();
+            ->count();
     }
 
     public function getNewReportsProperty()
@@ -337,7 +337,7 @@ class Pdadash extends Component
             'filteredCollectorsBy' => $this->filteredCollectorsBy,
             'filteredCollectors' => $this->filteredCollectors,
             'pestChartData' => $this->getPestChartData(),
-            'totalUsersCount' => $this->getTotalUsers()->count(),
+            'totalUsersCount' => $this->getTotalUsers(),
             'seasonUserCount' => $this->seasonUserCount,
             'newReports' => $this->newReports,
             'recentActivities' => $this->getRecentActivities(),

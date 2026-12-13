@@ -1,4 +1,5 @@
-<div>
+@php $logs = $this->userLogs(); @endphp
+<div x-data="{ isOpen: @entangle('openFilter') }">
     <div class="p-6 h-full flex flex-col">
 
         <!-- Header -->
@@ -7,7 +8,7 @@
                 <i class="fas fa-history text-primary text-xl"></i> Activity Logs
             </h2>
             <div class="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
-                Page {{ $this->userlogs()->currentPage() }} of {{ $this->userlogs()->lastPage() }}
+                Page {{ $logs->currentPage() }} of {{ $logs->lastPage() }}
             </div>
         </div>
 
@@ -33,7 +34,7 @@
         </div>
 
         <!-- Data Table -->
-        @if($this->userlogs()->isEmpty())
+        @if($logs->isEmpty())
             <div class="mt-4">
                 <x-data.empty-state 
                     icon="fas fa-clipboard-list" 
@@ -55,7 +56,7 @@
                     </th>
                 </x-slot>
 
-                @foreach ($this->userlogs() as $log)
+                @foreach ($logs as $log)
                     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
                         <td class="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">{{ $log->title }}</td>
                         <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">
@@ -74,7 +75,7 @@
                 
                 <x-slot name="footer">
                     <div class="w-full">
-                        {{ $this->userlogs()->links() }}
+                        {{ $logs->links() }}
                     </div>
                 </x-slot>
             </x-data.table>
