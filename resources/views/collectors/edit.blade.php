@@ -85,7 +85,7 @@
             <!-- Submit Button -->
             <x-buttons.button-1 type="submit" color="green" href="" icon="fas fa-save" class="w-full">
                 Update
-                </x-button>
+            </x-buttons.button-1>
         </x-form>
     </div>
 </x-app-layout>

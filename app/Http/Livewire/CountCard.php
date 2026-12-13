@@ -41,25 +41,25 @@ class CountCard extends Component
 
         if ($this->cardName == 'Districts') {
             $this->targetCount = Cache::remember('countcard_districts', $ttl, function () {
-                return Collector::pluck('district')->unique()->count();
+                return Collector::distinct('district')->count('district');
             });
         }
 
         if ($this->cardName == 'Provinces') {
             $this->targetCount = Cache::remember('countcard_provinces', $ttl, function () {
-                return Collector::pluck('province')->unique()->count();
+                return Collector::distinct('province')->count('province');
             });
         }
 
         if ($this->cardName == 'ASC') {
             $this->targetCount = Cache::remember('countcard_ascs', $ttl, function () {
-                return Collector::pluck('asc')->unique()->count();
+                return Collector::distinct('asc')->count('asc');
             });
         }
 
         if ($this->cardName == 'AiRanges') {
             $this->targetCount = Cache::remember('countcard_airanges', $ttl, function () {
-                return Collector::pluck('ai_range')->unique()->count();
+                return Collector::distinct('ai_range')->count('ai_range');
             });
         }
 

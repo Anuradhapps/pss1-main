@@ -25,8 +25,12 @@ class PestOtherComparison extends Component
     /**
      * Normalize rice variety name
      */
-    private function normalizeVariety(string $variety): ?string
+    private function normalizeVariety(?string $variety): ?string
     {
+        if (empty($variety)) {
+            return null;
+        }
+
         $variety = strtolower($variety);
         $variety = preg_replace('/[\s\.\-,\(\)]/', '', $variety);
 
@@ -85,9 +89,11 @@ class PestOtherComparison extends Component
     private function calculatePestData()
     {
         $pestController = new PestDataCollectController;
+        $allCollectors = Collector::with('commonDataCollect.pestDataCollect')->get();
+        $grouped = $allCollectors->groupBy(fn($c) => $this->normalizeVariety($c->rice_variety));
 
         foreach ($this->allVarieties as $variety => $count) {
-            $collectors = $this->findCollectorsByRice($variety);
+            $collectors = $grouped->get($variety, collect());
             $this->collectorsCount[$variety] = $collectors->count();
 
             $result = $pestController->avarageCalculate($collectors);

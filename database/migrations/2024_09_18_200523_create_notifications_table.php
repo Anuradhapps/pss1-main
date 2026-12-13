@@ -10,9 +10,9 @@ class CreateNotificationsTable extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('title');
-            $table->uuid('assigned_to_user_id');
-            $table->uuid('assigned_from_user_id')->default(0);
+            $table->text('title');
+            $table->uuid('assigned_to_user_id')->index();
+            $table->uuid('assigned_from_user_id')->nullable()->index();
             $table->string('link')->nullable();
             $table->boolean('viewed')->nullable();
             $table->timestamp('viewed_at')->nullable();

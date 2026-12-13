@@ -47,15 +47,17 @@ class RiceSeasonController extends Controller
 
     public function getSeasson($year = null, $season = null)
     {
-        $date = 0;
         // Get the current date
         if ($year == null) {
             $date = Carbon::now();
         } else {
-            if ($season == 'yala') {
-                $date = Carbon::create($year, 3, 1);
-            } elseif ($season == 'maha') {
-                $date = Carbon::create($year, 10, 1);
+            $normalizedSeason = strtolower((string) $season);
+            if ($normalizedSeason === 'yala') {
+                $date = Carbon::create((int) $year, 3, 1);
+            } elseif ($normalizedSeason === 'maha') {
+                $date = Carbon::create((int) $year, 10, 1);
+            } else {
+                $date = Carbon::now();
             }
         }
 
@@ -81,7 +83,7 @@ class RiceSeasonController extends Controller
                 $previousYear = $currentYear - 1;
                 return [
                     'startDate' => "$previousYear-10-01",
-                    'endDate' => "$currentYear-02-28",
+                    'endDate' => Carbon::create($currentYear, 2, 1)->isLeapYear() ? "$currentYear-02-29" : "$currentYear-02-28",
                     'seasonName' => "$previousYear/$currentYear Maha",
                     'seasonId' => "$previousYear$currentYear"
                 ];

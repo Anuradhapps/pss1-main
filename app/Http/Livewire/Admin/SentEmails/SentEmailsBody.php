@@ -16,6 +16,9 @@ class SentEmailsBody extends Base
 
     public function mount($id = null)
     {
+        parent::mount();
+        abort_if_cannot('view_sent_emails');
+
         $email      = SentEmail::findOrFail($id);
         $this->body = $email->body;
     }

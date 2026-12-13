@@ -40,10 +40,10 @@
 
 
                         <form action="{{ route('admin.collector.destroy', $collector->id) }}" method="POST"
-                            onsubmit="return confirmDelete()">
+                            onsubmit="return confirm('Are you sure you want to delete this collector?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" onclick="confirmDelete(event)"
+                            <button type="submit"
                                 class="text-red-500 transition duration-150 hover:text-red-700">
                                 <i class="text-lg fas fa-trash-alt"></i>
                             </button>
@@ -81,11 +81,11 @@
 
                     <!-- Action Buttons -->
                     <div class="grid grid-cols-2 gap-3">
-                        <a href="{{ route('collector.edit', $collector->id) }}"
+                        <a href="{{ route('admin.collector.edit', $collector->id) }}"
                             class="w-full px-4 py-2 text-sm font-bold text-white transition duration-200 rounded-full shadow-md bg-rose-700 hover:bg-rose-900 hover:shadow-lg">
                             ✏️ Edit Collector
                         </a>
-                        <a href="{{ route('pestdata.view', $collector->id) }}"
+                        <a href="{{ route('admin.collector.pest.view', $collector->id) }}"
                             class="w-full px-4 py-2 text-sm font-bold text-white transition duration-200 bg-indigo-700 rounded-full shadow-md hover:bg-indigo-900 hover:shadow-lg">
                             🐛Pest Data
                         </a>

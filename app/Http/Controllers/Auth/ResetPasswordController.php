@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditTrail;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Contracts\Auth\PasswordBroker;
 use Illuminate\Contracts\Auth\StatefulGuard;
@@ -20,8 +21,8 @@ use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class ResetPasswordController extends Controller
 {
-    protected $redirectTo   = '/admin';
-    protected $redirectPath = '/admin';
+    protected $redirectTo   = '/dashboard';
+    protected $redirectPath = '/dashboard';
 
     public function __construct()
     {
@@ -34,7 +35,7 @@ class ResetPasswordController extends Controller
             return $this->redirectTo();
         }
 
-        return property_exists($this, 'redirectTo') ? $this->redirectTo : '/admin';
+        return property_exists($this, 'redirectTo') ? $this->redirectTo : '/dashboard';
     }
 
     public function showResetForm(Request $request, $token = null)
@@ -105,7 +106,16 @@ class ResetPasswordController extends Controller
             'type'         => 'Password Updated'
         ]);
 
-        $this->guard()->login($user);
+        if ($user->is_active) {
+            $this->guard()->login($user);
+
+            $isForced2Fa = Setting::where('key', 'is_forced_2fa')->value('value');
+            if ($user->two_fa_active === 'Yes' && ! empty($user->two_fa_secret_key)) {
+                session(['2fa-login' => true]);
+            } elseif ($isForced2Fa) {
+                session(['2fa-setup' => true]);
+            }
+        }
     }
 
     protected function sendResetResponse($response)

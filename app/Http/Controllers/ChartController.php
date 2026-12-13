@@ -28,25 +28,33 @@ class ChartController extends Controller
     }
     public function index()
     {
-        $allProvinces = Province::all()->pluck('name')->unique();
-        $allDistricts = district::all()->pluck('name')->unique();
-        $dataHaveProvinces = [];
-        $dataHaveDistricts = [];
-        foreach (Province::all() as $province) {
-            $collectors = Collector::where('province', '=', $province->id)->get();
-            if ($collectors->count() != 0) {
-                array_push($dataHaveProvinces, $province->name);
-            }
-        }
-        foreach (district::all() as $district) {
-            $collectors = Collector::where('district', '=', $district->id)->get();
-            if ($collectors->count() != 0) {
-                array_push($dataHaveDistricts, $district->name);
-            }
-        }
+        $provinces = Province::select('id', 'name')->get();
+        $districts = district::select('id', 'name')->get();
 
+        $allProvinces = $provinces->pluck('name')->unique();
+        $allDistricts = $districts->pluck('name')->unique();
 
-        return view('chart.index', ['allProvinces' => $allProvinces, 'allDistricts' => $allDistricts, 'dataHaveProvinces' => $dataHaveProvinces, 'dataHaveDistricts' => $dataHaveDistricts]);
+        $activeProvinceIds = Collector::distinct()->pluck('province')->flip();
+        $activeDistrictIds = Collector::distinct()->pluck('district')->flip();
+
+        $dataHaveProvinces = $provinces
+            ->filter(fn ($province) => $activeProvinceIds->has($province->id))
+            ->pluck('name')
+            ->values()
+            ->all();
+
+        $dataHaveDistricts = $districts
+            ->filter(fn ($district) => $activeDistrictIds->has($district->id))
+            ->pluck('name')
+            ->values()
+            ->all();
+
+        return view('chart.index', [
+            'allProvinces' => $allProvinces,
+            'allDistricts' => $allDistricts,
+            'dataHaveProvinces' => $dataHaveProvinces,
+            'dataHaveDistricts' => $dataHaveDistricts,
+        ]);
     }
 
     public function create()
@@ -208,7 +216,7 @@ class ChartController extends Controller
             }
             // Mapping array
             $pestNameMap = [
-                'thrips'          => 'Trips',
+                'thrips'          => 'Thrips',
                 'gallMidge'       => 'Gall Midge',
                 'leaffolder'      => 'Leaffolder',
                 'yellowStemBorer' => 'Yellow Stem Borer',
@@ -226,12 +234,18 @@ class ChartController extends Controller
         } elseif ($sortBy == 'province') {
             $provinceName = $request->get('province');
 
-            $province = Province::where('name', '=', $provinceName)->get()->first();
+            $province = Province::where('name', '=', $provinceName)->first();
+            if (! $province) {
+                return redirect()->route('chart.index')->with('error', 'Province not found');
+            }
 
             $result['location'] = $provinceName;
             foreach ($seasons as $season) {
 
-                $collectors = Collector::where('rice_season_id', '=', $season->id)->where('province', '=', $province->id)->get();
+                $collectors = Collector::with('commonDataCollect.pestDataCollect')
+                    ->where('rice_season_id', '=', $season->id)
+                    ->where('province', '=', $province->id)
+                    ->get();
                 if (!$collectors->count() == 0) {
 
                     $collectorCount += $collectors->count();
@@ -247,7 +261,7 @@ class ChartController extends Controller
             }
             // Mapping array
             $pestNameMap = [
-                'thrips'          => 'Trips',
+                'thrips'          => 'Thrips',
                 'gallMidge'       => 'Gall Midge',
                 'leaffolder'      => 'Leaffolder',
                 'yellowStemBorer' => 'Yellow Stem Borer',
@@ -264,11 +278,17 @@ class ChartController extends Controller
             return view('chart.AllSeasonChart', ['chart' => $allSeasonChart->build($result)]);
         } elseif ($sortBy == 'district') {
             $districtName = $request->get('district');
-            $district = district::where('name', '=', $districtName)->get()->first();
+            $district = district::where('name', '=', $districtName)->first();
+            if (! $district) {
+                return redirect()->route('chart.index')->with('error', 'District not found');
+            }
             $result['location'] = $districtName;
             foreach ($seasons as $season) {
 
-                $collectors = Collector::where('rice_season_id', '=', $season->id)->where('district', '=', $district->id)->get();
+                $collectors = Collector::with('commonDataCollect.pestDataCollect')
+                    ->where('rice_season_id', '=', $season->id)
+                    ->where('district', '=', $district->id)
+                    ->get();
                 if (!$collectors->count() == 0) {
                     $collectorCount += $collectors->count();
                     $pestData = $this->PestDataCollectController->avarageCalculate($collectors);
@@ -283,7 +303,7 @@ class ChartController extends Controller
             }
             // Mapping array
             $pestNameMap = [
-                'thrips'          => 'Trips',
+                'thrips'          => 'Thrips',
                 'gallMidge'       => 'Gall Midge',
                 'leaffolder'      => 'Leaffolder',
                 'yellowStemBorer' => 'Yellow Stem Borer',
@@ -298,6 +318,7 @@ class ChartController extends Controller
             );
             return view('chart.AllSeasonChart', ['chart' => $allSeasonChart->build($result)]);
         } else {
+            return redirect()->route('chart.index')->with('error', 'Invalid sort option');
         }
     }
 
@@ -305,8 +326,15 @@ class ChartController extends Controller
 
     function chartAiShow($id, ChartAi $chartAi)
     {
-        $aiCollector = Collector::findOrFail($id);
-        if ($aiCollector->commonDataCollect->count() == 0) {
+        $aiCollector = Collector::with([
+            'getProvince',
+            'getDistrict',
+            'getAsCenter',
+            'getAiRange',
+            'riceSeason',
+            'commonDataCollect.pestDataCollect',
+        ])->findOrFail($id);
+        if ($aiCollector->commonDataCollect->isEmpty()) {
             return redirect()->route('chart.index')->with('error', 'No data found');
         }
         return view('chart.showAi', ['chart' => $chartAi->build($aiCollector), 'collector' => $aiCollector]);

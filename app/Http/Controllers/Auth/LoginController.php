@@ -18,6 +18,8 @@ class LoginController extends Controller
     use AuthenticatesUsers;
 
     protected string $redirectTo = '/dashboard';
+    protected int $maxAttempts = 10;
+    protected int $decayMinutes = 10;
 
     public function __construct()
     {
@@ -103,13 +105,13 @@ class LoginController extends Controller
         $isForced2Fa = Setting::where('key', 'is_forced_2fa')->value('value');
 
         if ($isForced2Fa) {
-            if ($user->two_fa_active === 'Yes' && $user->two_fa_secret_key !== '') {
+            if ($user->two_fa_active === 'Yes' && ! empty($user->two_fa_secret_key)) {
                 session(['2fa-login' => true]);
             } else {
                 session(['2fa-setup' => true]);
             }
         } else {
-            if ($user->two_fa_active === 'Yes' && $user->two_fa_secret_key !== '') {
+            if ($user->two_fa_active === 'Yes' && ! empty($user->two_fa_secret_key)) {
                 session(['2fa-login' => true]);
             }
         }
@@ -152,6 +154,7 @@ class LoginController extends Controller
         $this->guard()->logout();
 
         $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('login');
     }
@@ -159,16 +162,5 @@ class LoginController extends Controller
     protected function guard()
     {
         return Auth::guard();
-    }
-
-    protected function hasTooManyLoginAttempts(Request $request)
-    {
-        $attempts       = 10;
-        $lockoutMinites = 10;
-        return $this->limiter()->tooManyAttempts(
-            $this->throttleKey($request),
-            $attempts,
-            $lockoutMinites
-        );
     }
 }

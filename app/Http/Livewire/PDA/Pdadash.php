@@ -98,7 +98,16 @@ class Pdadash extends Component
 
     public function viewCollector($collectorId)
     {
-        $this->selectedCollector = Collector::with(['user', 'getAiRange', 'riceSeason', 'commonDataCollect', 'region'])->find($collectorId);
+        $collector = Collector::with(['user', 'getAiRange', 'riceSeason', 'commonDataCollect', 'region'])
+            ->whereIn('district', $this->districtIds)
+            ->where('region_id', $this->regionId)
+            ->find($collectorId);
+
+        if (! $collector) {
+            return;
+        }
+
+        $this->selectedCollector = $collector;
         $this->showModal = true;
         $this->pestData = app(PestDataCollectController::class)->avarageCalculate(collect([$this->selectedCollector]));
     }
@@ -161,6 +170,7 @@ class Pdadash extends Component
             }, function ($q) {
                 $q->whereIn('collectors.district', $this->districtIds);
             })
+            ->where('collectors.region_id', $this->regionId)
             ->groupBy('pest_data_collects.pest_name')
             ->orderByDesc('total_count')
             ->get();
@@ -250,6 +260,11 @@ class Pdadash extends Component
         $this->resetPage();
     }
 
+    public function updatedSelectedAiRange()
+    {
+        $this->resetPage();
+    }
+
     public function downloadCollectorsList(toPDFService $pdfService)
     {
         $season = RiceSeason::find($this->selectedSeason);
@@ -266,9 +281,8 @@ class Pdadash extends Component
         ];
 
         $regions = [];
+        $regionName = $this->regionId ? (Region::find($this->regionId)?->name ?? 'All Regions') : 'All Regions';
         foreach ($rawData as $districtData) {
-            $regionName = $this->regionId ? Region::find($this->regionId)->name  : 'All Regions';
-
             if (!isset($regions[$regionName])) {
                 $regions[$regionName] = [
                     'region' => $regionName,
@@ -280,7 +294,7 @@ class Pdadash extends Component
             foreach ($districtData['collectors'] as $col) {
                 $collectors[] = [
                     'name' => $col[0] ?? '',
-                    'ai_range' => $col[1] ?? '',
+                    'ai_range' => $col[2] ?? '',
                     'phone' => $col[3] ?? '',
                     'email' => $col[5] ?? '',
                     'season' => $col[7] ?? $seasonName,

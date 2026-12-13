@@ -6,13 +6,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use Auth;
 use App\Models\User;
-use App\Helper\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
-// In your controller (e.g., UserController.php)
 use App\Exports\UsersExport;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
@@ -43,17 +39,19 @@ class UserController extends Controller
 
     public function register(Request $request)
     {
-        try {
-            $validated = $request->validate([
-                'name' => ['required', 'string', 'max:255'],
-                'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-                'password' => ['required', 'string', 'min:8'],
-            ]);
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8'],
+        ]);
 
+        try {
             $user = User::create([
                 'name' => trim($validated['name']),
+                'slug' => \Illuminate\Support\Str::slug($validated['name']) . '-' . \Illuminate\Support\Str::random(6),
                 'email' => strtolower(trim($validated['email'])),
                 'password' => Hash::make($validated['password']),
+                'is_active' => 1,
             ]);
 
             $token = $user->createToken('api-access', ['user:read'])->plainTextToken;
@@ -78,20 +76,20 @@ class UserController extends Controller
 
     /**
      * Login user
-     * @pram Request $request
-     * @return User
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
      */
     public function loginUser(Request $request)
     {
-        try {
-            $validated = $request->validate([
-                'email' => ['required', 'email'],
-                'password' => ['required', 'string'],
-            ]);
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
 
+        try {
             $user = User::where('email', strtolower(trim($validated['email'])))->first();
 
-            if (! $user || ! Hash::check($validated['password'], $user->password)) {
+            if (! $user || ! $user->is_active || ! Hash::check($validated['password'], $user->password)) {
                 return response()->json([
                     'status' => false,
                     'message' => 'Invalid credentials.',

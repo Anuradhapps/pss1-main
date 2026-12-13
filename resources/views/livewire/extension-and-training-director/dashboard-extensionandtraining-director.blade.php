@@ -74,7 +74,7 @@
                 class="col-span-2 lg:col-span-2 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/90 p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
                 <div class="min-w-0 flex flex-col text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">
                     <span class="truncate font-semibold text-slate-800 dark:text-slate-100">
-                        {{ \App\Models\District::find($selectedDistrict)?->name ?? 'All Provinces' }}
+                        {{ \App\Models\district::find($selectedDistrict)?->name ?? 'All Provinces' }}
                     </span>
                     <span class="truncate text-xs text-slate-400 dark:text-slate-500">
                         {{ $selectedSeasonName }} Collectors
@@ -251,7 +251,7 @@
                     @if ($filteredCollectorsBy->isNotEmpty())
                         <span class="font-semibold text-slate-700 dark:text-slate-200">
                             {{ $selectedSeasonName ?? 'All Seasons' }} &middot;
-                            {{ \App\Models\District::find($selectedDistrict)?->name ?? 'All Provinces' }}
+                            {{ \App\Models\district::find($selectedDistrict)?->name ?? 'All Provinces' }}
                         </span>
                     @else
                         <span class="font-semibold text-slate-700 dark:text-slate-200">No collectors available</span>

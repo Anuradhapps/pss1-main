@@ -32,38 +32,51 @@ class RunEveryFriday extends Command
         $districts = district::all();
 
         foreach ($districts as $district) {
-            // Calculate pest codes for the last ___ days
-            $data = $this->pestInfoService->avaragePestCodeByDistrictAndDuration($district->id, 60);
+            // Calculate pest codes for the last 7 days
+            $data = $this->pestInfoService->avaragePestCodeByDistrictAndDuration($district->id, 7);
+            $pests = $data['pests'] ?? [];
 
-            foreach ($data['pests'] as $pestName => $code) {
-                $title = null;
+            $collectors = Collector::with(['user', 'getDistrict'])
+                ->where('district', $district->id)
+                ->get();
 
-                if ($code == 5) {
-                    $title = "Threshold Alert: {$pestName} detected in your district. Pest control is suggested.";
+            foreach ($pests as $pestName => $code) {
+                $codeInt = (int) $code;
+
+                if (in_array($codeInt, [7, 9], true)) {
+                    foreach ($collectors as $collector) {
+                        if ($collector->user) {
+                            $this->pestAlertNotificationService->notifyIfHighRisk(
+                                (string) $pestName,
+                                $codeInt,
+                                $collector->user->id,
+                                $collector->user->name ?? 'Unknown collector',
+                                $collector->phone_no ?? 'N/A',
+                                $collector->getDistrict?->name ?? $district->name ?? 'Unknown district'
+                            );
+                        }
+                    }
+                    continue;
                 }
 
-                if ($title) {
-                    $collectors = Collector::where('district', $district->id)->get();
+                if ($codeInt === 5) {
+                    $title = "Threshold Alert: {$pestName} detected in your district. Pest control is suggested.";
 
                     foreach ($collectors as $collector) {
                         if ($collector->user) {
                             $collectorName = $collector->user->name ?? 'Unknown collector';
                             $phoneNumber = $collector->phone_no ?? 'N/A';
-                            $location = $collector->getDistrict->name ?? 'Unknown district';
-
-                            if ($code === 7 || $code === 9) {
-                                continue;
-                            }
+                            $location = $collector->getDistrict?->name ?? $district->name ?? 'Unknown district';
 
                             Notification::create([
                                 'title' => $title . ' | Collector: ' . $collectorName . ' | Phone: ' . $phoneNumber . ' | Location: ' . $location . ' (' . Carbon::now()->format('Y-m-d H:i:s') . ')',
                                 'assigned_to_user_id' => $collector->user->id,
-                                'assigned_from_user_id' => 0, // system
+                                'assigned_from_user_id' => null,
                                 'link' => null,
                                 'viewed' => false,
                             ]);
 
-                            $this->info("Notification sent to {$collectorName} ({$pestName}, code {$code}) at {$location}, phone {$phoneNumber}");
+                            $this->info("Notification sent to {$collectorName} ({$pestName}, code {$codeInt}) at {$location}, phone {$phoneNumber}");
                         }
                     }
                 }

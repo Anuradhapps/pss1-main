@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Livewire\Admin\SentEmails;
 
+use App\Exports\SentEmailsExport;
 use App\Http\Livewire\Base;
 use App\Models\SentEmail;
 use DateTime;
@@ -85,6 +86,8 @@ class SentEmails extends Base
 
     public function export($format, DateTime $timestamp = null): bool|BinaryFileResponse
     {
+        abort_if_cannot('view_sent_emails');
+
         $params = [
             'to'         => $this->to,
             'created_at' => $this->created_at
@@ -113,6 +116,8 @@ class SentEmails extends Base
 
     public function view(int $id): void
     {
+        abort_if_cannot('view_sent_emails');
+
         $email           = SentEmail::findOrFail($id);
         $this->emailKeys = $email;
     }

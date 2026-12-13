@@ -29,6 +29,8 @@ class JoinController extends Controller
         $user = User::findOrFail($id);
 
         $request->validate([
+            'name'            => ['required', 'string', 'max:255'],
+            'invite_token'    => ['required', 'string'],
             'newPassword'     => [
                 'required',
                 'string',
@@ -46,6 +48,10 @@ class JoinController extends Controller
             'confirmPassword.same'      => 'Confirm password and new password must match',
         ]);
 
+        if (empty($user->invite_token) || ! hash_equals((string) $user->invite_token, (string) $request->input('invite_token'))) {
+            abort(403, 'Invalid or expired invitation token.');
+        }
+
         $user->name              = $request->input('name');
         $user->password          = Hash::make($request->input('newPassword'));
         $user->is_active         = 1;
@@ -56,7 +62,7 @@ class JoinController extends Controller
 
         $isForced2Fa = Setting::where('key', 'is_forced_2fa')->value('value');
         if ($isForced2Fa) {
-            session(['2fasetup' => true]);
+            session(['2fa-setup' => true]);
         }
 
         AuditTrail::create([
@@ -69,6 +75,6 @@ class JoinController extends Controller
 
         auth()->loginUsingId($user->id, true);
 
-        return redirect('admin');
+        return redirect()->route('dashboard');
     }
 }

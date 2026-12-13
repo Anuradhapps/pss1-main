@@ -33,6 +33,7 @@ class TwoFactorAuthentication extends Base
         $tfa             = new TwoFactorAuth();
         $this->secretKey = $tfa->createSecret();
         $this->inlineUrl = $tfa->getQRCodeImageAsDataUri(config('app.name'), $this->secretKey);
+        session(["2fa-livewire-secret-{$this->user->id}" => $this->secretKey]);
     }
 
     public function render(): View
@@ -45,8 +46,14 @@ class TwoFactorAuthentication extends Base
         return [
             'code' => [
                 'required', 'min:6', function ($attribute, $value, $fail) {
+                    $secret = session("2fa-livewire-secret-{$this->user->id}");
+                    if (empty($secret)) {
+                        $fail('2FA setup session expired. Please refresh the page and try again.');
+                        return;
+                    }
+
                     $tfa   = new TwoFactorAuth();
-                    $valid = $tfa->verifyCode($this->secretKey, $this->code);
+                    $valid = $tfa->verifyCode($secret, $this->code);
 
                     if ($valid === false) {
                         $fail('Code is invalid please scan the barcode again and enter the code.');
@@ -70,11 +77,15 @@ class TwoFactorAuthentication extends Base
 
     public function update(): void
     {
+        abort_unless(is_admin() || auth()->id() === $this->user->id, 403);
+
         $this->validate();
 
+        $secret = session("2fa-livewire-secret-{$this->user->id}");
         $this->user->two_fa_active     = 'Yes';
-        $this->user->two_fa_secret_key = $this->secretKey;
+        $this->user->two_fa_secret_key = $secret;
         $this->user->save();
+        session()->forget("2fa-livewire-secret-{$this->user->id}");
 
         add_user_log([
             'title'        => "turned on ".$this->user->name."'s 2FA",
@@ -89,6 +100,8 @@ class TwoFactorAuthentication extends Base
 
     public function remove(): void
     {
+        abort_unless(is_admin() || auth()->id() === $this->user->id, 403);
+
         $this->user->two_fa_active     = 'No';
         $this->user->two_fa_secret_key = null;
         $this->user->save();

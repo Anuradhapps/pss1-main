@@ -50,7 +50,7 @@ class PestTempComparisonChart extends Component
         $this->districts = Cache::remember(
             'districts-list',
             self::CACHE_TTL,
-            fn() => District::orderBy('name')->get()
+            fn() => district::orderBy('name')->get()
         );
         $this->pests = self::PEST_NAMES;
     }
@@ -60,6 +60,11 @@ class PestTempComparisonChart extends Component
         if (in_array($propertyName, ['selectedPest', 'districtId'])) {
             $this->fetchChartData();
         }
+    }
+
+    public function refreshData()
+    {
+        $this->fetchChartData();
     }
 
     public function fetchChartData()
@@ -98,12 +103,13 @@ class PestTempComparisonChart extends Component
 
                 if ($weeklyData->isEmpty()) {
                     $seasonData[] = 0;
+                    $temperature[] = 0;
                 } else {
                     $weeklyPests = $controller->avarageCalculateByCommonData($weeklyData);
 
                     $seasonData[] = $weeklyPests['pests'][$this->selectedPest] ?? 0;
+                    $temperature[] = $weeklyPests['temperature'] ?? 0;
                 }
-                $temperature[] = $weeklyPests['temperature'] ?? 0;
             }
 
             $pestData[$season->id] = [
@@ -131,7 +137,7 @@ class PestTempComparisonChart extends Component
 
     protected function getCommonData($start, $end)
     {
-        $query = CommonDataCollect::with('collector')
+        $query = CommonDataCollect::with(['collector', 'pestDataCollect'])
             ->whereBetween('c_date', [Carbon::parse($start)->startOfDay(), Carbon::parse($end)->endOfDay()]);
 
         if ($this->districtId != 0) {

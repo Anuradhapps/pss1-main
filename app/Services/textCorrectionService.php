@@ -40,23 +40,32 @@ class textCorrectionService
      */
     protected function correctWithAI(string $text): string
     {
-        $client = new Client();
+        $apiKey = config('services.openai.key');
+        if (empty($apiKey)) {
+            return $text;
+        }
 
-        $response = $client->post('https://api.openai.com/v1/chat/completions', [
-            'headers' => [
-                'Authorization' => 'Bearer ' . env('OPENAI_API_KEY'),
-                'Content-Type' => 'application/json',
-            ],
-            'json' => [
-                "model" => "gpt-4-mini",
-                "messages" => [
-                    ["role" => "user", "content" => "Correct grammar, spacing, and make this text perfect: $text"]
+        try {
+            $client = new Client(['timeout' => 15]);
+
+            $response = $client->post('https://api.openai.com/v1/chat/completions', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $apiKey,
+                    'Content-Type' => 'application/json',
                 ],
-            ],
-        ]);
+                'json' => [
+                    'model' => 'gpt-4o-mini',
+                    'messages' => [
+                        ['role' => 'user', 'content' => "Correct grammar, spacing, and make this text perfect: $text"]
+                    ],
+                ],
+            ]);
 
-        $result = json_decode($response->getBody(), true);
+            $result = json_decode((string) $response->getBody(), true);
 
-        return $result['choices'][0]['message']['content'] ?? $text;
+            return $result['choices'][0]['message']['content'] ?? $text;
+        } catch (\Throwable $e) {
+            return $text;
+        }
     }
 }

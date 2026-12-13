@@ -20,6 +20,10 @@ class Role
             return $next($request);
         }
 
+        if ($request->expectsJson()) {
+            abort(403, 'Unauthorized.');
+        }
+
         return redirect('dashboard');
     }
 }

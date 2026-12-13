@@ -24,6 +24,7 @@ class AdminSettings extends Base
 
     public function mount(): void
     {
+        parent::mount();
         $this->isActive          = (bool) $this->user->is_active;
         $this->isOfficeLoginOnly = (bool) $this->user->is_office_login_only;
     }

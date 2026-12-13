@@ -47,7 +47,7 @@
                 , Province: {{ App\Models\Province::find($provinceId)?->name ?? 'Unknown' }}
             @endif
             @if ($districtId)
-                , District: {{ App\Models\District::find($districtId)?->name ?? 'Unknown' }}
+                , District: {{ \App\Models\district::find($districtId)?->name ?? 'Unknown' }}
             @endif
         </div>
     @else

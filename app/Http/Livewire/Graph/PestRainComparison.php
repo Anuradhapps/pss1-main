@@ -55,6 +55,11 @@ class PestRainComparison extends Component
         }
     }
 
+    public function refreshData()
+    {
+        $this->fetchChartData();
+    }
+
     public function fetchChartData()
     {
         $this->isLoading = true;
@@ -93,13 +98,14 @@ class PestRainComparison extends Component
                 if ($weeklyData->isEmpty()) {
                     $seasonData[] = 0;
                     $rainDays[] = 0;
+                    $temperature[] = 0;
                 } else {
                     $weeklyPests = $controller->avarageCalculateByCommonData($weeklyData);
 
                     $seasonData[] = $weeklyPests['pests'][$this->selectedPest] ?? 0;
+                    $rainDays[] = $weeklyPests['rainnyDays'] ?? 0;
+                    $temperature[] = $weeklyPests['temperature'] ?? 0;
                 }
-                $rainDays[] = $weeklyPests['rainnyDays'] ?? 0;
-                $temperature[] = $weeklyPests['temperature'] ?? 0;
             }
 
             $pestData[$season->id] = [
@@ -128,7 +134,7 @@ class PestRainComparison extends Component
 
     protected function getCommonData($start, $end)
     {
-        $query = CommonDataCollect::with('collector')
+        $query = CommonDataCollect::with(['collector', 'pestDataCollect'])
             ->whereBetween('c_date', [Carbon::parse($start)->startOfDay(), Carbon::parse($end)->endOfDay()]);
 
         if ($this->districtId != 0) {

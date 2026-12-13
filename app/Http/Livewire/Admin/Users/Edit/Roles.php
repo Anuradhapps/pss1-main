@@ -23,6 +23,7 @@ class Roles extends Base
 
     public function mount(): void
     {
+        parent::mount();
         $this->roleSelections = $this->user->roles->pluck('id')->toArray();
     }
 

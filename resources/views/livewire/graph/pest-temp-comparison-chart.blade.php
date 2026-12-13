@@ -271,7 +271,7 @@
 
             // Livewire events
             Livewire.on('chartUpdated', pestData => initChart(pestData));
-            document.addEventListener('chartUpdated', e => initChart(e.detail.pestData));
+            window.addEventListener('chartUpdated', e => initChart(e.detail.pestData));
 
             document.getElementById('toggleAllTemp').addEventListener('click', () => {
                 if (!chart) return;

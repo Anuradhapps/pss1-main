@@ -14,14 +14,16 @@ class UserDatabaseSeeder extends Seeder
 {
     public function makeUser($userName)
     {
-        $user = User::firstOrCreate([
-            'name'                 => $userName,
-            'slug'                 => $userName,
-            'email'                => $userName . '@domain.com',
-            'password'             => bcrypt($userName),
-            'is_active'            => 1,
-            'is_office_login_only' => 0
-        ]);
+        $user = User::firstOrCreate(
+            ['email' => $userName . '@domain.com'],
+            [
+                'name'                 => $userName,
+                'slug'                 => $userName,
+                'password'             => bcrypt($userName),
+                'is_active'            => 1,
+                'is_office_login_only' => 0,
+            ]
+        );
         //generate image
         $name      = get_initials($user->name);
         $id        = $user->id . '.png';
@@ -33,10 +35,12 @@ class UserDatabaseSeeder extends Seeder
         $user->save();
 
         $role = Role::where('name', $userName)->first();
-        RoleUser::firstOrCreate([
-            'role_id' => $role->id,
-            'user_id' => $user->id
-        ]);
+        if ($role) {
+            RoleUser::firstOrCreate([
+                'role_id' => $role->id,
+                'user_id' => $user->id
+            ]);
+        }
     }
     public function run()
     {
@@ -55,10 +59,10 @@ class UserDatabaseSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'delete_pests', 'label' => 'Delete Pests', 'module' => 'Pests']);
         Permission::firstOrCreate(['name' => 'edit_pests', 'label' => 'Edit Pests', 'module' => 'Pests']);
 
-        Permission::firstOrCreate(['name' => 'view_collectors', 'label' => 'View Collectos', 'module' => 'Collectos']);
-        Permission::firstOrCreate(['name' => 'create_collectors', 'label' => 'Create Collectos', 'module' => 'Collectos']);
-        Permission::firstOrCreate(['name' => 'delete_collectors', 'label' => 'Delete Collectos', 'module' => 'Collectos']);
-        Permission::firstOrCreate(['name' => 'edit_collectors', 'label' => 'Edit Collectos', 'module' => 'Collectos']);
+        Permission::firstOrCreate(['name' => 'view_collectors', 'label' => 'View Collectors', 'module' => 'Collectors']);
+        Permission::firstOrCreate(['name' => 'create_collectors', 'label' => 'Create Collectors', 'module' => 'Collectors']);
+        Permission::firstOrCreate(['name' => 'delete_collectors', 'label' => 'Delete Collectors', 'module' => 'Collectors']);
+        Permission::firstOrCreate(['name' => 'edit_collectors', 'label' => 'Edit Collectors', 'module' => 'Collectors']);
 
         Permission::firstOrCreate(['name' => 'view_reports', 'label' => 'View Reports', 'module' => 'Reports']);
         Permission::firstOrCreate(['name' => 'create_reports', 'label' => 'Create Reports', 'module' => 'Reports']);

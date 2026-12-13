@@ -22,8 +22,8 @@ class User extends Authenticatable
     use SoftDeletes;
     use HasApiTokens;
 
-    protected     $guarded    = [];
-    protected     $hidden     = ['remember_token'];
+    protected     $guarded    = ['id'];
+    protected     $hidden     = ['password', 'remember_token', 'two_fa_secret_key', 'invite_token'];
     public string $label      = 'name';
     public string $section    = 'Users';
     public array  $searchable = ['name', 'email'];

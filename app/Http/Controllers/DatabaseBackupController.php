@@ -45,18 +45,43 @@ class DatabaseBackupController extends Controller
 
         $path = $directory . DIRECTORY_SEPARATOR . $filename;
 
-        $mysqldump = '"C:\\wamp64\\bin\\mysql\\mysql8.0.31\\bin\\mysqldump.exe"';
-        $command = "$mysqldump --host=$host --user=$username";
+        $mysqldump = Config::get('database.connections.mysql.dump_binary_path') ?: 'mysqldump';
+        $command = sprintf(
+            '%s --host=%s --user=%s %s > %s',
+            escapeshellcmd($mysqldump),
+            escapeshellarg((string) $host),
+            escapeshellarg((string) $username),
+            escapeshellarg((string) $database),
+            escapeshellarg($path)
+        );
 
+        $descriptors = [
+            0 => ['pipe', 'r'],
+            1 => ['pipe', 'w'],
+            2 => ['pipe', 'w'],
+        ];
+
+        $env = $_ENV;
         if (! empty($password)) {
-            $command .= ' --password=' . escapeshellarg($password);
+            $env['MYSQL_PWD'] = (string) $password;
         }
 
-        $command .= ' ' . escapeshellarg($database) . ' > ' . escapeshellarg($path);
+        $result = 1;
+        $process = proc_open($command, $descriptors, $pipes, null, $env);
+        if (is_resource($process)) {
+            fclose($pipes[0]);
+            stream_get_contents($pipes[1]);
+            fclose($pipes[1]);
+            stream_get_contents($pipes[2]);
+            fclose($pipes[2]);
+            $result = proc_close($process);
+        }
 
-        exec($command, $output, $result);
+        if ($result !== 0 || ! file_exists($path) || ! is_readable($path) || filesize($path) === 0) {
+            if (file_exists($path)) {
+                @unlink($path);
+            }
 
-        if ($result !== 0 || ! file_exists($path) || ! is_readable($path)) {
             Log::error('Database backup failed.', [
                 'database' => '[redacted]',
                 'host' => '[redacted]',

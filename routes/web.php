@@ -15,11 +15,9 @@ use App\Http\Controllers\{
     ReportController,
     UserController,
     ChartController,
-    TestController,
     DatabaseBackupController,
     AllDetailsController,
 };
-use App\Exports\UsersExport;
 use App\Http\Livewire\{
     Admin\Dashboard,
     Admin\AuditTrails,
@@ -35,11 +33,10 @@ use App\Http\Livewire\{
     Admin\Programs\ConductedPrograms,
     Collector\CollectorLivewire,
     DeputyDirector\DeputyDashboard,
-    PDA\PDADashboard,
+    PDA\Pdadash,
     ExtensionAndTrainingDirector\DashboardExtensionAndTrainingDirector,
     LocationManager,
 };
-use App\Http\Livewire\PDA\Pdadash;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,9 +44,7 @@ use App\Http\Livewire\PDA\Pdadash;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/dashboard', Dashboard::class)->name('dashboard');
-
-Route::middleware(['web', 'guest'])->group(function () {
+Route::middleware(['guest'])->group(function () {
     Route::get('/', [LoginController::class, 'showLoginForm']);
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
@@ -75,14 +70,39 @@ Route::middleware(['web', 'guest'])->group(function () {
 | Shared Authenticated Routes (Admin & Collector)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware'])->group(function () {
+Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware'])->group(function () {
+    Route::get('/dashboard', Dashboard::class)->name('dashboard');
+
     // Two-Factor Authentication
     Route::prefix('admin')->group(function () {
         Route::get('/2fa', [TwoFaController::class, 'index'])->name('2fa');
-        Route::post('/2fa', [TwoFaController::class, 'update'])->name('2fa.update');
+        Route::post('/2fa', [TwoFaController::class, 'update'])->middleware('throttle:10,1')->name('2fa.update');
         Route::get('/2fa-setup', [TwoFaController::class, 'setup'])->name('2fa-setup');
-        Route::post('/2fa-setup', [TwoFaController::class, 'setupUpdate'])->name('2fa-setup.update');
+        Route::post('/2fa-setup', [TwoFaController::class, 'setupUpdate'])->middleware('throttle:10,1')->name('2fa-setup.update');
     });
+
+    Route::get('/app-help', function () {
+        return view('help.index');
+    })->name('help');
+
+    Route::get('/weeklyPestRiskIndex', function () {
+        return view('chart.Weekly-Pest-Risk-Index');
+    })->name('weekly-pest-risk.index');
+    Route::get('/pestseasoncomparison', function () {
+        return view('chart.pest-season-comparison');
+    })->name('pest-season-comparison');
+    Route::get('/pesttempcomparison', function () {
+        return view('chart.pest-temp-comparison');
+    })->name('pest-temp-comparison');
+    Route::get('/pestraincomparison', function () {
+        return view('chart.pest-rain-comparison');
+    })->name('pest-rain-comparison');
+    Route::get('/pestricecomparison', function () {
+        return view('chart.pest-rice-variety-comparison');
+    })->name('pest-rice-variety-comparison');
+    Route::get('/pestBothSeasonCombined', function () {
+        return view('chart.pest-both-season-combined');
+    })->name('pest-both-season-combined');
 
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
@@ -117,6 +137,7 @@ Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:admin
     Route::get('/admin-collector-view/{id}', [CollectorController::class, 'adminCollectorView'])->name('admin.collectors.view');
 
     // Pest Data
+    Route::get('/collector-pest-data/{id}', [PestDataCollectController::class, 'view'])->name('admin.collector.pest.view');
     Route::get('/collector-show-pest_data/{id}', [PestDataCollectController::class, 'show'])->name('admin.collector.pest.show');
     Route::delete('/pestdata/{id}', [PestDataCollectController::class, 'adminDestroy'])->name('admin.pestdata.destroy');
 
@@ -126,7 +147,7 @@ Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:admin
     Route::put('/pest/{id}', [PestController::class, 'update'])->name('pest.update');
 
     // Reports
-    Route::resource('report', ReportController::class);
+    Route::resource('report', ReportController::class)->only(['index']);
     Route::get('/export-last2weeksDataexportToPDF/{id}', [ReportController::class, 'last2weeksDataexportToPDF'])->name('export.last2weeksDataexportToPDF');
     Route::get('/export-collectors-list', [ReportController::class, 'collectorsList'])->name('export.collectorsList');
     Route::get('/export-reportOfOtherInfo', [ReportController::class, 'reportOfOtherInfo'])->name('export.reportOfOtherInfo');
@@ -138,9 +159,7 @@ Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:admin
     Route::get('/chart/show/allSeason', [ChartController::class, 'allSeasonChart'])->name('chart.show.allSeason');
 
     // Export
-
     Route::post('/export-allpestdata', [UserController::class, 'allpestdata'])->name('export.allpestdata');
-    Route::post('/export', [UsersExport::class, 'export'])->name('export');
 
     // Conducted Programs
     Route::get('conducted-programs', ConductedPrograms::class)->name('admin.conducted-programs');
@@ -166,7 +185,7 @@ Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:colle
     Route::post('/store', [CollectorController::class, 'store'])->name('collector.store');
     Route::get('/edit/{id}', [CollectorController::class, 'edit'])->name('collector.edit');
     Route::put('/{id}', [CollectorController::class, 'update'])->name('collector.update');
-    Route::delete('/collector/{collector}/destroy', [CollectorController::class, 'collectordestroy'])->name('collector.destroy');
+    Route::delete('/{collector}/destroy', [CollectorController::class, 'collectordestroy'])->name('collector.destroy');
 
     // Pest Data
     Route::prefix('pestdata')->group(function () {
@@ -179,46 +198,16 @@ Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:colle
         Route::put('/{id}', [PestDataCollectController::class, 'update'])->name('pestdata.update');
         Route::delete('/{id}', [PestDataCollectController::class, 'destroy'])->name('pestdata.destroy');
     });
-
-    Route::get('/help', function () {
-        return view('help.index');
-    })->name('help');
 });
 
 
 
-Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:deputyDirector'])->prefix('deputy')->group(function () {
+Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware', 'role:deputyDirector'])->prefix('deputy')->group(function () {
     Route::get('/', DeputyDashboard::class)->name('deputy.dashboard');
 });
-Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:pda'])->prefix('pda')->group(function () {
+Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware', 'role:pda'])->prefix('pda')->group(function () {
     Route::get('/', Pdadash::class)->name('pda.dashboard');
 });
-Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:extensionAndTrainingDirector'])->prefix('extensionAndTrainingDirector')->group(function () {
+Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware', 'role:extensionAndTrainingDirector'])->prefix('extensionAndTrainingDirector')->group(function () {
     Route::get('/', DashboardExtensionAndTrainingDirector::class)->name('extensionAndTrainingDirector.dashboard');
 });
-
-Route::get('/weeklyPestRiskIndex', function () {
-    return view('chart.Weekly-Pest-Risk-Index');
-})->name('weekly-pest-risk.index');
-Route::get('/pestseasoncomparison', function () {
-    return view('chart.pest-season-comparison');
-})->name('pest-season-comparison');
-Route::get('/pesttempcomparison', function () {
-    return view('chart.pest-temp-comparison');
-})->name('pest-temp-comparison');
-Route::get('/pestraincomparison', function () {
-    return view('chart.pest-rain-comparison');
-})->name('pest-rain-comparison');
-Route::get('/pestricecomparison', function () {
-    return view('chart.pest-rice-variety-comparison');
-})->name('pest-rice-variety-comparison');
-Route::get('/pestBothSeasonCombined', function () {
-    return view('chart.pest-both-season-combined');
-})->name('pest-both-season-combined');
-
-
-// Test Routes
-Route::get('test', function () {
-    return view('test');
-})->name('test.t');
-Route::get('testcontroller', [TestController::class, 'index']);

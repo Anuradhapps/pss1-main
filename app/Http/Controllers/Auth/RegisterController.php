@@ -69,7 +69,7 @@ class RegisterController extends Controller
         // ---------------------------------------------------------
         // 6. Assign collector role
         // ---------------------------------------------------------
-        $role = Role::where('label', 'collector')->first();
+        $role = Role::where('name', 'collector')->orWhere('label', 'collector')->first();
 
         if ($role) {
             RoleUser::create([
@@ -79,19 +79,16 @@ class RegisterController extends Controller
         }
 
         // ---------------------------------------------------------
-        // 7. Add registration log
-        // ---------------------------------------------------------
-        add_user_log([
-            'title'        => 'registered ' . $user->name,
-            'reference_id' => $user->id,
-            'section'      => 'Auth',
-            'type'         => 'Register',
-        ]);
-
-        // ---------------------------------------------------------
-        // 8. Login newly registered user
+        // 7. Login newly registered user and add registration log
         // ---------------------------------------------------------
         Auth::loginUsingId($user->id);
+
+        add_user_log([
+            'title'   => 'registered ' . $user->name,
+            'id'      => $user->id,
+            'section' => 'Auth',
+            'type'    => 'Register',
+        ]);
 
         return redirect('dashboard');
     }

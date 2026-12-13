@@ -28,7 +28,10 @@ class Roles extends Base
 
     public function builder()
     {
-        return Role::orderBy($this->sortField, $this->sortAsc ? 'asc' : 'desc');
+        $allowedSortFields = ['name', 'label', 'created_at'];
+        $sortField = in_array($this->sortField, $allowedSortFields, true) ? $this->sortField : 'name';
+
+        return Role::orderBy($sortField, $this->sortAsc ? 'asc' : 'desc');
     }
 
     public function sortBy(string $field): void
@@ -55,7 +58,13 @@ class Roles extends Base
 
     public function deleteRole($id): void
     {
+        abort_if_cannot('delete_roles');
+
         $role = $this->builder()->findOrFail($id);
+
+        if ($role->name === 'admin') {
+            abort(403, 'Cannot delete the admin role.');
+        }
 
         DB::transaction(function () use ($role): void {
             $role->permissions()->detach();

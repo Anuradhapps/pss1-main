@@ -29,7 +29,8 @@
             'gallMidge' => 'Gall Midge',
             'thrips' => 'Thrips',
             'leaffolder' => 'Leaffolder',
-            'bphwbph' => 'BPH/WBPH',
+            'yellowStemBorer' => 'Yellow Stem Borer',
+            'bphWbph' => 'BPH/WBPH',
             'paddyBug' => 'Paddy Bug',
         ];
         if (!empty($values)) {
@@ -97,9 +98,15 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach ($pestDataByVariety as $variety => $pestData)
             @php
-                $maxPestKey = array_keys($pestData, max($pestData))[0];
-                $maxPestCount = max($pestData);
-                $maxPestLabel = $pestNameMap[$maxPestKey] ?? $maxPestKey;
+                if (!empty($pestData)) {
+                    $maxPestCount = max($pestData);
+                    $maxPestKey = array_keys($pestData, $maxPestCount)[0] ?? 'N/A';
+                    $maxPestLabel = $pestNameMap[$maxPestKey] ?? $maxPestKey;
+                } else {
+                    $maxPestCount = 0;
+                    $maxPestKey = 'N/A';
+                    $maxPestLabel = 'No data';
+                }
             @endphp
             <div
                 class="bg-white dark:bg-slate-900 rounded-xl shadow p-4 border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all duration-200">

@@ -14,15 +14,20 @@ trait HasRoles
 
     public function assignRole($role): Model
     {
-        return $this->roles()->save(
-            Role::whereName($role)->firstOrFail()
-        );
+        $roleModel = Role::whereName($role)->firstOrFail();
+        $this->roles()->syncWithoutDetaching([$roleModel->id]);
+
+        return $roleModel;
     }
 
     public function hasRole($role): bool
     {
         if (is_string($role)) {
             return $this->roles->contains('name', $role);
+        }
+
+        if (is_array($role)) {
+            return $this->roles->whereIn('name', $role)->isNotEmpty();
         }
 
         return !!$role->intersect($this->roles)->count();

@@ -44,10 +44,10 @@
             @forelse ($notifications as $notification)
                 <div class="relative px-5 py-4 transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50 group">
                     @if (!empty($notification->link))
-                        <a href="{{ $notification->link }}" class="absolute inset-0 z-10 rounded-lg"></a>
+                        <a href="{{ $notification->link }}" class="absolute inset-0 z-30 rounded-lg"></a>
                     @endif
 
-                    <div class="relative z-20 flex items-start gap-4">
+                    <div class="relative z-10 flex items-start gap-4">
                         <!-- Icon Placeholder (Optional) -->
                         <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i class="fas fa-envelope"></i>

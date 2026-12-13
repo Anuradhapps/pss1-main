@@ -52,6 +52,7 @@ class Permissions extends Base
 
     public function mount(): void
     {
+        parent::mount();
         Paginator::defaultView('vendor.pagination.tailwind');
     }
 

@@ -1,8 +1,18 @@
-<div id="map" style="height: {{ $height }}; width: {{ $width }}; z-index: 10;"></div>
+<div>
+<div id="map" wire:ignore style="height: {{ $height }}; width: {{ $width }}; z-index: 10;"></div>
 
 <script>
     document.addEventListener('livewire:load', function() {
         let map;
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
 
         function initMap() {
             const collectors = @json($collectors);
@@ -24,9 +34,9 @@
 
                 if (isNaN(lat) || isNaN(lng)) return;
 
-                const userName = c.user?.name ?? 'Unknown';
-                const aiRange = c.get_ai_range?.name ?? 'N/A';
-                const riceVariety = c.rice_variety ?? 'Not specified'; // corrected field name
+                const userName = escapeHtml(c.user?.name ?? 'Unknown');
+                const aiRange = escapeHtml(c.get_ai_range?.name ?? 'N/A');
+                const riceVariety = escapeHtml(c.rice_variety ?? 'Not specified');
 
                 L.marker([lat, lng])
                     .addTo(map)
@@ -43,9 +53,6 @@
         }
 
         initMap();
-
-        Livewire.hook('message.processed', () => {
-            initMap();
-        });
     });
 </script>
+</div>

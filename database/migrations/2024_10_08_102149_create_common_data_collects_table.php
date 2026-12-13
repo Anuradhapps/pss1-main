@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('common_data_collects', function (Blueprint $table) {
             $table->id();
-            $table->char('user_id')->nullable(false);
+            $table->uuid('user_id')->nullable(false);
             $table->foreignIdFor(Collector::class)->constrained('collectors')->onDelete('cascade')->onUpdate('cascade');
             $table->date('c_date')->nullable(false);
             $table->string('temperature')->nullable(false);

@@ -52,8 +52,8 @@ class Profile extends Base
         return [
             'name'  => 'required|string',
             'image' => 'nullable|image|mimes:png,jpg,gif|max:5120',
-            'email' => 'required|email',
-            'role'  => 'required|exists:roles,id',
+            'email' => 'required|email|unique:users,email,' . $this->user->id,
+            'role'  => 'nullable|exists:roles,id',
         ];
     }
 
@@ -71,10 +71,14 @@ class Profile extends Base
 
     public function update(): void
     {
+        abort_unless(is_admin() || auth()->id() === $this->user->id || can('edit_users'), 403);
+
         $this->validate();
 
-        if ($this->image !== '') {
-            Storage::disk('public')->delete($this->user->image);
+        if (! empty($this->image)) {
+            if (! empty($this->user->image)) {
+                Storage::disk('public')->delete($this->user->image);
+            }
 
             $token = md5(random_int(1, 10) . microtime());
             $name  = $token . '.jpg';
@@ -92,17 +96,18 @@ class Profile extends Base
         $this->user->slug  = Str::slug($this->name);
         $this->user->email = $this->email;
         $this->user->save();
-        if ($this->user->roleUsers) {
 
-            $this->user->roleUsers->update([
-                'role_id' => $this->role,
-            ]);
-        } else {
-
-            RoleUser::create([
-                'user_id' => $this->user->id,
-                'role_id' => $this->role,
-            ]);
+        if (is_admin() && ! empty($this->role)) {
+            if ($this->user->roleUsers) {
+                $this->user->roleUsers->update([
+                    'role_id' => $this->role,
+                ]);
+            } else {
+                RoleUser::create([
+                    'user_id' => $this->user->id,
+                    'role_id' => $this->role,
+                ]);
+            }
         }
 
         add_user_log([

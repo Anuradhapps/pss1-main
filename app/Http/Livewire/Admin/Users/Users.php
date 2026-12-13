@@ -34,14 +34,33 @@ class Users extends Base
 
     public function mount(): void
     {
+        parent::mount();
         $this->paginate = 12;
+    }
+
+    public function updatingName(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingEmail(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingJoined(): void
+    {
+        $this->resetPage();
     }
 
     public function render(): View
     {
         abort_if_cannot('view_users');
 
-        $users = User::with(['roles'])->withCount('collector')->orderBy($this->sortField, $this->sortAsc ? 'asc' : 'desc');
+        $allowedSortFields = ['name', 'email', 'created_at', 'last_logged_in_at', 'is_active'];
+        $sortField = in_array($this->sortField, $allowedSortFields, true) ? $this->sortField : 'name';
+
+        $users = User::with(['roles'])->withCount('collector')->orderBy($sortField, $this->sortAsc ? 'asc' : 'desc');
 
         if ($this->name) {
             $users->where('name', 'like', '%' . $this->name . '%');
@@ -90,17 +109,26 @@ class Users extends Base
 
     public function deleteUser($id): void
     {
+        abort_if_cannot('delete_users');
+
         $user = User::findOrFail($id);
+
+        if ($user->id === auth()->id()) {
+            flash('You cannot delete your own account.')->warning();
+            return;
+        }
 
         if ($user->forceDelete()) {
             $this->dispatchBrowserEvent('close-modal');
         } else {
-            dd('Delete operation failed');
+            flash('Delete operation failed.')->error();
         }
     }
 
     public function resendInvite($id): void
     {
+        abort_if_cannot('add_users');
+
         $user = User::findOrFail($id);
         Mail::send(new SendInviteMail($user));
 

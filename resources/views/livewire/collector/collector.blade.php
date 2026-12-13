@@ -81,7 +81,7 @@
                 <div
                     class="flex flex-col sm:flex-row gap-3 justify-end items-center pt-5 mt-2 border-t border-slate-100 dark:border-slate-700/50">
                     <button type="button"
-                        wire:click="$set('query', ''); $set('nameSearch', ''); $set('selectedDistricts', []);"
+                        wire:click="resetAllFilters"
                         @click="showFilters = false"
                         class="w-full sm:w-auto inline-flex justify-center items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white py-2 px-4 rounded-lg transition-colors focus:outline-none">
                         <i class="fas fa-undo opacity-70 text-xs"></i> Clear Filters

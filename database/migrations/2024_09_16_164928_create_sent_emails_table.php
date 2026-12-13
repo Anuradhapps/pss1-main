@@ -10,13 +10,13 @@ class CreateSentEmailsTable extends Migration
     {
         Schema::create('sent_emails', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->date('date')->nullable();
+            $table->dateTime('date')->nullable();
             $table->string('from')->nullable();
             $table->text('to')->nullable();
             $table->text('cc')->nullable();
             $table->text('bcc')->nullable();
             $table->string('subject')->nullable();
-            $table->text('body');
+            $table->longText('body')->nullable();
             $table->timestamps();
         });
     }

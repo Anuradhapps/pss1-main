@@ -13,15 +13,16 @@
 
 	<x-form action="{{ route('2fa-setup.update') }}">
 
-		<x-form.input name="secretKey" type="hidden">{{ $secretKey }}</x-form.input>
-
 		<x-form.input name="code" label="Code">{{ old('code') }}</x-form.input>
 
 		<p><button class="justify-center w-full btn btn-primary">Verify Code</button></p>
 
-		<p><a href="{{ route('logout') }}" class="float-right">Logout</a></p>
-
 	</x-form>
+
+	<form method="POST" action="{{ route('logout') }}" class="mt-2 text-right">
+		@csrf
+		<button type="submit" class="text-sm underline">Logout</button>
+	</form>
 
 </x-auth-card>
 </x-guest-layout>

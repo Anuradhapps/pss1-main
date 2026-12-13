@@ -49,6 +49,7 @@ class Edit extends Base
 
     public function mount(): void
     {
+        parent::mount();
         $this->label = $this->role->label ?? '';
 
         if (isset($this->role->permissions)) {

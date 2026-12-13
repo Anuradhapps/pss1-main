@@ -25,7 +25,7 @@ return new class extends Migration
             $table->integer('location_9');
             $table->integer('location_10');
             $table->integer('total')->nullable();
-            $table->integer('mean');
+            $table->decimal('mean', 8, 2)->default(0);
             $table->integer('code');
             $table->foreign('common_data_collectors_id')->references('id')->on('common_data_collects')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();

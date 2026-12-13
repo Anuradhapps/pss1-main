@@ -87,7 +87,7 @@ class DashboardExtensionAndTrainingDirector extends Component
     public function updated($propertyName)
     {
         if (in_array($propertyName, ['searchNumber', 'search', 'selectedDistrict', 'selectedSeason'])) {
-
+            $this->resetPage();
             $this->selectedSeasonUserCount = $this->getFilteredCollectorsCount();
         }
     }
@@ -213,14 +213,19 @@ class DashboardExtensionAndTrainingDirector extends Component
 
     public function viewCollector($collectorId)
     {
-        $this->selectedCollector = Collector::with([
+        $collector = Collector::with([
             'user',
             'getAiRange',
             'riceSeason',
             'commonDataCollect',
             'region'
-        ])->find($collectorId);
+        ])->where('region_id', $this->regionId)->find($collectorId);
 
+        if (! $collector) {
+            return;
+        }
+
+        $this->selectedCollector = $collector;
         $this->showModal = true;
         $this->pestData = app(PestDataCollectController::class)->avarageCalculate(collect([$this->selectedCollector]));
     }
@@ -291,13 +296,13 @@ class DashboardExtensionAndTrainingDirector extends Component
     public function getSeasonUserCount($seasonId)
     {
         return Collector::where('rice_season_id', $seasonId)
-            ->whereHas('region', fn($q) => $q->where('region_id', $this->regionId))
+            ->where('region_id', $this->regionId)
             ->count();
     }
 
     public function getTotalUsers()
     {
-        return Collector::whereHas('region', fn($q) => $q->where('region_id', $this->regionId))->count();
+        return Collector::where('region_id', $this->regionId)->count();
     }
 
     public function getRecentActivities()

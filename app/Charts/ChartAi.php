@@ -16,17 +16,9 @@ class ChartAi
 
     public function build($collector): \ArielMejiaDev\LarapexCharts\BarChart
     {
-        try {
-            if ($collector->commonDataCollect->isEmpty()) {
-                throw new Exception('No data available');
-            }
-        } catch (Exception $e) {
-            return redirect()->route('chart.index')->with('error', 'No pest data available for this AI range.');
-        }
-
-        // Get pest names (excluding 'Number_Of_Tillers')
-        $firstEntry = $collector->commonDataCollect->first();
-        $pestNames = $firstEntry->pestDataCollect
+        // Get pest names across all entries (excluding 'Number_Of_Tillers')
+        $pestNames = $collector->commonDataCollect
+            ->flatMap(fn ($entry) => $entry->pestDataCollect)
             ->where('pest_name', '!=', 'Number_Of_Tillers')
             ->pluck('pest_name')
             ->map(function ($name) {
@@ -53,10 +45,16 @@ class ChartAi
             '#607D8B'
         ];
 
+        $provinceName = $collector->getProvince?->name ?? 'N/A';
+        $districtName = $collector->getDistrict?->name ?? 'N/A';
+        $ascName = $collector->getAsCenter?->name ?? 'N/A';
+        $aiRangeName = $collector->getAiRange?->name ?? 'N/A';
+        $seasonName = $collector->riceSeason?->name ?? 'N/A';
+
         $chart = $this->chart->barChart()
             ->setTitle("Pest Infestation Levels")
             ->setSubtitle(
-                "{$collector->getProvince->name} > {$collector->getDistrict->name} > {$collector->getAsCenter->name} > {$collector->getAiRange->name} ({$collector->riceSeason->name})"
+                "{$provinceName} > {$districtName} > {$ascName} > {$aiRangeName} ({$seasonName})"
             )
             ->setXAxis($pestNames)
             ->setColors($colorPalette)
@@ -86,7 +84,7 @@ class ChartAi
     private function normalizePestName($name)
     {
         return match ($name) {
-            'Brown Planthopper / WBPH' => 'BPH+WBPH',
+            'BPH / WBPH', 'Brown Planthopper / WBPH' => 'BPH+WBPH',
             'Leaf Folder' => 'Leaffolder',
             'YSB' => 'Yellow Stem Borer',
             default => $name,

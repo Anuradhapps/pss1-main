@@ -71,7 +71,7 @@
 
             <x-buttons.button-1 type="submit" color="blue" href="" icon="fas fa-save" class="w-full">
                 Save
-                </x-button>
+            </x-buttons.button-1>
 
         </x-form>
     </div>

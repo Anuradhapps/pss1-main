@@ -60,7 +60,7 @@
             </div>
         </div>
         <div class="mt-6 text-gray-800 text-sm">
-            <iframe src="{{ route('admin.settings.sent-emails.body', ['id' => $emailKeys->id]) }}" width="100%" height="600px"></iframe>
+            <iframe src="{{ route('admin.settings.sent-emails.body', ['id' => $emailKeys->id]) }}" sandbox="" width="100%" height="600px"></iframe>
         </div>
     </article>
 

@@ -11,10 +11,13 @@ class ClearLog extends Command
 
     public function handle()
     {
-        $f = fopen(storage_path('logs/laravel.log'), "r+");
-        if ($f !== false) {
-            ftruncate($f, 0);
-            fclose($f);
+        $logPath = storage_path('logs/laravel.log');
+        if (file_exists($logPath)) {
+            $f = fopen($logPath, "r+");
+            if ($f !== false) {
+                ftruncate($f, 0);
+                fclose($f);
+            }
         }
 
         $this->comment('Logged cleared');

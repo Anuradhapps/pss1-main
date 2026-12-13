@@ -53,7 +53,7 @@ class ConductedPrograms extends Component
     public function viewUsers($id)
     {
         $program = ConductedProgram::findOrFail($id);
-        $this->fullProgram = ConductedProgram::findOrFail($id);
+        $this->fullProgram = $program;
 
 
         // Define datetime range
@@ -70,6 +70,8 @@ class ConductedPrograms extends Component
 
     public function store()
     {
+        abort_unless(is_admin(), 403);
+
         $this->validate([
             'program_name' => 'required|string|max:255',
             'district' => 'required|string|max:255',
@@ -100,6 +102,8 @@ class ConductedPrograms extends Component
 
     public function edit($id)
     {
+        abort_unless(is_admin(), 403);
+
         $program = ConductedProgram::findOrFail($id);
         $this->program_id = $id;
         $this->program_name = $program->program_name;
@@ -115,7 +119,9 @@ class ConductedPrograms extends Component
 
     public function delete($id)
     {
-        ConductedProgram::find($id)->delete();
+        abort_unless(is_admin(), 403);
+
+        ConductedProgram::findOrFail($id)->delete();
         session()->flash('message', 'Program deleted successfully.');
     }
 }

@@ -73,7 +73,7 @@ class CollectorController extends Controller
         return view('collectors.index', [
             'collectors' => $collectors,
             'seasons' => RiceSeason::all(),
-            'districts' => District::all(),
+            'districts' => district::all(),
         ]);
     }
 
@@ -153,7 +153,7 @@ class CollectorController extends Controller
             //  'gps_lati' => 'required',
             //  'gps_long' => 'required',
             'rice_variety' => 'required',
-            'date_establish' => 'required',
+            'date_establish' => 'required|date_format:d-m-Y',
             'established_method' => 'required',
 
         ]);
@@ -183,9 +183,10 @@ class CollectorController extends Controller
             session()->flash('success', 'Collector Created successfully!');
             return redirect(route('collector.index'));
         } elseif (has_role('admin')) {
-            $collectors = Collector::all();
-            return redirect(route('admin.collector.records'))->with('success', 'Collector updated successfully.');
+            return redirect(route('admin.collector.records'))->with('success', 'Collector created successfully.');
         }
+
+        return redirect()->route('dashboard');
     }
     /**
      * Display the specified resource.
@@ -220,7 +221,7 @@ class CollectorController extends Controller
         $this->authorize('view', $collector);
 
         $seasonId = $collector->rice_season_id;
-        $season = RiceSeason::find($seasonId)->name;
+        $season = RiceSeason::find($seasonId)?->name ?? 'Unknown Season';
         $provinces = Province::all();
         $districts = district::all();
         $as_centers = As_center::all();
@@ -255,7 +256,7 @@ class CollectorController extends Controller
             // 'gps_lati' => 'required',
             // 'gps_long' => 'required',
             'rice_variety' => 'required',
-            'date_establish' => 'required',
+            'date_establish' => 'required|date_format:d-m-Y',
             'established_method' => 'required',
         ]);
 
@@ -280,9 +281,10 @@ class CollectorController extends Controller
             session()->flash('success', 'Collector Updated successfully!');
             return redirect(route('collector.index'));
         } elseif (has_role('admin')) {
-            $collectors = Collector::all();
             return redirect()->route('admin.collector.records')->with('success', 'Collector Updated successfully!');
         }
+
+        return redirect()->route('dashboard');
     }
 
     // In your controller
@@ -290,7 +292,7 @@ class CollectorController extends Controller
 
     public function getDistricts($provinceId)
     {
-        $districts = District::where('province_id', $provinceId)->get();
+        $districts = district::where('province_id', $provinceId)->get();
         return response()->json($districts);
     }
 
@@ -333,19 +335,18 @@ class CollectorController extends Controller
 
     public function getCollectorCount($seasonId = null, $provinceId = null, $districtId = null, $asCenterId = null, $aiRangeId = null)
     {
-        if ($seasonId = null) {
-            $collectorCount = Collector::all()->count();
-            return $collectorCount;
-        } elseif ($provinceId != null) {
-            $collectorCount = Collector::where('rice_season_id', $seasonId)->where('province', $provinceId)->count();
-        } elseif ($districtId != null) {
-            $collectorCount = Collector::where('rice_season_id', $seasonId)->where('district', $districtId)->count();
-        } elseif ($asCenterId != null) {
-            $collectorCount = Collector::where('rice_season_id', $seasonId)->where('asc', $asCenterId)->count();
-        } elseif ($aiRangeId != null) {
-            $collectorCount = Collector::where('rice_season_id', $seasonId)->where('ai_range', $aiRangeId)->count();
-        } else {
-            dd('No Collector data found');
+        if ($seasonId === null) {
+            return Collector::count();
+        } elseif ($provinceId !== null) {
+            return Collector::where('rice_season_id', $seasonId)->where('province', $provinceId)->count();
+        } elseif ($districtId !== null) {
+            return Collector::where('rice_season_id', $seasonId)->where('district', $districtId)->count();
+        } elseif ($asCenterId !== null) {
+            return Collector::where('rice_season_id', $seasonId)->where('asc', $asCenterId)->count();
+        } elseif ($aiRangeId !== null) {
+            return Collector::where('rice_season_id', $seasonId)->where('ai_range', $aiRangeId)->count();
         }
+
+        return 0;
     }
 }

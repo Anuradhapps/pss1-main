@@ -11,18 +11,14 @@ return new class extends Migration
     public function up()
     {
         Schema::table('collectors', function (Blueprint $table) {
-            Schema::table('collectors', function (Blueprint $table) {
-                $table->string('established_method')->nullable();
-            });
+            $table->string('established_method')->nullable();
         });
     }
 
     public function down()
     {
         Schema::table('collectors', function (Blueprint $table) {
-            Schema::table('collectors', function (Blueprint $table) {
-                $table->dropColumn('established_method');
-            });
+            $table->dropColumn('established_method');
         });
     }
 };

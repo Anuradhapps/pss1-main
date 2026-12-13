@@ -4,9 +4,10 @@
 
     @include('errors.success')
 
-    <p>{{ $user->invite->name }} has invited you to join {{ config('app.name') }}.</p>
+    <p>{{ $user->invite?->name ?? 'An administrator' }} has invited you to join {{ config('app.name') }}.</p>
 
     <x-form action="{{ route('join.update', ['id' => $user->id]) }}" method="put">
+        <input type="hidden" name="invite_token" value="{{ $user->invite_token }}">
 
         <x-form.input type="text" label='Name' name="name">{{ $user->name }}</x-form.input>
         <x-form.input type="text" label='Email' disabled>{{ $user->email }}</x-form.input>

@@ -27,21 +27,22 @@ class UsersExport implements FromCollection, WithHeadings
 
         // Eager load relationships to avoid N+1 problem
         $commonDataCollects = CommonDataCollect::with([
-            'user.collector.getDistrict',
-            'user.collector.getAsCenter',
-            'user.collector.getAiRange',
+            'user',
+            'collector.getDistrict',
+            'collector.getAsCenter',
+            'collector.getAiRange',
             'pestDataCollect'
         ])->whereBetween('c_date', [$startDate, $endDate])->get();
 
         foreach ($commonDataCollects as $cdata) {
-            $userCollector = $cdata->user->collector;
+            $userCollector = $cdata->collector ?? $cdata->user?->collector;
 
             foreach ($cdata->pestDataCollect as $pdata) {
                 $result[] = [
                     'Created At'             => $cdata->created_at,
                     'Data Collected Date'    => $cdata->c_date,
-                    'Name'                   => $cdata->user->name,
-                    'Email'                  => $cdata->user->email,
+                    'Name'                   => $cdata->user?->name ?? 'Deleted User',
+                    'Email'                  => $cdata->user?->email ?? 'N/A',
                     'Phone Number'           => $userCollector->phone_no ?? 'N/A',
                     'District'               => $userCollector->getDistrict->name ?? 'N/A',
                     'ASC'                    => $userCollector->getAsCenter->name ?? 'N/A',

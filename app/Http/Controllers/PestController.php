@@ -22,11 +22,11 @@ class PestController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required'
+        $validated = $request->validate([
+            'name' => 'required|string|max:255'
         ]);
 
-        Pest::create($request->all());
+        Pest::create($validated);
         return redirect()->route('pest.index')->with('success', 'Pest created successfully.');
     }
 
@@ -43,11 +43,11 @@ class PestController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'name' => 'required'
+        $validated = $request->validate([
+            'name' => 'required|string|max:255'
         ]);
         $pest = Pest::findOrFail($id);
-        $pest->update($request->all());
+        $pest->update($validated);
         return redirect()->route('pest.index')->with('success', 'Pest updated successfully.');
     }
 

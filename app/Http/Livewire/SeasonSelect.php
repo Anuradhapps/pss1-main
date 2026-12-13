@@ -37,6 +37,14 @@ class SeasonSelect extends Component
     }
 
     public function updatedselectedSeason(){
+        $this->selectedProvince = null;
+        $this->selectedDistrict = null;
+        $this->selectedAsCenter = null;
+        $this->selectedAiRange = null;
+        $this->districts = collect();
+        $this->asCenters = collect();
+        $this->aiRanges = collect();
+
         $this->provinces = Province::all();
         $liveCollectors = Collector::where('rice_season_id', $this->selectedSeason)
             ->get(['province', 'district', 'asc', 'ai_range']);
@@ -49,14 +57,23 @@ class SeasonSelect extends Component
     }
     public function updatedselectedProvince()
     {
+        $this->selectedDistrict = null;
+        $this->selectedAsCenter = null;
+        $this->selectedAiRange = null;
+        $this->asCenters = collect();
+        $this->aiRanges = collect();
         $this->districts = district::where('province_id', $this->selectedProvince)->get();
     }
     public function updatedselectedDistrict()
     {
+        $this->selectedAsCenter = null;
+        $this->selectedAiRange = null;
+        $this->aiRanges = collect();
         $this->asCenters = As_center::where('district_id', $this->selectedDistrict)->get();
     }
     public function updatedselectedAsCenter()
     {
+        $this->selectedAiRange = null;
         $this->aiRanges = AiRange::where('as_center_id', $this->selectedAsCenter)->get();
     }
     public function render()

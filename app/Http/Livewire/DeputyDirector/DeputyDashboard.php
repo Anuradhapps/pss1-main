@@ -93,9 +93,17 @@ class DeputyDashboard extends Component
     // Load collector details by ID and show modal
     public function viewCollector($collectorId)
     {
-        $this->selectedCollector = Collector::with(['user', 'getAiRange', 'riceSeason', 'commonDataCollect', 'region'])->find($collectorId);
+        $collector = Collector::with(['user', 'getAiRange', 'riceSeason', 'commonDataCollect', 'region'])
+            ->where('district', $this->district->id)
+            ->where('region_id', $this->regionId)
+            ->find($collectorId);
+
+        if (! $collector) {
+            return;
+        }
+
+        $this->selectedCollector = $collector;
         $this->showModal = true;
-        // Call average calculation (assuming it accepts a single collector model or ID)
         $this->pestData = app(PestDataCollectController::class)->avarageCalculate(collect([$this->selectedCollector]));
     }
     // Close modal
@@ -214,7 +222,7 @@ class DeputyDashboard extends Component
         $this->resetPage();
     }
 
-    public function updatedSelectedDistrict()
+    public function updatedSelectedAiRange()
     {
         $this->resetPage();
     }
@@ -256,8 +264,8 @@ class DeputyDashboard extends Component
 
         // Group by region
         $regions = [];
+        $regionName = $this->regionId ? (Region::find($this->regionId)?->name ?? 'All Regions') : 'All Regions';
         foreach ($rawData as $districtData) {
-            $regionName = $this->regionId ? Region::find($this->regionId)->name  : 'All Regions';
             if (!isset($regions[$regionName])) {
                 $regions[$regionName] = [
                     'region' => $regionName,
@@ -270,7 +278,7 @@ class DeputyDashboard extends Component
             foreach ($districtData['collectors'] as $col) {
                 $collectors[] = [
                     'name' => $col[0] ?? '',
-                    'ai_range' => $col[1] ?? '',
+                    'ai_range' => $col[2] ?? '',
                     'phone' => $col[3] ?? '',
                     'email' => $col[5] ?? '',
                     'season' => $col[7] ?? $seasonName,

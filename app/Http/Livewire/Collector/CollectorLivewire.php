@@ -40,6 +40,14 @@ class CollectorLivewire extends Component
         $this->resetPage();
     }
 
+    public function resetAllFilters(): void
+    {
+        $this->query = '';
+        $this->nameSearch = '';
+        $this->selectedDistricts = [];
+        $this->resetPage();
+    }
+
     public function edit(Collector $collector)
     {
 
@@ -87,12 +95,14 @@ class CollectorLivewire extends Component
     }
     public function builder()
     {
-        // return Collector::orderBy($this->sortField, $this->sortAsc ? 'asc' : 'desc');
-        $season = new RiceSeasonController;
-        $thisSeason = $season->getSeasson();
+        $allowedSortFields = [
+            'name', 'email', 'dname', 'asname', 'ainame', 'riceSeasonName',
+            'regionName', 'phone_no', 'village', 'rice_variety', 'date_establish',
+            'common_data_collect_count', 'id',
+        ];
+        $sortField = in_array($this->sortField, $allowedSortFields, true) ? $this->sortField : 'name';
 
-        $collector = Collector::join('users', 'collectors.user_id', '=', 'users.id')
-            // ->where('collectors.rice_season_id', '=', $thisSeason['seasonId'])
+        return Collector::join('users', 'collectors.user_id', '=', 'users.id')
             ->join('districts', 'collectors.district', '=', 'districts.id')
             ->join('regions', 'collectors.region_id', '=', 'regions.id')
             ->join('as_centers', 'collectors.asc', '=', 'as_centers.id')
@@ -100,8 +110,6 @@ class CollectorLivewire extends Component
             ->join('rice_seasons', 'collectors.rice_season_id', '=', 'rice_seasons.id')
             ->withCount('commonDataCollect')
             ->select('collectors.user_id', 'rice_seasons.name as riceSeasonName', 'regions.name as regionName', 'collectors.phone_no', 'collectors.id', 'collectors.ai_range', 'collectors.village', 'collectors.gps_lati', 'collectors.gps_long', 'collectors.rice_variety', 'collectors.date_establish', 'users.name', 'users.email', 'districts.name as dname', 'as_centers.name as asname', 'ai_ranges.name as ainame')
-            ->orderBy($this->sortField, $this->sortAsc ? 'asc' : 'desc');
-        return $collector;
-        // return view('collectors.show-collectors')->with('collectors', $collector);
+            ->orderBy($sortField, $this->sortAsc ? 'asc' : 'desc');
     }
 }

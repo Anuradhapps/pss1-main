@@ -15,6 +15,8 @@ class RolesDatabaseSeeder extends Seeder
         Role::firstOrCreate(['name' => 'admin', 'label' => 'Admin']);
         Role::firstOrCreate(['name' => 'collector', 'label' => 'Collector']);
         Role::firstOrCreate(['name' => 'user', 'label' => 'User']);
+        Role::firstOrCreate(['name' => 'pda', 'label' => 'Provincial Director of Agriculture']);
+        Role::firstOrCreate(['name' => 'extensionAndTrainingDirector', 'label' => 'Extension and Training Director']);
         $deputyDirector = Role::firstOrCreate(['name' => 'deputyDirector', 'label' => 'Deputy Director']);
 
         // Assign permissions to deputy director

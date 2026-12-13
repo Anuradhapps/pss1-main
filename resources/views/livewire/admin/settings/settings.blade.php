@@ -18,5 +18,5 @@
             <h2 class="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Application Settings</h2>
             <livewire:admin.settings.application-settings />
         </div>
-
     </div>
+</div>

@@ -68,14 +68,27 @@ class PestDataCollectController extends Controller
 
         // If no collector exists, redirect based on role with an error message
         if (is_admin()) {
-            // Redirect admin to create a new collector
-            return redirect()->route('admin.collector.create')
+            return redirect()->route('admin.collector.records')
                 ->with('error', 'Please create a Collector first.');
         }
 
         // Redirect regular collector to their collector creation form
         return redirect()->route('collector.create')
             ->with('error', 'Please create a Collector first.');
+    }
+
+    private function authorizeCollectorAccess(Collector $collector): void
+    {
+        if (! is_admin() && $collector->user_id !== Auth::id()) {
+            abort(403, 'Unauthorized access to collector records.');
+        }
+    }
+
+    private function authorizeCommonDataAccess(CommonDataCollect $commonData): void
+    {
+        if (! is_admin() && $commonData->user_id !== Auth::id() && $commonData->collector?->user_id !== Auth::id()) {
+            abort(403, 'Unauthorized access to pest data record.');
+        }
     }
 
     public function view($id)
@@ -85,6 +98,7 @@ class PestDataCollectController extends Controller
 
         // If collector is found
         if ($collector) {
+            $this->authorizeCollectorAccess($collector);
             $pestCodes = $this->avarageCalculate(collect([$collector]));
 
 
@@ -110,7 +124,7 @@ class PestDataCollectController extends Controller
 
         // If collector not found, redirect based on role with an error message
         if (is_admin()) {
-            return redirect()->route('admin.collector.create')
+            return redirect()->route('admin.collector.records')
                 ->with('error', 'Please create a Collector first.');
         }
 
@@ -120,7 +134,10 @@ class PestDataCollectController extends Controller
 
     public function create($id)
     {
-        $latestCommonData = Collector::find($id)
+        $collector = Collector::findOrFail($id);
+        $this->authorizeCollectorAccess($collector);
+
+        $latestCommonData = $collector
             ->commonDataCollect()
             ->latest('created_at')
             ->first();
@@ -154,6 +171,8 @@ class PestDataCollectController extends Controller
         if (!$collector) {
             return redirect()->back()->withErrors('Collector not found.');
         }
+
+        $this->authorizeCollectorAccess($collector);
 
         $validated = $request->validate([
             'date_collected' => 'required|date_format:d-m-Y',
@@ -298,7 +317,8 @@ class PestDataCollectController extends Controller
     public function show($Id)
     {
         $pests = Pest::all();
-        $commonData = CommonDataCollect::findOrFail($Id);
+        $commonData = CommonDataCollect::with('collector')->findOrFail($Id);
+        $this->authorizeCommonDataAccess($commonData);
 
         $pestsData = PestDataCollect::where('common_data_collectors_id', '=', $Id)->get();
         return view('pestData.show', ['pestsData' => $pestsData, 'commonData' => $commonData, 'pests' => $pests]);
@@ -306,7 +326,8 @@ class PestDataCollectController extends Controller
     public function edit($Id)
     {
         $pests = Pest::all();
-        $commonData = CommonDataCollect::findOrFail($Id);
+        $commonData = CommonDataCollect::with('collector')->findOrFail($Id);
+        $this->authorizeCommonDataAccess($commonData);
         $pestsData = PestDataCollect::where('common_data_collectors_id', '=', $Id)->get();
 
         return view('pestData.edit', ['pestsData' => $pestsData, 'commonData' => $commonData, 'pests' => $pests]);
@@ -314,144 +335,147 @@ class PestDataCollectController extends Controller
 
     public function update($id, Request $request)
     {
-        $commonDataCollect = CommonDataCollect::findOrFail($id);
+        $commonDataCollect = CommonDataCollect::with('collector.user', 'collector.getDistrict')->findOrFail($id);
+        $this->authorizeCommonDataAccess($commonDataCollect);
         $collectorId = $commonDataCollect->collector_id;
 
         $validated = $request->validate([
             'date_collected' => 'required|date_format:d-m-Y',
             'growth_s_c' => 'required',
-            'numbrer_r_day' => 'required|numeric',
-            'temperature' => 'required',
-            'Number_Of_Tillers_location_1' => 'required|numeric',
-            'Number_Of_Tillers_location_2' => 'required|numeric',
-            'Number_Of_Tillers_location_3' => 'required|numeric',
-            'Number_Of_Tillers_location_4' => 'required|numeric',
-            'Number_Of_Tillers_location_5' => 'required|numeric',
-            'Number_Of_Tillers_location_6' => 'required|numeric',
-            'Number_Of_Tillers_location_7' => 'required|numeric',
-            'Number_Of_Tillers_location_8' => 'required|numeric',
-            'Number_Of_Tillers_location_9' => 'required|numeric',
-            'Number_Of_Tillers_location_10' => 'required|numeric',
+            'numbrer_r_day' => 'required|numeric|min:0',
+            'temperature' => 'required|numeric',
+            'Number_Of_Tillers_location_1' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_2' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_3' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_4' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_5' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_6' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_7' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_8' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_9' => 'required|numeric|min:0',
+            'Number_Of_Tillers_location_10' => 'required|numeric|min:0',
         ]);
 
-        $commonDataCollect->update([
-            'c_date' => Carbon::createFromFormat('d-m-Y', $validated['date_collected']),
-            'temperature' => $request->input('temperature', 0),
-            'growth_s_c' => $validated['growth_s_c'],
-            'numbrer_r_day' => $validated['numbrer_r_day'],
-            'otherinfo' => $request->input('otherinfo'),
-        ]);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($commonDataCollect, $validated, $request) {
+            $commonDataCollect->update([
+                'c_date' => Carbon::createFromFormat('d-m-Y', $validated['date_collected']),
+                'temperature' => $request->input('temperature', 0),
+                'growth_s_c' => $validated['growth_s_c'],
+                'numbrer_r_day' => $validated['numbrer_r_day'],
+                'otherinfo' => $request->input('otherinfo'),
+            ]);
 
-        // Delete existing pest data for this record to replace with new data
-        PestDataCollect::where('common_data_collectors_id', $commonDataCollect->id)->delete();
+            // Delete existing pest data for this record to replace with new data
+            PestDataCollect::where('common_data_collectors_id', $commonDataCollect->id)->delete();
 
-        // Collect and sum tillers locations
-        $tillerLocations = collect(range(1, 10))
-            ->map(fn($i) => intval($request->input("Number_Of_Tillers_location_{$i}", 0)));
-        $totalTillers = $tillerLocations->sum();
+            // Collect and sum tillers locations
+            $tillerLocations = collect(range(1, 10))
+                ->map(fn($i) => max(0, intval($request->input("Number_Of_Tillers_location_{$i}", 0))));
+            $totalTillers = $tillerLocations->sum();
 
-        // Create PestDataCollect record for Number_Of_Tillers
-        PestDataCollect::create([
-            'common_data_collectors_id' => $commonDataCollect->id,
-            'pest_name' => 'Number_Of_Tillers',
-            'location_1' => $tillerLocations[0],
-            'location_2' => $tillerLocations[1],
-            'location_3' => $tillerLocations[2],
-            'location_4' => $tillerLocations[3],
-            'location_5' => $tillerLocations[4],
-            'location_6' => $tillerLocations[5],
-            'location_7' => $tillerLocations[6],
-            'location_8' => $tillerLocations[7],
-            'location_9' => $tillerLocations[8],
-            'location_10' => $tillerLocations[9],
-            'total' => $totalTillers,
-            'mean' => 0,
-            'code' => 0,
-        ]);
+            // Create PestDataCollect record for Number_Of_Tillers
+            PestDataCollect::create([
+                'common_data_collectors_id' => $commonDataCollect->id,
+                'pest_name' => 'Number_Of_Tillers',
+                'location_1' => $tillerLocations[0],
+                'location_2' => $tillerLocations[1],
+                'location_3' => $tillerLocations[2],
+                'location_4' => $tillerLocations[3],
+                'location_5' => $tillerLocations[4],
+                'location_6' => $tillerLocations[5],
+                'location_7' => $tillerLocations[6],
+                'location_8' => $tillerLocations[7],
+                'location_9' => $tillerLocations[8],
+                'location_10' => $tillerLocations[9],
+                'total' => $totalTillers,
+                'mean' => 0,
+                'code' => 0,
+            ]);
 
-        // Fetch all pests
-        $pests = Pest::all();
-        $alertService = app(PestAlertNotificationService::class);
+            // Fetch all pests
+            $pests = Pest::all();
+            $alertService = app(PestAlertNotificationService::class);
 
-        foreach ($pests as $pest) {
-            if ($pest->name === 'Thrips') {
-                $thripsCode = intval($request->input($pest->id . 'all_location', 0));
+            foreach ($pests as $pest) {
+                if ($pest->name === 'Thrips') {
+                    $thripsCode = max(0, intval($request->input($pest->id . 'all_location', 0)));
+                    PestDataCollect::create([
+                        'common_data_collectors_id' => $commonDataCollect->id,
+                        'pest_name' => $pest->name,
+                        'location_1' => 0,
+                        'location_2' => 0,
+                        'location_3' => 0,
+                        'location_4' => 0,
+                        'location_5' => 0,
+                        'location_6' => 0,
+                        'location_7' => 0,
+                        'location_8' => 0,
+                        'location_9' => 0,
+                        'location_10' => 0,
+                        'total' => 0,
+                        'mean' => 0,
+                        'code' => $thripsCode,
+                    ]);
+
+                    if (in_array($thripsCode, [7, 9], true)) {
+                        $alertService->notifyIfHighRisk(
+                            $pest->name,
+                            $thripsCode,
+                            $commonDataCollect->user_id,
+                            $commonDataCollect->collector?->user?->name ?? 'Unknown collector',
+                            $commonDataCollect->collector?->phone_no ?? 'N/A',
+                            $commonDataCollect->collector?->getDistrict?->name ?? 'Unknown district'
+                        );
+                    }
+                    continue;
+                }
+
+                // Sum pest counts for locations 1 to 10
+                $pestCounts = collect(range(1, 10))
+                    ->map(fn($i) => max(0, intval($request->input("{$pest->id}_location_{$i}", 0))));
+                $totalPests = $pestCounts->sum();
+
+                // Calculate mean and code based on pest type
+                [$mean, $code] = $this->calculatePestCode($pest->name, $totalTillers, $totalPests);
+
                 PestDataCollect::create([
                     'common_data_collectors_id' => $commonDataCollect->id,
                     'pest_name' => $pest->name,
-                    'location_1' => 0,
-                    'location_2' => 0,
-                    'location_3' => 0,
-                    'location_4' => 0,
-                    'location_5' => 0,
-                    'location_6' => 0,
-                    'location_7' => 0,
-                    'location_8' => 0,
-                    'location_9' => 0,
-                    'location_10' => 0,
-                    'total' => 0,
-                    'mean' => 0,
-                    'code' => $thripsCode,
+                    'location_1' => $pestCounts[0],
+                    'location_2' => $pestCounts[1],
+                    'location_3' => $pestCounts[2],
+                    'location_4' => $pestCounts[3],
+                    'location_5' => $pestCounts[4],
+                    'location_6' => $pestCounts[5],
+                    'location_7' => $pestCounts[6],
+                    'location_8' => $pestCounts[7],
+                    'location_9' => $pestCounts[8],
+                    'location_10' => $pestCounts[9],
+                    'total' => $totalPests,
+                    'mean' => $mean,
+                    'code' => $code,
                 ]);
 
-                if (in_array($thripsCode, [7, 9], true)) {
+                if (in_array($code, [7, 9], true)) {
                     $alertService->notifyIfHighRisk(
                         $pest->name,
-                        $thripsCode,
+                        (int) $code,
                         $commonDataCollect->user_id,
-                        $commonDataCollect->collector->user->name ?? 'Unknown collector',
-                        $commonDataCollect->collector->phone_no ?? 'N/A',
-                        $commonDataCollect->collector->getDistrict?->name ?? 'Unknown district'
+                        $commonDataCollect->collector?->user?->name ?? 'Unknown collector',
+                        $commonDataCollect->collector?->phone_no ?? 'N/A',
+                        $commonDataCollect->collector?->getDistrict?->name ?? 'Unknown district'
                     );
                 }
-                continue;
             }
-
-            // Sum pest counts for locations 1 to 10
-            $pestCounts = collect(range(1, 10))
-                ->map(fn($i) => intval($request->input("{$pest->id}_location_{$i}", 0)));
-            $totalPests = $pestCounts->sum();
-
-            // Calculate mean and code based on pest type
-            [$mean, $code] = $this->calculatePestCode($pest->name, $totalTillers, $totalPests);
-
-            PestDataCollect::create([
-                'common_data_collectors_id' => $commonDataCollect->id,
-                'pest_name' => $pest->name,
-                'location_1' => $pestCounts[0],
-                'location_2' => $pestCounts[1],
-                'location_3' => $pestCounts[2],
-                'location_4' => $pestCounts[3],
-                'location_5' => $pestCounts[4],
-                'location_6' => $pestCounts[5],
-                'location_7' => $pestCounts[6],
-                'location_8' => $pestCounts[7],
-                'location_9' => $pestCounts[8],
-                'location_10' => $pestCounts[9],
-                'total' => $totalPests,
-                'mean' => $mean,
-                'code' => $code,
-            ]);
-
-            if (in_array($code, [7, 9], true)) {
-                $alertService->notifyIfHighRisk(
-                    $pest->name,
-                    (int) $code,
-                    $commonDataCollect->user_id,
-                    $commonDataCollect->collector->user?->name ?? 'Unknown collector',
-                    $commonDataCollect->collector->phone_no ?? 'N/A',
-                    $commonDataCollect->collector->getDistrict?->name ?? 'Unknown district'
-                );
-            }
-        }
+        });
 
         return redirect()->route('pestdata.view', $collectorId)
             ->with('success', 'Pest Data updated successfully.');
     }
     public function destroy($id)
     {
-        // CommonDataCollect::findOrFail($id)->delete();
-        $commonData = CommonDataCollect::findOrFail($id);
+        $commonData = CommonDataCollect::with('collector')->findOrFail($id);
+        $this->authorizeCommonDataAccess($commonData);
         $collectorId = $commonData->collector_id;
         $commonData->delete();
         return redirect()->route('pestdata.view', $collectorId)->with('success', 'Pest Data deleted successfully.');
@@ -764,13 +788,13 @@ class PestDataCollectController extends Controller
 
 
         foreach ($commonDatas as $commonData) {
-            if ($commonData->temperature != null || 0) {
+            if (is_numeric($commonData->temperature) && (float) $commonData->temperature != 0.0) {
                 $tempCount++;
-                $temperature += $commonData->temperature;
+                $temperature += (float) $commonData->temperature;
             }
-            if ($commonData->numbrer_r_day != null || 0) {
+            if (is_numeric($commonData->numbrer_r_day) && (float) $commonData->numbrer_r_day != 0.0) {
                 $rainCount++;
-                $rainnyDays += $commonData->numbrer_r_day;
+                $rainnyDays += (float) $commonData->numbrer_r_day;
             }
 
             foreach ($commonData->pestDataCollect as $pestData) {
@@ -825,8 +849,8 @@ class PestDataCollectController extends Controller
                 "bphWbph" => $bphWbphCode,
                 "paddyBug" => $paddyBugCode
             ],
-            "temperature" => $temperature / $tempCount,
-            "rainnyDays" => round($rainnyDays / $rainCount),
+            "temperature" => $tempCount > 0 ? $temperature / $tempCount : 0,
+            "rainnyDays" => $rainCount > 0 ? round($rainnyDays / $rainCount) : 0,
 
         ];
     }

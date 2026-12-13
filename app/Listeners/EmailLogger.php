@@ -18,7 +18,7 @@ class EmailLogger
             'cc'      => $this->formatAddressField($message->getCc()),
             'bcc'     => $this->formatAddressField($message->getBcc()),
             'subject' => $message->getSubject(),
-            'body'    => $message->getHtmlBody()
+            'body'    => $message->getHtmlBody() ?? $message->getTextBody() ?? '',
         ]);
     }
 
@@ -28,8 +28,12 @@ class EmailLogger
      * @param $field
      * @return null|string
      */
-    function formatAddressField($field): ?string
+    protected function formatAddressField($field): ?string
     {
+        if (! is_iterable($field)) {
+            return null;
+        }
+
         $strings = [];
         foreach ($field as $row) {
             $email = $row->getAddress();

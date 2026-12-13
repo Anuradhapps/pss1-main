@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Http\Controllers\RiceSeasonController;
 use App\Models\Collector;
 use App\Models\district;
 
@@ -17,10 +16,10 @@ class toPDFService
             'user',
             'getAsCenter',
             'getAiRange',
-            'commonDataCollect',
             'riceSeason',
             'getDistrict'
-        ])->whereHas('user', fn($q) => $q->where('name', '!=', 'npssoldata'));
+        ])->withCount('commonDataCollect')
+          ->whereHas('user', fn($q) => $q->where('name', '!=', 'npssoldata'));
         if ($seasonid) {
             $query->where(
                 'rice_season_id',
@@ -45,9 +44,9 @@ class toPDFService
         $result = [];
 
         foreach ($collectors as $districtId => $collectorGroup) {
-            $district = District::find($districtId);
+            $districtModel = $collectorGroup->first()?->getDistrict ?? district::find($districtId);
             $subresult = [
-                'district' => $district ? $district->name : 'Unknown',
+                'district' => $districtModel ? $districtModel->name : 'Unknown',
                 'collectors' => []
             ];
 
@@ -59,7 +58,7 @@ class toPDFService
                     $collector->phone_no ?? '',
                     $collector->date_establish ?? '',
                     $collector->user->email ?? '',
-                    $collector->commonDataCollect->count() ?? 0,
+                    $collector->common_data_collect_count ?? 0,
                     $collector->riceSeason->name ?? '',
                 ];
             }

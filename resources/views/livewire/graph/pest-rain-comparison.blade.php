@@ -258,7 +258,7 @@
             initChart(@json($pestData));
 
             // Livewire Updates
-            document.addEventListener('chartUpdated', e => {
+            window.addEventListener('chartUpdated', e => {
                 initChart(e.detail.pestData);
             });
         });

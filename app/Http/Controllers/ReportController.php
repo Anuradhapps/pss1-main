@@ -16,8 +16,6 @@ use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 
-use function Pest\Laravel\get;
-
 class ReportController extends Controller
 {
     public $thisSeasonId;
@@ -53,7 +51,7 @@ class ReportController extends Controller
 
         $endDate = Carbon::today(); // Today's date
         $startDate = Carbon::today()->subWeeks(2); // 2 weeks before today
-        $province = Province::find($id);
+        $province = Province::findOrFail($id);
         // Fetch data from the database
         $result = [];
         $result['startDate'] = $startDate->toDateString();
@@ -65,7 +63,10 @@ class ReportController extends Controller
         foreach ($districtIdArray as $districtId) {
             $dividCount = 0;
             $subresult = ['districtName' => null, 'ascNames' => [], 'pestData' => []];
-            $district = district::where('id', $districtId)->get()->first();
+            $district = district::find($districtId);
+            if (! $district) {
+                continue;
+            }
             $subresult['districtName'] = $district->name;
             $asc = Collector::where('rice_season_id', $this->thisSeasonId)->where('district', $districtId)
                 ->whereHas('commonDataCollect', function ($query) use ($startDate, $endDate) {
@@ -73,8 +74,10 @@ class ReportController extends Controller
                 })
                 ->get()->pluck('asc')->unique()->toArray();
             foreach ($asc as $as) {
-                $asc = As_center::find($as);
-                $subresult['ascNames'][] = $asc->name;
+                $ascModel = As_center::find($as);
+                if ($ascModel) {
+                    $subresult['ascNames'][] = $ascModel->name;
+                }
             }
 
             $collectors = Collector::where('rice_season_id', $this->thisSeasonId)
@@ -92,8 +95,16 @@ class ReportController extends Controller
             $totBPH = 0;
             $totPB = 0;
             foreach ($collectors as $collector) {
+                $latestCommon = $collector->commonDataCollect()
+                    ->with('pestDataCollect')
+                    ->whereBetween('c_date', [$startDate, $endDate])
+                    ->latest('c_date')
+                    ->first();
+                if (! $latestCommon) {
+                    continue;
+                }
                 $dividCount++;
-                foreach ($collector->commonDataCollect()->latest()->first()->pestDataCollect as $pestData) {
+                foreach ($latestCommon->pestDataCollect as $pestData) {
 
                     switch ($pestData->pest_name) {
                         case 'Number_Of_Tillers':
@@ -170,8 +181,8 @@ class ReportController extends Controller
                 $BPH = $pestController->getBphWbphCode($totTillers, $totBPH);
                 $subresult['pestData']['BPH+WBPH'] = $BPH['code'];
             }
-            if ($totPB != 0) {
-                $Paddy_Bug = $pestController->getPaddyBugCode($totTillers, $totPB);
+            if ($totPB != 0 && $dividCount > 0) {
+                $Paddy_Bug = $pestController->getPaddyBugCode($totTillers, $totPB, $dividCount);
                 $subresult['pestData']['Paddy_Bug'] = $Paddy_Bug['code'];
             }
             $result['data'][] = $subresult;
@@ -453,7 +464,7 @@ class ReportController extends Controller
             ->setOptions([
                 'isHtml5ParserEnabled' => true,
                 'defaultFont' => 'IskoolaPota', // Sinhala font
-                'isRemoteEnabled' => true,
+                'isRemoteEnabled' => false,
             ]);
 
         return $pdf->download('reportOfOtherInfo_' . Carbon::now()->format('Y_m_d_His') . '.pdf');

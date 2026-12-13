@@ -112,7 +112,7 @@ class PestBothSeasonCombined extends Component
 
     protected function getCommonData(array $dateRange)
     {
-        $query = CommonDataCollect::with('collector')
+        $query = CommonDataCollect::with(['collector', 'pestDataCollect'])
             ->whereBetween('c_date', [
                 Carbon::parse($dateRange['start'])->startOfDay(),
                 Carbon::parse($dateRange['end'])->endOfDay()
@@ -132,22 +132,27 @@ class PestBothSeasonCombined extends Component
     protected function processPestData($commonData)
     {
         $pestDataController = new PestDataCollectController();
-        $this->pestData = [];
+        $this->pestData = array_fill_keys(self::PEST_NAMES, []);
 
-        foreach (self::PEST_NAMES as $pest) {
-            $this->pestData[$pest] = array_map(function ($date) use ($commonData, $pest, $pestDataController) {
-                $startDate = Carbon::parse($date);
-                $endDate = $startDate->copy()->addDays(7);
+        foreach ($this->dates as $date) {
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = $startDate->copy()->addDays(6)->endOfDay();
 
-                $weeklyData = $commonData->filter(function ($items, $itemDate) use ($startDate, $endDate) {
-                    return Carbon::parse($itemDate)->between($startDate, $endDate);
-                })->flatten();
+            $weeklyData = $commonData->filter(function ($items, $itemDate) use ($startDate, $endDate) {
+                return Carbon::parse($itemDate)->between($startDate, $endDate);
+            })->flatten();
 
-                if ($weeklyData->isEmpty()) return 0;
+            if ($weeklyData->isEmpty()) {
+                foreach (self::PEST_NAMES as $pest) {
+                    $this->pestData[$pest][] = 0;
+                }
+                continue;
+            }
 
-                $pestDataCodes = $pestDataController->avarageCalculateByCommonData($weeklyData);
-                return $pestDataCodes['pests'][$pest] ?? 0;
-            }, $this->dates);
+            $pestDataCodes = $pestDataController->avarageCalculateByCommonData($weeklyData);
+            foreach (self::PEST_NAMES as $pest) {
+                $this->pestData[$pest][] = $pestDataCodes['pests'][$pest] ?? 0;
+            }
         }
     }
 

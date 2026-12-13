@@ -21,13 +21,7 @@ if (! function_exists('abort_permission')) {
     function abort_permission(string $action, int $code = 401)
     {
         $message = "You do not have permissions to ".strtolower($action);
-
-        if (App::runningUnitTests()) {
-            abort(response($message, $code));
-        }
-
-        echo view('errors.'.$code, compact('message'));
-        exit;
+        abort($code, $message);
     }
 }
 
@@ -50,7 +44,7 @@ if (! function_exists('cannot')) {
     function cannot(string $action): bool
     {
         if (! auth()->check()) {
-            return false;
+            return true;
         }
 
         if (is_admin()) {
@@ -107,13 +101,13 @@ if (! function_exists('add_user_log')) {
 if (! function_exists('get_initials')) {
     function get_initials(string $name): ?string
     {
-        $words    = explode(" ", $name);
-        $initials = null;
+        $words    = preg_split('/\s+/u', trim($name), -1, PREG_SPLIT_NO_EMPTY);
+        $initials = '';
         foreach ($words as $w) {
-            $initials .= $w[0] ?? '';
+            $initials .= mb_substr($w, 0, 1, 'UTF-8');
         }
 
-        return $initials;
+        return $initials !== '' ? $initials : null;
     }
 }
 
@@ -140,8 +134,15 @@ if (! function_exists('vat')) {
 if (! function_exists('size_readable')) {
     function size_readable(int $bytes): string
     {
-        $i = floor(log($bytes, 1024));
-        return round($bytes / (1024 ** $i), [0, 0, 2, 2, 3][$i]).['B', 'kB', 'MB', 'GB', 'TB'][$i];
+        if ($bytes <= 0) {
+            return '0B';
+        }
+
+        $units = ['B', 'kB', 'MB', 'GB', 'TB'];
+        $precision = [0, 0, 2, 2, 3];
+        $i = min((int) floor(log($bytes, 1024)), count($units) - 1);
+
+        return round($bytes / (1024 ** $i), $precision[$i]).$units[$i];
     }
 }
 
@@ -172,7 +173,7 @@ if (! function_exists('storage_exists')) {
 if (! function_exists('storage_url')) {
     function storage_url($file, $disk = 'public'): string
     {
-        return Storage::url($file);
+        return Storage::disk($disk)->url($file);
     }
 }
 

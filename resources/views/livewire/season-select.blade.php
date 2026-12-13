@@ -1,5 +1,5 @@
 <div>
-    <x-form.select wire:model.live='selectedSeason' name="season" label="season" id="season" required>
+    <x-form.select wire:model='selectedSeason' name="season" label="season" id="season" required>
         <option value="">-- Select Season --</option>
         @foreach ($seasons as $season)
             @php
@@ -11,7 +11,7 @@
         @endforeach
     </x-form.select>
     @if ($selectedSeason)
-        <x-form.select wire:model.live='selectedProvince' name="province" label="Province:" id="province" required>
+        <x-form.select wire:model='selectedProvince' name="province" label="Province:" id="province">
             <option value="">-- Select Province --</option>
             @foreach ($provinces as $province)
                 @php
@@ -27,14 +27,14 @@
                             @endif
                         @endforeach
                     @endif
-                    {{ old('province', $province->name) }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
+                    {{ $province->name }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
                 </option>
             @endforeach
         </x-form.select>
     @endif
 
     @if ($districts)
-        <x-form.select wire:model.live='selectedDistrict' name="district" label="District:" id="district">
+        <x-form.select wire:model='selectedDistrict' name="district" label="District:" id="district">
             <option value="">-- Select District --</option>
             @foreach ($districts as $district)
                 @php
@@ -50,13 +50,13 @@
                             @endif
                         @endforeach
                     @endif
-                    {{ old('district', $district->name) }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
+                    {{ $district->name }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
                 </option>
             @endforeach
         </x-form.select>
     @endif
     @if ($asCenters)
-        <x-form.select wire:model.live='selectedAsCenter' name="as_center" label="ASC/Unit:" id="as_center">
+        <x-form.select wire:model='selectedAsCenter' name="as_center" label="ASC/Unit:" id="as_center">
             <option value="">-- Select ASC --</option>
             @foreach ($asCenters as $asCenter)
                 @php
@@ -72,13 +72,13 @@
                             @endif
                         @endforeach
                     @endif
-                    {{ old('as_center', $asCenter->name) }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
+                    {{ $asCenter->name }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
                 </option>
             @endforeach
         </x-form.select>
     @endif
     @if ($aiRanges)
-        <x-form.select wire:model.live='selectedAiRange' name="ai_range" label="AI Range:" id="ai_range">
+        <x-form.select wire:model='selectedAiRange' name="ai_range" label="AI Range:" id="ai_range">
             <option value="">-- Select AI Range --</option>
             @foreach ($aiRanges as $aiRange)
                 @php
@@ -94,7 +94,7 @@
                             @endif
                         @endforeach
                     @endif
-                    {{ old('ai_range', $aiRange->name) }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
+                    {{ $aiRange->name }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
                 </option>
             @endforeach
         </x-form.select>

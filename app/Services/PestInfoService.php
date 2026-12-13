@@ -434,13 +434,13 @@ class PestInfoService
 
 
         foreach ($commonDatas as $commonData) {
-            if ($commonData->temperature != null || 0) {
+            if (is_numeric($commonData->temperature) && (float) $commonData->temperature != 0.0) {
                 $tempCount++;
-                $temperature += $commonData->temperature;
+                $temperature += (float) $commonData->temperature;
             }
-            if ($commonData->numbrer_r_day != null || 0) {
+            if (is_numeric($commonData->numbrer_r_day) && (float) $commonData->numbrer_r_day != 0.0) {
                 $rainCount++;
-                $rainnyDays += $commonData->numbrer_r_day;
+                $rainnyDays += (float) $commonData->numbrer_r_day;
             }
 
             foreach ($commonData->pestDataCollect as $pestData) {
@@ -495,8 +495,8 @@ class PestInfoService
                 "bphWbph" => $bphWbphCode,
                 "paddyBug" => $paddyBugCode
             ],
-            "temperature" => $temperature / $tempCount,
-            "rainnyDays" => round($rainnyDays / $rainCount),
+            "temperature" => $tempCount > 0 ? $temperature / $tempCount : 0,
+            "rainnyDays" => $rainCount > 0 ? round($rainnyDays / $rainCount) : 0,
 
         ];
     }
@@ -511,7 +511,7 @@ class PestInfoService
     public function filterCollectorsByDistrictAndDuration(?int $districtId = null, ?int $days = null)
     {
 
-        $query = Collector::query();
+        $query = Collector::with(['commonDataCollect.pestDataCollect', 'getAiRange', 'region']);
 
         // Filter by district (via collectors relationship)
         if (!empty($districtId) && $districtId !== 0) {
@@ -535,8 +535,9 @@ class PestInfoService
 
     public function avaragePestCodeByDistrictAndDuration(?int $districtId = null, ?int $days = null)
     {
-        $collectors =  $this->filterCollectorsByDistrictAndDuration($districtId, $days);
+        $effectiveDays = ($days !== null && $days > 0) ? $days : 7;
+        $collectors = $this->filterCollectorsByDistrictAndDuration($districtId, $effectiveDays);
 
-        return $this->avarageCalculateByDates($collectors, $days);
+        return $this->avarageCalculateByDates($collectors, $effectiveDays);
     }
 }

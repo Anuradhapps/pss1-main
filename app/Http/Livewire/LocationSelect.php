@@ -30,12 +30,12 @@ class LocationSelect extends Component
         $this->provinces = Province::all();
         if ($selectedProvince != null) {
             $this->selectedProvince = $selectedProvince;
+            $this->districts = district::where('province_id', $this->selectedProvince)->get();
             $this->selectedDistrict = $selectedDistrict;
+            $this->asCenters = As_center::where('district_id', $this->selectedDistrict)->get();
             $this->selectedAsCenter = $selectedAsCenter;
+            $this->aiRanges = AiRange::where('as_center_id', $this->selectedAsCenter)->get();
             $this->selectedAiRange = $selectedAiRange;
-            $this->updatedselectedProvince();
-            $this->updatedselectedDistrict();
-            $this->updatedselectedAsCenter();
         }
     }
     public function render()
@@ -45,14 +45,23 @@ class LocationSelect extends Component
     }
     public function updatedselectedProvince()
     {
+        $this->selectedDistrict = null;
+        $this->selectedAsCenter = null;
+        $this->selectedAiRange = null;
+        $this->asCenters = collect();
+        $this->aiRanges = collect();
         $this->districts = district::where('province_id', $this->selectedProvince)->get();
     }
     public function updatedselectedDistrict()
     {
+        $this->selectedAsCenter = null;
+        $this->selectedAiRange = null;
+        $this->aiRanges = collect();
         $this->asCenters = As_center::where('district_id', $this->selectedDistrict)->get();
     }
     public function updatedselectedAsCenter()
     {
+        $this->selectedAiRange = null;
         $this->aiRanges = AiRange::where('as_center_id', $this->selectedAsCenter)->get();
     }
 }

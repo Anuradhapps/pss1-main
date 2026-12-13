@@ -3,11 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\CollectorController;
-use App\Http\Controllers\DataController;
-use App\Http\Controllers\CommonDataCollectController;
 use App\Http\Controllers\Api\allDetailsController;
-use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,16 +33,4 @@ Route::middleware(['throttle:api-register'])->group(function () {
 
 Route::middleware(['throttle:api-login'])->post('login', [UserController::class, 'loginUser']);
 
-// Route::post('updateLocation', [CommonDataCollectController::class, 'updateLocation'])->middleware('auth:sanctum');
-//Route::apiREsource('post',CollectorController::class)->middleware('auth:sanctum');
-// Route::post('store', [DataController::class, 'store'])->middleware('auth:sanctum');
-Route::get('/all-details', [allDetailsController::class, 'index']);
-
-
-
-Route::get('/pest-data', function (Request $request) {
-
-    $user = User::all();
-
-    return response()->json($user);
-});
+Route::middleware('auth:sanctum')->get('/all-details', [allDetailsController::class, 'index']);

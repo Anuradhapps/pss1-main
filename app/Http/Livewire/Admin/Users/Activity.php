@@ -40,7 +40,10 @@ class Activity extends Base
 
     public function builder()
     {
-        return AuditTrail::with('user')->where('user_id', $this->user?->id)->orderBy($this->sortField,
+        $allowedSortFields = ['id', 'created_at', 'title', 'section', 'type'];
+        $sortField = in_array($this->sortField, $allowedSortFields, true) ? $this->sortField : 'id';
+
+        return AuditTrail::with('user')->where('user_id', $this->user?->id)->orderBy($sortField,
             $this->sortAsc ? 'asc' : 'desc');
     }
 

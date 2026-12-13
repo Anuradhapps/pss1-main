@@ -24,6 +24,7 @@ class ApplicationSettings extends Base
 
     public function mount(): void
     {
+        parent::mount();
         $this->siteName    = Setting::where('key', 'app.name')->value('value');
         $this->isForced2Fa = Setting::where('key', 'is_forced_2fa')->value('value');
     }

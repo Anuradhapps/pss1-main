@@ -23,16 +23,22 @@ class IpCheckMiddleware
             $approved = [];
             $ips = Setting::where('key', 'ips')->value('value');
             if ($ips !== null) {
-                $ips = json_decode($ips, true);
+                $decodedIps = json_decode($ips, true);
 
-                foreach($ips as $row) {
-                    $approved[] = $row['ip'];
+                if (is_array($decodedIps)) {
+                    foreach ($decodedIps as $row) {
+                        if (is_array($row) && isset($row['ip'])) {
+                            $approved[] = $row['ip'];
+                        }
+                    }
                 }
 
-                if (!in_array($request->ip(), $approved, true) && auth()->user()->is_office_login_only === 1) {
+                if (! in_array($request->ip(), $approved, true) && (int) auth()->user()->is_office_login_only === 1) {
                     flash('Sorry, the system cannot be accessed from your location.')->warning();
 
                     Auth::guard()->logout();
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
 
                     return redirect()->route('login');
                 }

@@ -107,7 +107,7 @@
 
         <!-- Collector Info Cards -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
-            @foreach ([['fas fa-user', 'text-red-500 bg-red-100 dark:bg-red-500/20', 'Collector Name', $collector->user->name], ['fas fa-map-marker-alt', 'text-blue-500 bg-blue-100 dark:bg-blue-500/20', 'Location', $collector->getAiRange->name], ['fas fa-seedling', 'text-green-500 bg-green-100 dark:bg-green-500/20', 'Rice Variety', $collector->rice_variety], ['fas fa-database', 'text-amber-500 bg-amber-100 dark:bg-amber-500/20', 'Uploads This Season', $CommonData->count()]] as [$icon, $iconColor, $label, $value])
+            @foreach ([['fas fa-user', 'text-red-500 bg-red-100 dark:bg-red-500/20', 'Collector Name', $collector->user->name], ['fas fa-map-marker-alt', 'text-blue-500 bg-blue-100 dark:bg-blue-500/20', 'Location', $collector->getAiRange->name], ['fas fa-seedling', 'text-green-500 bg-green-100 dark:bg-green-500/20', 'Rice Variety', $collector->rice_variety], ['fas fa-database', 'text-amber-500 bg-amber-100 dark:bg-amber-500/20', 'Uploads This Season', method_exists($CommonData, 'total') ? $CommonData->total() : $CommonData->count()]] as [$icon, $iconColor, $label, $value])
                 <div
                     class="flex items-center gap-4 p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
                     <div

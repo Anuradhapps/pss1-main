@@ -56,7 +56,12 @@ class PestMemoCard extends Component
             'paddyBug' => 'Paddy Bug',
         ];
 
-        $this->average['pests'] = collect($this->average['pests'])
+        $pests = is_array($this->average) && isset($this->average['pests']) ? $this->average['pests'] : [];
+        if (! is_array($this->average)) {
+            $this->average = [];
+        }
+
+        $this->average['pests'] = collect($pests)
             ->mapWithKeys(function ($count, $key) use ($pestLabels) {
                 return [$pestLabels[$key] ?? $key => $count];
             })

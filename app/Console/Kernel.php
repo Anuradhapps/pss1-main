@@ -24,8 +24,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // Run every minute
-        $schedule->command(\App\Console\Commands\RunEveryFriday::class)->everyMinute();
+        // Run weekly on Fridays at 08:00
+        $schedule->command(\App\Console\Commands\RunEveryFriday::class)->fridays()->at('08:00');
     }
 
     /**

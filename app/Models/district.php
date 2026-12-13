@@ -10,10 +10,9 @@ class district extends Model
     use HasFactory;
     protected $table = 'districts';
     protected $fillable = [
-        'id',
         'code',
         'name',
-        'p_id'
+        'province_id',
     ];
 
     public function province() {

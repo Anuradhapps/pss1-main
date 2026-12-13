@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Routing\UrlGenerator;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,7 +19,10 @@ class AppServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function register(): void {}
+    public function register(): void
+    {
+        Sanctum::ignoreMigrations();
+    }
 
     /**
      * Bootstrap any application services.
@@ -38,45 +42,39 @@ class AppServiceProvider extends ServiceProvider
             EmailLogger::class
         );
 
-        //if key exists
-        if (Cache::has('setting_keys')) {
-            //decode keys to array
-            $keys = json_decode(Cache::get('setting_keys'), true);
-            //loop over keys
-            foreach ($keys as $key) {
-                //override config setting
-                if ($key === 'app.name') {
-                    continue; // prevent override
+        try {
+            if (Cache::has('setting_keys')) {
+                $keys = json_decode((string) Cache::get('setting_keys'), true);
+                if (is_array($keys)) {
+                    foreach ($keys as $key) {
+                        if ($key === 'app.name') {
+                            continue;
+                        }
+                        config()->set([$key => Cache::get($key)]);
+                    }
                 }
-                config()->set([$key => Cache::get($key)]);
-            }
-        } else {
-            if (!Cache::has('setting_keys') && Schema::hasTable('settings')) { //if cache key does not exist
-                //get all rows
+            } elseif (Schema::hasTable('settings')) {
                 $settings = Setting::all();
-
                 $keys = [];
 
-                //loop over rows
                 foreach ($settings as $setting) {
                     $key    = $setting->key;
                     $value  = $setting->value;
                     $keys[] = $key;
 
-                    //remember setting
                     Cache::forever($key, $value);
 
-                    //override config setting
-                    config()->set([$key => $value]);
+                    if ($key !== 'app.name') {
+                        config()->set([$key => $value]);
+                    }
                 }
 
                 if (count($keys) > 0) {
-                    $keys = json_encode($keys);
-
-                    //create cache key remember forever
-                    Cache::forever('setting_keys', $keys);
+                    Cache::forever('setting_keys', json_encode($keys));
                 }
             }
+        } catch (\Throwable $e) {
+            // Skip settings hydration when database/cache is unavailable (e.g., CLI bootstrap)
         }
     }
 }

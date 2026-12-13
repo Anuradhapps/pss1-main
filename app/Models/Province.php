@@ -16,7 +16,7 @@ class Province extends Model
     }
 
     public function collector(){
-        return $this->hasMany(Collector::class);
+        return $this->hasMany(Collector::class, 'province', 'id');
     }
     
 }

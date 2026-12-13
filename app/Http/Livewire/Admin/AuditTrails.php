@@ -42,8 +42,17 @@ class AuditTrails extends Base
 
     public function builder()
     {
-        return AuditTrail::with('user')->orderBy($this->sortField, $this->sortAsc ? 'asc' : 'desc');
+        $allowedSortFields = ['created_at', 'title', 'section', 'type', 'user_id', 'id'];
+        $sortField = in_array($this->sortField, $allowedSortFields, true) ? $this->sortField : 'created_at';
+
+        return AuditTrail::with('user')->orderBy($sortField, $this->sortAsc ? 'asc' : 'desc');
     }
+
+    public function updatingTitle(): void { $this->resetPage(); }
+    public function updatingUserId(): void { $this->resetPage(); }
+    public function updatingSection(): void { $this->resetPage(); }
+    public function updatingType(): void { $this->resetPage(); }
+    public function updatingCreatedAt(): void { $this->resetPage(); }
 
     public function sortBy($field): void
     {

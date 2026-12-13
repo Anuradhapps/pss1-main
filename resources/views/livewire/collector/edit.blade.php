@@ -57,7 +57,7 @@
                             <option value="3" {{ $collector->region_id == 3 ? 'selected' : '' }}>Mahaweli</option>
                         </x-form.select>
 
-                        @if (Auth::user()->name == 'npssoldata' || 'admin' || 'Admin')
+                        @if (Auth::user()->name == 'npssoldata' || is_admin())
                             <!-- Season -->
                             <div class="md:col-span-2">
                                 <x-form.select name="season" label='Season:' id="season">

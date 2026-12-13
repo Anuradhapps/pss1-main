@@ -17,11 +17,12 @@ trait HasUuid
         return 'string';
     }
 
-    public static function booted()
+    protected static function bootHasUuid()
     {
         static::creating(function (Model $model) {
-            // Set attribute for new model's primary key (ID) to an uuid.
-            $model->setAttribute($model->getKeyName(), Str::uuid()->toString());
+            if (empty($model->getAttribute($model->getKeyName()))) {
+                $model->setAttribute($model->getKeyName(), Str::uuid()->toString());
+            }
         });
     }
 }
