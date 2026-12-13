@@ -51,6 +51,8 @@ class ChangePassword extends Base
 
     public function update(): void
     {
+        abort_unless(is_admin() || auth()->id() === $this->user->id || can('edit_users'), 403);
+
         $this->validate();
 
         $this->user->password = Hash::make($this->newPassword);
@@ -59,12 +61,16 @@ class ChangePassword extends Base
         add_user_log([
             'title'        => "Updated {$this->user->name}'s password",
             'reference_id' => $this->user->id,
-            'link'         => route('admin.users.edit', ['user' => $this->user->id]),
+            'link'         => is_admin() ? route('admin.users.edit', ['user' => $this->user->id]) : route('profile.edit'),
             'section'      => 'Users',
             'type'         => 'Update',
         ]);
         $this->reset(['newPassword', 'confirmPassword']);
 
         $this->message = "Password updated successfully.";
+        $this->dispatchBrowserEvent('notify', [
+            'message' => 'Password updated successfully.',
+            'type' => 'success',
+        ]);
     }
 }

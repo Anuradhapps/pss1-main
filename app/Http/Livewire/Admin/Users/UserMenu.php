@@ -15,6 +15,10 @@ class UserMenu extends Base
 
     public function render(): View
     {
-        return view('livewire.admin.users.user-menu');
+        $currentUser = auth()->user()?->fresh();
+
+        return view('livewire.admin.users.user-menu', [
+            'currentUser' => $currentUser,
+        ]);
     }
 }

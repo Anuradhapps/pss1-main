@@ -72,6 +72,7 @@ Route::middleware(['guest'])->group(function () {
 */
 Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware'])->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
+    Route::get('/profile', EditUser::class)->name('profile.edit');
 
     // Two-Factor Authentication
     Route::prefix('admin')->group(function () {

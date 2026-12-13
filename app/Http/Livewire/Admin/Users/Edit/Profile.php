@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Livewire\Admin\Users\Edit;
 
 use App\Http\Livewire\Base;
+use App\Models\Roles\Role;
+use App\Models\Roles\RoleUser;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
@@ -12,8 +14,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Intervention\Image\Facades\Image;
 use Livewire\WithFileUploads;
-use App\Models\Roles\Role;
-use App\Models\Roles\RoleUser;
+
 use function add_user_log;
 use function flash;
 use function view;
@@ -23,23 +24,25 @@ class Profile extends Base
     use WithFileUploads;
 
     public User $user;
-    public      $name      = '';
-    public      $email     = '';
-    public      $image     = '';
-    protected   $listeners = ['refreshProfile' => 'mount'];
+    public string $name = '';
+    public string $email = '';
+    public $image = null;
     public $roles = [];
     public $role = '';
+
+    protected $listeners = ['refreshProfile' => 'mount'];
 
     public function mount(): void
     {
         parent::mount();
 
-        $this->name  = $this->user->name;
-        $this->email = $this->user->email;
+        $this->name = (string) $this->user->name;
+        $this->email = (string) $this->user->email;
 
-        $this->roles = Role::orderBy('name')->get();
-
-        $this->role = optional($this->user->roleUsers)->role_id;
+        if (is_admin()) {
+            $this->roles = Role::orderBy('name')->get();
+            $this->role = optional($this->user->roleUsers)->role_id;
+        }
     }
 
     public function render(): View
@@ -49,16 +52,24 @@ class Profile extends Base
 
     protected function rules(): array
     {
-        return [
-            'name'  => 'required|string',
-            'image' => 'nullable|image|mimes:png,jpg,gif|max:5120',
-            'email' => 'required|email|unique:users,email,' . $this->user->id,
-            'role'  => 'nullable|exists:roles,id',
+        $rules = [
+            'name' => ['required', 'string', 'min:2', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp,gif', 'max:5120'],
         ];
+
+        if (is_admin()) {
+            $rules['email'] = ['required', 'email', 'max:255', 'unique:users,email,' . $this->user->id];
+            $rules['role'] = ['nullable', 'exists:roles,id'];
+        }
+
+        return $rules;
     }
 
     protected array $messages = [
-        'name.required' => 'Name is required'
+        'name.required' => 'Please enter your display name.',
+        'image.image' => 'The uploaded file must be a valid image.',
+        'image.mimes' => 'Profile picture must be a PNG, JPG, JPEG, WEBP, or GIF image.',
+        'image.max' => 'Profile picture must not exceed 5 MB.',
     ];
 
     /**
@@ -76,25 +87,33 @@ class Profile extends Base
         $this->validate();
 
         if (! empty($this->image)) {
-            if (! empty($this->user->image)) {
+            if (! empty($this->user->image) && Storage::disk('public')->exists($this->user->image)) {
                 Storage::disk('public')->delete($this->user->image);
             }
 
-            $token = md5(random_int(1, 10) . microtime());
-            $name  = $token . '.jpg';
-            $img   = Image::make($this->image)->encode('jpg')->resize(100, null, function ($constraint) {
-                $constraint->aspectRatio();
-            });
-            $img->stream();
+            $filename = 'users/' . Str::uuid() . '.jpg';
 
-            Storage::disk('public')->put('users/' . $name, $img);
+            try {
+                $img = Image::make($this->image->getRealPath())
+                    ->fit(256, 256)
+                    ->encode('jpg', 88);
 
-            $this->user->image = 'users/' . $name;
+                Storage::disk('public')->put($filename, (string) $img);
+                $this->user->image = $filename;
+            } catch (\Throwable $e) {
+                $storedPath = $this->image->store('users', 'public');
+                $this->user->image = $storedPath;
+            }
         }
 
-        $this->user->name  = $this->name;
-        $this->user->slug  = Str::slug($this->name);
-        $this->user->email = $this->email;
+        $cleanName = trim($this->name);
+        $this->user->name = $cleanName;
+        $this->user->slug = Str::slug($cleanName) ?: $this->user->slug;
+
+        if (is_admin()) {
+            $this->user->email = strtolower(trim($this->email));
+        }
+
         $this->user->save();
 
         if (is_admin() && ! empty($this->role)) {
@@ -110,17 +129,55 @@ class Profile extends Base
             }
         }
 
+        $this->user->refresh();
+        $this->name = (string) $this->user->name;
+        $this->email = (string) $this->user->email;
+        $this->image = null;
+
         add_user_log([
-            'title'        => "updated " . $this->name . "'s profile",
+            'title' => "updated {$this->user->name}'s profile",
             'reference_id' => $this->user->id,
-            'link'         => route('admin.users.edit', ['user' => $this->user->id]),
-            'section'      => 'Users',
-            'type'         => 'Update'
+            'link' => is_admin() ? route('admin.users.edit', ['user' => $this->user->id]) : route('profile.edit'),
+            'section' => 'Users',
+            'type' => 'Update',
         ]);
 
-        flash('Profile Updated!')->success();
+        flash('Profile updated successfully.')->success();
+        $this->dispatchBrowserEvent('notify', [
+            'message' => 'Profile updated successfully.',
+            'type' => 'success',
+        ]);
 
         $this->emit('refreshAdminSettings');
+        $this->emit('refreshUserMenu');
+    }
+
+    public function removeImage(): void
+    {
+        abort_unless(is_admin() || auth()->id() === $this->user->id || can('edit_users'), 403);
+
+        if (! empty($this->user->image) && Storage::disk('public')->exists($this->user->image)) {
+            Storage::disk('public')->delete($this->user->image);
+        }
+
+        $this->user->image = null;
+        $this->user->save();
+        $this->user->refresh();
+        $this->image = null;
+
+        add_user_log([
+            'title' => "removed {$this->user->name}'s profile picture",
+            'reference_id' => $this->user->id,
+            'link' => is_admin() ? route('admin.users.edit', ['user' => $this->user->id]) : route('profile.edit'),
+            'section' => 'Users',
+            'type' => 'Update',
+        ]);
+
+        $this->dispatchBrowserEvent('notify', [
+            'message' => 'Profile picture removed.',
+            'type' => 'info',
+        ]);
+
         $this->emit('refreshUserMenu');
     }
 }

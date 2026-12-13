@@ -173,6 +173,10 @@ if (! function_exists('storage_exists')) {
 if (! function_exists('storage_url')) {
     function storage_url($file, $disk = 'public'): string
     {
+        if ($disk === 'public') {
+            return asset('storage/' . ltrim((string) $file, '/'));
+        }
+
         return Storage::disk($disk)->url($file);
     }
 }
