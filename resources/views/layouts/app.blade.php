@@ -58,7 +58,7 @@
                 class="hidden md:flex flex-col bg-sidebar text-sidebar-text border-r border-sidebar-border transition-all duration-200 z-40 flex-shrink-0">
                 <!-- Sidebar Header -->
                 <div class="h-16 flex items-center justify-between px-4 border-b border-sidebar-border flex-shrink-0 gap-2">
-                    <a href="{{ route('dashboard') }}" class="block overflow-hidden transition-all" :class="sidebarCollapsed ? 'w-9' : 'flex-1'">
+                    <a href="{{ is_admin() ? route('admin.dashboard') : route('dashboard') }}" class="block overflow-hidden transition-all" :class="sidebarCollapsed ? 'w-9' : 'flex-1'">
                         <x-logo variant="dark" />
                     </a>
                     <button type="button" @click="toggleCollapse()"
@@ -104,7 +104,7 @@
                     class="fixed inset-y-0 left-0 z-50 w-72 bg-sidebar text-sidebar-text shadow-ds-md flex flex-col h-full">
 
                     <div class="h-16 flex items-center justify-between px-5 border-b border-sidebar-border flex-shrink-0">
-                        <a href="{{ route('dashboard') }}" class="block flex-1 min-w-0">
+                        <a href="{{ is_admin() ? route('admin.dashboard') : route('dashboard') }}" class="block flex-1 min-w-0">
                             <x-logo variant="dark" />
                         </a>
                         <button type="button" @click="sidebarOpen = false" aria-label="Close navigation menu"
@@ -135,7 +135,7 @@
                             <x-icon name="menu" size="lg" />
                         </button>
 
-                        <a href="{{ route('dashboard') }}" class="md:hidden block max-w-[160px]">
+                        <a href="{{ is_admin() ? route('admin.dashboard') : route('dashboard') }}" class="md:hidden block max-w-[160px]">
                             <x-logo variant="light" />
                         </a>
 

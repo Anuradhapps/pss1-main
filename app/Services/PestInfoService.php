@@ -132,7 +132,7 @@ class PestInfoService
             }
         }
 
-        $thripsCode = $this->calculator->getNearestCode($thripsCount > 0 ? $thrips / $thripsCount : 0);
+        $thripsCode = $this->calculator->snapAverageCode($thripsCount > 0 ? $thrips / $thripsCount : 0);
 
         return [
             'pests' => [

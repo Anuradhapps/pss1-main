@@ -7,9 +7,21 @@
         </div>
 
         <div class="space-y-1">
-            <x-nav.link route="dashboard" icon="layout-dashboard">
-                Dashboard
-            </x-nav.link>
+            @if (is_admin())
+                <x-nav.link :href="route('admin.dashboard')"
+                    :active="Route::is('admin.dashboard') && request()->query('tab', 'overview') === 'overview'"
+                    icon="shield-check">
+                    Admin Dashboard
+                </x-nav.link>
+
+                <x-nav.link route="dashboard" icon="layout-dashboard">
+                    Surveillance Overview
+                </x-nav.link>
+            @else
+                <x-nav.link route="dashboard" icon="layout-dashboard">
+                    Dashboard
+                </x-nav.link>
+            @endif
 
             @if (has_role('deputyDirector'))
                 <x-nav.link route="deputy.dashboard" icon="pie-chart">
@@ -56,55 +68,50 @@
 
     <!-- Section: Administration -->
     @if (is_admin())
+        @php
+            $currentAdminTab = Route::is('admin.dashboard') ? request()->query('tab', 'overview') : '';
+        @endphp
         <div class="border-t border-sidebar-border pt-4">
             <div class="sidebar-section-title text-[11px] font-semibold text-sidebar-muted uppercase tracking-wider px-3 mb-2">
-                Management
+                Admin Workspaces
             </div>
 
             <div class="space-y-1">
-                <x-nav.link route="admin.users.index" icon="users">
-                    Users
+                <x-nav.link :href="route('admin.dashboard', ['tab' => 'users'])"
+                    :active="$currentAdminTab === 'users'"
+                    icon="users">
+                    Users &amp; Access
                 </x-nav.link>
 
-                <x-nav.link route="admin.collector.records" icon="clipboard-list">
-                    Collectors
+                <x-nav.link :href="route('admin.dashboard', ['tab' => 'collectors'])"
+                    :active="$currentAdminTab === 'collectors'"
+                    icon="network">
+                    Collectors &amp; Hierarchy
                 </x-nav.link>
 
-                <x-nav.link route="report.index" icon="file-text">
-                    Reports
+                <x-nav.link :href="route('admin.dashboard', ['tab' => 'seasons'])"
+                    :active="$currentAdminTab === 'seasons'"
+                    icon="bar-chart-3">
+                    Yala &amp; Maha Analytics
                 </x-nav.link>
 
-                <x-nav.link route="chart.index" icon="bar-chart-3">
-                    Analytics
+                <x-nav.link :href="route('admin.dashboard', ['tab' => 'reports'])"
+                    :active="$currentAdminTab === 'reports'"
+                    icon="file-text">
+                    Reports &amp; Other Info
                 </x-nav.link>
 
-                <x-nav.link route="all-details" icon="network">
-                    Data Hierarchy
+                <x-nav.link :href="route('admin.dashboard', ['tab' => 'programs'])"
+                    :active="$currentAdminTab === 'programs'"
+                    icon="calendar-check">
+                    Training Programs
                 </x-nav.link>
 
-                <x-nav.link route="admin.conducted-programs" icon="calendar-check">
-                    Programs
+                <x-nav.link :href="route('admin.dashboard', ['tab' => 'system'])"
+                    :active="$currentAdminTab === 'system'"
+                    icon="settings">
+                    Locations &amp; System
                 </x-nav.link>
-
-                <x-nav.group label="System Settings" route="admin.settings" icon="settings"
-                    activeRoutes="admin.settings.*|location.settings">
-
-                    <x-nav.group-item route="admin.settings.audit-trails.index" icon="history">
-                        Audit Trails
-                    </x-nav.group-item>
-
-                    <x-nav.group-item route="admin.settings.roles.index" icon="shield-check">
-                        Roles
-                    </x-nav.group-item>
-
-                    <x-nav.group-item route="admin.settings.permissions.index" icon="lock">
-                        Permissions
-                    </x-nav.group-item>
-
-                    <x-nav.group-item route="location.settings" icon="map-pin">
-                        Locations
-                    </x-nav.group-item>
-                </x-nav.group>
             </div>
         </div>
     @endif

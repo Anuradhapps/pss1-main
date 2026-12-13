@@ -3,6 +3,7 @@
 namespace App\Models\Roles;
 
 use App\Models\Traits\HasUuid;
+use App\Models\User;
 use Database\Factories\Roles\RoleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,11 @@ class Role extends Model
     protected static function newFactory(): RoleFactory
     {
         return RoleFactory::new();
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class);
     }
 
     public function permissions(): BelongsToMany

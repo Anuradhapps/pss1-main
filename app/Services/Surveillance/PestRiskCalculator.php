@@ -15,6 +15,7 @@ use Illuminate\Support\Collection;
 class PestRiskCalculator
 {
     public const VALID_CODES = [0, 1, 3, 5, 7, 9];
+    public const DAMAGE_CODES = [1, 3, 5, 7, 9];
 
     /**
      * Calculate [mean, code] for a single pest entry given total tillers and total pest count.
@@ -206,7 +207,7 @@ class PestRiskCalculator
             }
         }
 
-        $thripsCode = $this->getNearestCode($thripsCount > 0 ? $thrips / $thripsCount : 0, self::VALID_CODES);
+        $thripsCode = $this->snapAverageCode($thripsCount > 0 ? $thrips / $thripsCount : 0);
         $paddyBugCode = $this->getPaddyBugCode($noOfTillers, $paddyBug, $collectors->count())['code'];
 
         return [
@@ -276,7 +277,7 @@ class PestRiskCalculator
             }
         }
 
-        $thripsCode = $this->getNearestCode($thripsCount > 0 ? $thrips / $thripsCount : 0, self::VALID_CODES);
+        $thripsCode = $this->snapAverageCode($thripsCount > 0 ? $thrips / $thripsCount : 0);
 
         return [
             'pests' => [
@@ -302,6 +303,26 @@ class PestRiskCalculator
         return (int) array_reduce($possibleCodes, function ($carry, $item) use ($value) {
             return (abs($item - $value) < abs($carry - $value)) ? $item : $carry;
         }, $possibleCodes[0]);
+    }
+
+    /**
+     * Snap an averaged pest damage score strictly onto the NPSS discrete scale:
+     * 0 when no damage is present, or 1, 3, 5, 7, 9 whenever damage > 0.
+     * Midpoint ties (2, 4, 6, 8) round conservatively upward to the higher risk tier.
+     */
+    public function snapAverageCode(int|float $value): int
+    {
+        if ($value <= 0) {
+            return 0;
+        }
+
+        return match (true) {
+            $value < 2 => 1,
+            $value < 4 => 3,
+            $value < 6 => 5,
+            $value < 8 => 7,
+            default => 9,
+        };
     }
 
     /**

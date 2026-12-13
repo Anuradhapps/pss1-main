@@ -19,6 +19,7 @@ use App\Http\Controllers\{
     AllDetailsController,
 };
 use App\Http\Livewire\{
+    Admin\AdminDashboard,
     Admin\Dashboard,
     Admin\AuditTrails,
     Admin\NotificationsCenter,
@@ -116,6 +117,9 @@ Route::middleware(['auth', 'activeUser', 'IpCheckMiddleware'])->group(function (
 |--------------------------------------------------------------------------
 */
 Route::middleware(['web', 'auth', 'activeUser', 'IpCheckMiddleware', 'role:admin'])->prefix('admin')->group(function () {
+
+    // Admin Dashboard
+    Route::get('/dashboard', AdminDashboard::class)->name('admin.dashboard');
 
 
     // Settings

@@ -21,6 +21,13 @@ class LoginController extends Controller
     protected int $maxAttempts = 10;
     protected int $decayMinutes = 10;
 
+    protected function redirectTo(): string
+    {
+        return auth()->user()?->hasRole('admin')
+            ? route('admin.dashboard')
+            : route('dashboard');
+    }
+
     public function __construct()
     {
         $this->middleware('guest')->except('logout');

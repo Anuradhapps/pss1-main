@@ -70,6 +70,20 @@ test('getNearestCode maps continuous values to nearest valid scale code', functi
     expect($this->calculator->getNearestCode(8.9))->toBe(9);
 });
 
+test('snapAverageCode always produces 0 for zero and strictly 1, 3, 5, 7, or 9 for any positive average', function () {
+    expect($this->calculator->snapAverageCode(0))->toBe(0);
+    expect($this->calculator->snapAverageCode(0.25))->toBe(1);
+    expect($this->calculator->snapAverageCode(1.46))->toBe(1);
+    expect($this->calculator->snapAverageCode(2.0))->toBe(3);
+    expect($this->calculator->snapAverageCode(3.5))->toBe(3);
+    expect($this->calculator->snapAverageCode(4.0))->toBe(5);
+    expect($this->calculator->snapAverageCode(5.5))->toBe(5);
+    expect($this->calculator->snapAverageCode(6.0))->toBe(7);
+    expect($this->calculator->snapAverageCode(7.4))->toBe(7);
+    expect($this->calculator->snapAverageCode(8.0))->toBe(9);
+    expect($this->calculator->snapAverageCode(9.0))->toBe(9);
+});
+
 test('averageByCollectors returns zeroed payload for empty collections', function () {
     $result = $this->calculator->averageByCollectors(collect());
 
