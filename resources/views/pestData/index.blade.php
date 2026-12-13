@@ -106,19 +106,19 @@
         <x-error-massage />
 
         <!-- Collector Info Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
-            @foreach ([['fas fa-user', 'text-red-500 bg-red-100 dark:bg-red-500/20', 'Collector Name', $collector->user->name], ['fas fa-map-marker-alt', 'text-blue-500 bg-blue-100 dark:bg-blue-500/20', 'Location', $collector->getAiRange->name], ['fas fa-seedling', 'text-green-500 bg-green-100 dark:bg-green-500/20', 'Rice Variety', $collector->rice_variety], ['fas fa-database', 'text-amber-500 bg-amber-100 dark:bg-amber-500/20', 'Uploads This Season', method_exists($CommonData, 'total') ? $CommonData->total() : $CommonData->count()]] as [$icon, $iconColor, $label, $value])
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach ([['fas fa-user', 'text-primary bg-primary/10 dark:bg-emerald-500/15 dark:text-emerald-400', 'Collector Name', $collector->user?->name ?? 'Unknown'], ['fas fa-map-marker-alt', 'text-sky-700 bg-sky-50 dark:bg-sky-500/15 dark:text-sky-400', 'Location', $collector->getAiRange?->name ?? 'N/A'], ['fas fa-seedling', 'text-emerald-700 bg-emerald-50 dark:bg-emerald-500/15 dark:text-emerald-400', 'Rice Variety', $collector->rice_variety ?? 'N/A'], ['fas fa-database', 'text-amber-700 bg-amber-50 dark:bg-amber-500/15 dark:text-amber-400', 'Uploads This Season', method_exists($CommonData, 'total') ? $CommonData->total() : $CommonData->count()]] as [$icon, $iconColor, $label, $value])
                 <div
-                    class="flex items-center gap-4 p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
+                    class="flex items-center gap-3.5 p-4 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                     <div
-                        class="flex items-center justify-center w-10 h-10 {{ $iconColor }} rounded-full flex-shrink-0">
-                        <i class="{{ $icon }} text-xl"></i>
+                        class="flex items-center justify-center w-10 h-10 {{ $iconColor }} rounded-lg flex-shrink-0">
+                        <i class="{{ $icon }} text-base"></i>
                     </div>
                     <div class="flex flex-col min-w-0">
                         <div
-                            class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                            class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                             {{ $label }}</div>
-                        <div class="text-md font-bold text-slate-900 dark:text-white mt-0.5 truncate">
+                        <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5 truncate tabular-nums">
                             {{ $value }}</div>
                     </div>
                 </div>
@@ -126,14 +126,12 @@
         </div>
 
         <!-- Main Content -->
-        <div class="flex flex-col lg:flex-row gap-2">
+        <div class="flex flex-col lg:flex-row gap-5">
             <!-- Pest Data Uploads -->
-            <div class="w-full lg:w-1/2 flex flex-col gap-2">
-                <div class="flex items-center gap-2  p-3">
-                    <i class="fas fa-history text-slate-400 dark:text-slate-500"></i>
-                    <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">Data Uploads History</h2>
-                    {{-- down arrow icon --}}
-                    <i class="fas fa-chevron-down text-slate-400 dark:text-slate-500"></i>
+            <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                <div class="flex items-center gap-2.5 px-1">
+                    <i class="fas fa-history text-slate-400 dark:text-slate-500 text-sm"></i>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Data Uploads History</h2>
                 </div>
 
                 <div class="space-y-3">

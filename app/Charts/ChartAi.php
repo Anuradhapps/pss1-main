@@ -35,14 +35,14 @@ class ChartAi
             ->toArray();
 
         $colorPalette = [
-            '#FF6384',
-            '#36A2EB',
-            '#FFCE56',
-            '#4BC0C0',
-            '#9966FF',
-            '#FF9F40',
-            '#C9CBCF',
-            '#607D8B'
+            '#15803D', // Forest Emerald
+            '#0369A1', // Calm Navy-Blue
+            '#D97706', // Muted Amber
+            '#DC2626', // Refined Crimson
+            '#0F766E', // Deep Teal
+            '#475569', // Slate Charcoal
+            '#65A30D', // Leaf Lime
+            '#0284C7', // Sky Blue
         ];
 
         $provinceName = $collector->getProvince?->name ?? 'N/A';
@@ -54,11 +54,15 @@ class ChartAi
         $chart = $this->chart->barChart()
             ->setTitle("Pest Infestation Levels")
             ->setSubtitle(
-                "{$provinceName} > {$districtName} > {$ascName} > {$aiRangeName} ({$seasonName})"
+                "{$provinceName} / {$districtName} / {$ascName} / {$aiRangeName} ({$seasonName})"
             )
             ->setXAxis($pestNames)
             ->setColors($colorPalette)
-            ->setGrid('#888', 0.3);
+            ->setFontFamily('Inter, sans-serif')
+            ->setGrid('#cbd5e1', 0.25)
+            ->setDataLabels(false)
+            ->setToolbar(true)
+            ->setHeight(420);
 
         // Prepare data: each dataset is one date (c_date)
         foreach ($collector->commonDataCollect as $dataEntry) {

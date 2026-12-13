@@ -69,9 +69,7 @@ class AppServiceProvider extends ServiceProvider
                     }
                 }
 
-                if (count($keys) > 0) {
-                    Cache::forever('setting_keys', json_encode($keys));
-                }
+                Cache::put('setting_keys', json_encode($keys), 600);
             }
         } catch (\Throwable $e) {
             // Skip settings hydration when database/cache is unavailable (e.g., CLI bootstrap)

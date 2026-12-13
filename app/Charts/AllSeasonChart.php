@@ -16,24 +16,21 @@ class AllSeasonChart
     public function build($pestData): \ArielMejiaDev\LarapexCharts\BarChart
     {
         $chart = $this->chart->barChart()
-            ->setTitle($pestData['location'])
+            ->setTitle($pestData['location'] . ' — Seasonal Comparison')
+            ->setSubtitle('Average pest damage risk codes across cropping seasons')
             ->setXAxis($pestData['pestNames'])
-            ->setGrid()
-
-            // Modern color palette
+            ->setGrid('#cbd5e1', 0.25)
+            ->setFontFamily('Inter, sans-serif')
             ->setColors([
-                '#10b981', // Emerald
-                '#3b82f6', // Blue
-                '#f59e0b', // Amber
-                '#ef4444', // Red
-                '#8b5cf6', // Violet
-                '#06b6d4', // Cyan
+                '#15803D', // Forest Emerald
+                '#0369A1', // Calm Navy-Blue
+                '#D97706', // Muted Amber
+                '#DC2626', // Refined Crimson
+                '#0F766E', // Deep Teal
+                '#475569', // Slate Charcoal
             ])
-
-            // Rounded / modern bars
             ->setDataLabels(false)
-
-            // Responsive height
+            ->setToolbar(true)
             ->setHeight(420);
 
         foreach ($pestData['data'] as $data) {

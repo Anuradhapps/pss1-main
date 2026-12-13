@@ -28,15 +28,25 @@ class ChartASC
                 'gallMidge' => 'Gall Midge',
                 'leaffolder' => 'Leaffolder',
                 'yellowStemBorer' => 'Yellow Stem Borer',
-                'bphWbph' => 'Brown Planthopper/WBPH',
+                'bphWbph' => 'BPH / WBPH',
                 'paddyBug' => 'Paddy Bug',
                 default => $item,
             };
         })->toArray();
+
+        $seasonName = $season?->name ?? 'Unknown Season';
+        $ascName = $as_center?->name ?? 'Unknown';
+
         return $this->chart->barChart()
-            ->setTitle($season->name . ' ➔ ' . $as_center->name . ' ASC')
-            ->addData('Code', $pestCodes)
+            ->setTitle($seasonName . ' — ' . $ascName . ' ASC')
+            ->setSubtitle('Agrarian Service Center pest damage risk codes')
+            ->addData('Risk Code', $pestCodes)
             ->setXAxis($pestNamess)
-            ->setGrid();
+            ->setColors(['#15803D'])
+            ->setFontFamily('Inter, sans-serif')
+            ->setGrid('#cbd5e1', 0.25)
+            ->setDataLabels(false)
+            ->setToolbar(true)
+            ->setHeight(400);
     }
 }

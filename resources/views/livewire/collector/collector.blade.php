@@ -1,10 +1,10 @@
 @section('title', 'Collector Management')
 
-<div x-data="{ deleteModalOpen: false, collectorToDelete: null, collectorName: '' }" class="space-y-2">
+<div x-data="{ deleteModalOpen: false, collectorToDelete: null, collectorName: '' }" class="space-y-5">
     <!-- Header -->
-    <x-headings.basic_heading title="Collector Management" icon="fas fa-users" />
+    <x-headings.basic_heading title="Collector Management" description="Search, filter, and manage registered field collectors" icon="fas fa-clipboard-user" />
     <!-- Filter Toolbar -->
-    <div x-data="{ showFilters: {{ request('openFilter') ? 'true' : 'false' }} }" class="mb-6">
+    <div x-data="{ showFilters: {{ request('openFilter') ? 'true' : 'false' }} }">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <button @click="showFilters = !showFilters"
                 class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all w-full sm:w-auto group">
@@ -36,7 +36,7 @@
                         <div class="relative">
                             <i
                                 class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="search" wire:model.live.debounce.300ms="query"
+                            <input type="search" wire:model.debounce.300ms="query"
                                 placeholder="Search by name, district or AI range..."
                                 class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
                         </div>
@@ -50,7 +50,7 @@
                         <div class="relative">
                             <i
                                 class="fas fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="text" wire:model.live.debounce.300ms="nameSearch"
+                            <input type="text" wire:model.debounce.300ms="nameSearch"
                                 placeholder="Filter precisely by name..."
                                 class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
                         </div>
@@ -61,7 +61,7 @@
                         <label
                             class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Filter
                             by Districts</label>
-                        <select wire:model.live="selectedDistricts" multiple
+                        <select wire:model="selectedDistricts" multiple
                             class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors custom-scrollbar"
                             style="min-height: 100px;">
                             @if (isset($allDistricts))

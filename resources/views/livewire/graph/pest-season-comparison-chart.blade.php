@@ -38,7 +38,7 @@
             <div class="relative">
                 <label for="pestSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Target Pest</label>
                 <select wire:model="selectedPest" wire:loading.attr="disabled" id="pestSelect"
-                    class="block w-full py-2 px-3 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-950/50 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all shadow-sm dark:shadow-slate-900/50 hover:bg-slate-50 dark:bg-slate-900 disabled:opacity-50">
+                    class="block w-full py-2 px-3 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-950/50 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm dark:shadow-slate-900/50 hover:bg-slate-50 dark:bg-slate-900 disabled:opacity-50">
                     @foreach ($pests as $key => $pest)
                         <option value="{{ $key }}">{{ $pest }}</option>
                     @endforeach
@@ -48,7 +48,7 @@
             <div class="relative">
                 <label for="districtSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Region Filter</label>
                 <select wire:model="districtId" wire:loading.attr="disabled" id="districtSelect"
-                    class="block w-full py-2 px-3 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-950/50 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all shadow-sm dark:shadow-slate-900/50 hover:bg-slate-50 dark:bg-slate-900 disabled:opacity-50">
+                    class="block w-full py-2 px-3 text-sm border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-950/50 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm dark:shadow-slate-900/50 hover:bg-slate-50 dark:bg-slate-900 disabled:opacity-50">
                     <option value="0">National Average (All)</option>
                     @foreach ($districts as $district)
                         <option value="{{ $district->id }}">{{ $district->name }}</option>
@@ -100,9 +100,9 @@
         
         <div wire:loading.flex wire:target="fetchChartData" class="absolute inset-0 z-10 bg-slate-50 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl flex-col items-center justify-center">
             <div class="flex items-center gap-2">
-                <div class="w-3 h-3 bg-indigo-600 rounded-full animate-bounce" style="animation-delay: -0.3s"></div>
-                <div class="w-3 h-3 bg-indigo-600 rounded-full animate-bounce" style="animation-delay: -0.15s"></div>
-                <div class="w-3 h-3 bg-indigo-600 rounded-full animate-bounce"></div>
+                <div class="w-3 h-3 bg-primary rounded-full animate-bounce" style="animation-delay: -0.3s"></div>
+                <div class="w-3 h-3 bg-primary rounded-full animate-bounce" style="animation-delay: -0.15s"></div>
+                <div class="w-3 h-3 bg-primary rounded-full animate-bounce"></div>
             </div>
             <p class="text-slate-900 dark:text-white font-bold mt-4 tracking-tight">Processing Matrix Data...</p>
         </div>
@@ -114,7 +114,6 @@
 </div>
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         document.addEventListener('livewire:load', function() {
             const ctx = document.getElementById('pestComparisonChart');

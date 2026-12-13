@@ -1,31 +1,31 @@
 <x-app-layout>
-    <div class="space-y-2">
+    @section('title', 'Reports')
+    <div class="space-y-6">
         <!-- Header -->
-        <x-headings.basic_heading title="Reports" icon="fas fa-file-alt" />
+        <x-headings.basic_heading title="Reports & Exports" description="Weekly surveillance memos, collector lists, and Excel datasets" icon="fas fa-file-lines" />
         {{-- Last Week's Pest Damage Levels --}}
         <div
-            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
             <div x-data="{ open: false }" wire:ignore.self>
                 {{-- Header --}}
                 <div @click="open = !open"
-                    class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/50 px-6 py-2 cursor-pointer select-none transition-all duration-300 hover:bg-slate-100 dark:hover:bg-slate-800 group">
+                    class="flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40 px-4 sm:px-6 py-4 cursor-pointer select-none transition-colors duration-200 hover:bg-slate-100/80 dark:hover:bg-slate-800 group">
 
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
                         <div
-                            class="flex items-center justify-center w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 group-hover:bg-orange-200 dark:group-hover:bg-orange-500/30 transition-colors">
-                            <i class="fas fa-chart-bar text-lg"></i>
+                            class="flex items-center justify-center w-10 h-10 shrink-0 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                            <i class="fas fa-chart-bar text-base"></i>
                         </div>
-                        <div class="flex flex-col">
-                            <h2 class="mb-0 pb-0 text-lg font-bold text-slate-800 dark:text-slate-200 tracking-tight">
-                                Last Week's
-                                Pest Damage Levels by Province</h2>
-                            <p class="mt-0 pt-0 text-xs text-slate-500 dark:text-slate-400 font-medium"
+                        <div class="min-w-0">
+                            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate">
+                                Last Week's Pest Damage Levels by District</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"
                                 x-text="open ? 'Click to collapse' : 'Click to expand'"></p>
                         </div>
                     </div>
 
                     <div
-                        class="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 group-hover:border-slate-300 dark:group-hover:border-slate-600 transition-all">
+                        class="w-9 h-9 shrink-0 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors">
                         <svg :class="{ 'rotate-180': open }" class="w-4 h-4 transition-transform duration-300"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -68,26 +68,24 @@
         </div>
         {{-- Flash Messages --}}
         {{-- Reports Grid --}}
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
             {{-- Full Data Export Card --}}
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                <div class="p-6 pb-0 border-b border-slate-100 dark:border-slate-800">
-                    <div class="flex items-center gap-3 mb-2">
+                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3">
                         <div
-                            class="flex items-center justify-center w-10 h-10 rounded-xl bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-400">
-                            <i class="fas fa-database text-lg"></i>
+                            class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 dark:bg-emerald-500/15 text-primary dark:text-emerald-400">
+                            <i class="fas fa-database text-sm"></i>
                         </div>
                         <div>
-                            <h3 class="my-0 py-0 text-lg font-semibold text-slate-900 dark:text-white">Full Data Export
-                            </h3>
-                            <p class="my-0 py-0 text-sm text-slate-500 dark:text-slate-400">Export comprehensive pest
-                                data</p>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Full Data Export</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Export comprehensive pest data</p>
                         </div>
                     </div>
                 </div>
-                <div class="p-6">
+                <div class="p-5">
                     <x-form id="export-form" class="space-y-4" action="{{ route('export.allpestdata') }}"
                         method="post">
                         @csrf

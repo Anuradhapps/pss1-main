@@ -22,27 +22,33 @@ class Dashboard extends Base
     {
         $days = 7;
 
-        // Only consider districts that actually had data collected in the window,
-        // same behavior as the original grouping logic.
-        $districts = CommonDataCollect::with('collector.getDistrict')
-            ->where('created_at', '>=', Carbon::now()->subDays($days))
-            ->get()
-            ->pluck('collector.getDistrict')
-            ->filter()
-            ->unique('id');
+        $districtSummaries = \Illuminate\Support\Facades\Cache::remember(
+            "npss_dashboard_district_summaries_{$days}d",
+            300,
+            function () use ($days) {
+                $districts = CommonDataCollect::with('collector.getDistrict')
+                    ->where('created_at', '>=', Carbon::now()->subDays($days))
+                    ->get()
+                    ->pluck('collector.getDistrict')
+                    ->filter()
+                    ->unique('id');
 
-        $districtSummaries = [];
+                $summaries = [];
 
-        foreach ($districts as $district) {
-            $average = $this->service->avaragePestCodeByDistrictAndDuration(
-                $district->id,
-                $days
-            );
+                foreach ($districts as $district) {
+                    $average = $this->service->avaragePestCodeByDistrictAndDuration(
+                        $district->id,
+                        $days
+                    );
 
-            $districtSummaries[$district->name] = $average['pests'] ?? [];
-        }
+                    $summaries[$district->name] = $average['pests'] ?? [];
+                }
 
-        ksort($districtSummaries);
+                ksort($summaries);
+
+                return $summaries;
+            }
+        );
 
         return view('livewire.admin.dashboard', [
             'districtSummaries' => $districtSummaries,

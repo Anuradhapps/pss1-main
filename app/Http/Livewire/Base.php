@@ -47,6 +47,8 @@ class Base extends Component
 
     protected function getPermissions(): Collection
     {
-        return Permission::with('roles')->get();
+        return \Illuminate\Support\Facades\Cache::remember('npss_permissions_with_roles', 300, function () {
+            return Permission::with('roles')->get();
+        });
     }
 }

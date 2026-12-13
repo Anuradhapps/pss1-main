@@ -44,12 +44,10 @@
             }
         });
 
-        // Hide loader on page load
+        // Hide loader immediately on load (no artificial delay)
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                loader.classList.remove('opacity-100');
-                loader.classList.add('opacity-0', 'pointer-events-none');
-            }, 300); // Fast, smooth fade out
+            loader.classList.remove('opacity-100');
+            loader.classList.add('opacity-0', 'pointer-events-none');
         });
     </script>
 </div>

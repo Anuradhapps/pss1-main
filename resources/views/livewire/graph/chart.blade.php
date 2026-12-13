@@ -63,7 +63,7 @@
 
             <!-- Toggle Button -->
             <button
-                class="flex items-center gap-1 text-xs font-medium text-indigo-600 bg-indigo-100 px-2 py-1 rounded-full  hover:text-indigo-600 transition">
+                class="flex items-center gap-1 text-xs font-medium text-primary bg-indigo-100 px-2 py-1 rounded-full  hover:text-primary transition">
                 <span x-show="open">Hide</span>
                 <span x-show="!open">Show</span>
                 <svg :class="{ 'rotate-180': !open }" class="w-4 h-4 transform transition-transform" fill="none"
@@ -83,7 +83,7 @@
                     </label>
                     <select wire:model="districtId" id="districtSelect"
                         class="block w-full pl-3 pr-10 py-2 text-base border border-slate-300 dark:border-slate-700 rounded-lg
-                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary
                            sm:text-sm bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 shadow-sm dark:shadow-slate-900/50">
                         <option value="0">All Districts</option>
                         @foreach ($districts as $district)
@@ -103,7 +103,7 @@
                             class="px-4 py-1.5 text-sm font-medium rounded-full whitespace-nowrap border
                                transition-all duration-200
                                {{ $selectedSeason == '0'
-                                   ? 'bg-indigo-600 text-white border-indigo-600 shadow'
+                                   ? 'bg-primary text-white border-indigo-600 shadow'
                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700' }}">
                             All
                         </button>
@@ -112,7 +112,7 @@
                             class="px-4 py-1.5 text-sm font-medium rounded-full whitespace-nowrap border
                                    transition-all duration-200
                                    {{ $selectedSeason == $season->id
-                                       ? 'bg-indigo-600 text-white border-indigo-600 shadow'
+                                       ? 'bg-primary text-white border-indigo-600 shadow'
                                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700' }}">
                             {{ $season->name }}
                         </button>
@@ -129,7 +129,7 @@
         <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg p-3 shadow-sm dark:shadow-slate-900/50 border border-indigo-100">
             <div class="flex items-center space-x-3">
                 <div class="p-2 rounded-md bg-white dark:bg-slate-900 shadow-sm dark:shadow-slate-900/50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none"
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -194,7 +194,7 @@
     <div class="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800">
         <div class="relative w-12 h-12 mb-4">
             <div
-                class="absolute inset-0 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin">
+                class="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin">
             </div>
             <div
                 class="absolute inset-1 rounded-full border-4 border-indigo-300 border-b-transparent animate-spin animation-delay-150">
@@ -212,7 +212,7 @@
             <div class="absolute inset-0 backdrop-blur-sm bg-white/30 z-10 flex items-center justify-center"
                 id="chartOverlay" style="display: none;">
                 <div class="text-center p-6 bg-white/90 dark:bg-slate-900/90 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 max-w-xs">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-indigo-600 mx-auto mb-3"
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary mx-auto mb-3"
                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -251,7 +251,7 @@
                 </button>
 
                 <button type="button" onclick="exportChart()"
-                    class="flex items-center space-x-1 px-3 py-1.5 bg-indigo-600 border border-indigo-700 rounded-lg text-sm font-medium text-white hover:bg-indigo-700 transition shadow-sm dark:shadow-slate-900/50">
+                    class="flex items-center space-x-1 px-3 py-1.5 bg-primary border border-indigo-700 rounded-lg text-sm font-medium text-white hover:bg-primary-hover transition shadow-sm dark:shadow-slate-900/50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -267,7 +267,6 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>

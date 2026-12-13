@@ -33,7 +33,7 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Pest</label>
                 <select wire:model="selectedPest"
-                    class="w-full rounded-xl border-slate-300 dark:border-slate-700 text-sm p-2.5 bg-slate-50 dark:bg-slate-950/50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm dark:shadow-slate-900/50 transition">
+                    class="w-full rounded-xl border-slate-300 dark:border-slate-700 text-sm p-2.5 bg-slate-50 dark:bg-slate-950/50 focus:ring-2 focus:ring-primary focus:border-primary shadow-sm dark:shadow-slate-900/50 transition">
                     <option value="">-- Choose Pest --</option>
                     @foreach ($pests as $key => $pest)
                         <option value="{{ $key }}">{{ $pest }}</option>
@@ -45,7 +45,7 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">District</label>
                 <select wire:model="districtId"
-                    class="w-full rounded-xl border-slate-300 dark:border-slate-700 text-sm p-2.5 bg-slate-50 dark:bg-slate-950/50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm dark:shadow-slate-900/50 transition">
+                    class="w-full rounded-xl border-slate-300 dark:border-slate-700 text-sm p-2.5 bg-slate-50 dark:bg-slate-950/50 focus:ring-2 focus:ring-primary focus:border-primary shadow-sm dark:shadow-slate-900/50 transition">
                     <option value="0">All Districts</option>
                     @foreach ($districts as $district)
                         <option value="{{ $district->id }}">{{ $district->name }}</option>
@@ -61,7 +61,7 @@
                         <label
                             class="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer transition font-medium bg-slate-50 dark:bg-slate-950/50 text-slate-700 dark:text-slate-300">
                             <input type="checkbox" wire:model="selectedSeasons" value="{{ $season->id }}"
-                                class="rounded border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-2 focus:ring-indigo-500">
+                                class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-2 focus:ring-primary">
                             <span>
                                 @php
                                     $shortName = preg_replace_callback(
@@ -105,7 +105,6 @@
 
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         document.addEventListener('livewire:load', function() {
             const ctx = document.getElementById('pestTempRainChart');

@@ -20,14 +20,24 @@ class NotificationsMenu extends Component
 
     public function loadNotifications(): void
     {
-        $this->notifications = Notification::where('assigned_to_user_id', Auth::id())
+        $userId = Auth::id();
+        if (! $userId) {
+            $this->notifications = collect();
+            $this->unseenCount = 0;
+            return;
+        }
+
+        $this->notifications = Notification::select(['id', 'title', 'link', 'viewed', 'created_at'])
+            ->where('assigned_to_user_id', $userId)
             ->latest()
             ->take(20)
             ->get();
 
-        $this->unseenCount = Notification::where('assigned_to_user_id', Auth::id())
-            ->where('viewed', false)
-            ->count();
+        $this->unseenCount = $this->notifications->isEmpty()
+            ? 0
+            : Notification::where('assigned_to_user_id', $userId)
+                ->where('viewed', false)
+                ->count();
     }
 
     public function markAsRead(): void

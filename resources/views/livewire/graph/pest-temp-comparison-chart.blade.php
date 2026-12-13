@@ -52,7 +52,7 @@
                     </label>
                     <select wire:model="selectedPest" id="pestSelect"
                         class="w-full rounded-lg border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm p-2.5
-                           focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                           focus:ring-2 focus:ring-primary focus:border-primary transition">
                         @foreach ($pests as $key => $pest)
                             <option value="{{ $key }}">{{ $pest }}</option>
                         @endforeach
@@ -66,7 +66,7 @@
                     </label>
                     <select wire:model="districtId" id="districtSelect"
                         class="w-full rounded-lg border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm p-2.5
-                           focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                           focus:ring-2 focus:ring-primary focus:border-primary transition">
                         <option value="0">All Districts</option>
                         @foreach ($districts as $district)
                             <option value="{{ $district->id }}">{{ $district->name }}</option>
@@ -91,7 +91,7 @@
     <!-- Loading State -->
     @if ($isLoading)
         <div class="flex flex-col items-center justify-center p-12 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
+            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
             <p class="mt-4 text-slate-600 dark:text-slate-400 font-medium">Loading pest data...</p>
         </div>
     @else
@@ -105,7 +105,6 @@
 </div>
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         document.addEventListener('livewire:load', function() {
             const ctx = document.getElementById('pestComparisonChart');

@@ -27,15 +27,25 @@ class ChartDistrict
                 'gallMidge' => 'Gall Midge',
                 'leaffolder' => 'Leaffolder',
                 'yellowStemBorer' => 'Yellow Stem Borer',
-                'bphWbph' => 'Brown Planthopper/WBPH',
+                'bphWbph' => 'BPH / WBPH',
                 'paddyBug' => 'Paddy Bug',
                 default => $item,
             };
         })->toArray();
+
+        $seasonName = $season?->name ?? 'Unknown Season';
+        $districtName = $district?->name ?? 'Unknown';
+
         return $this->chart->barChart()
-            ->setTitle($season->name . ' ➔ ' . $district->name . ' District')
-            ->addData('Code', $pestCodes)
+            ->setTitle($seasonName . ' — ' . $districtName . ' District')
+            ->setSubtitle('District pest damage risk codes')
+            ->addData('Risk Code', $pestCodes)
             ->setXAxis($pestNamess)
-            ->setGrid();
+            ->setColors(['#15803D'])
+            ->setFontFamily('Inter, sans-serif')
+            ->setGrid('#cbd5e1', 0.25)
+            ->setDataLabels(false)
+            ->setToolbar(true)
+            ->setHeight(400);
     }
 }
