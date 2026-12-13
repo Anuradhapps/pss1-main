@@ -5,8 +5,8 @@
 
 <div>
 <div class="mb-6 flex flex-wrap items-center justify-between">
-    <a href="{{ route('admin.settings.roles.index') }}" class="text-indigo-500 transition hover:text-indigo-400">
-        &larr; Roles
+    <a href="{{ route('admin.settings.roles.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition">
+        <i class="fas fa-arrow-left text-xs"></i> Roles
     </a>
     <div class="text-sm text-slate-500 dark:text-slate-400">
         <span class="text-red-600">*</span> required fields
@@ -29,7 +29,7 @@
             @foreach ($modules as $module)
                 <div class="space-y-3">
                     <h3
-                        class="border-b border-slate-200 pb-2 text-lg font-semibold text-indigo-600 dark:border-slate-800 dark:text-indigo-400">
+                        class="border-b border-slate-200 pb-2 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-white">
                         {{ $module }}
                     </h3>
                     <div
@@ -48,7 +48,7 @@
                                         <td class="px-4 py-3">{{ $perm->label }}</td>
                                         <td class="px-4 py-3 text-center">
                                             <input type="checkbox" wire:model="permission" value="{{ $perm->id }}"
-                                                class="h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-900" />
+                                                class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/40 dark:border-slate-600 dark:bg-slate-900" />
                                         </td>
                                     </tr>
                                 @endforeach
@@ -61,7 +61,7 @@
 
         <div class="mt-6">
             <x-form.submit
-                class="w-full rounded-xl bg-indigo-600 px-6 py-3 text-lg font-semibold transition hover:bg-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 md:w-auto">
+                class="w-full rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 md:w-auto">
                 Update Role
             </x-form.submit>
         </div>

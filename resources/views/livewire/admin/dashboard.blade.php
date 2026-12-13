@@ -1,91 +1,71 @@
 @section('title', 'Dashboard')
 
-<div class="space-y-2 2xl:space-y-4">
+<div class="space-y-5">
 
     {{-- =========================================================
          HEADER
     ========================================================== --}}
-    <x-headings.basic_heading title="Dashboard" icon="fas fa-house" />
+    <x-headings.basic_heading title="Surveillance Overview" description="National Plant Protection Service — Real-time Rice Pest Intelligence" icon="fas fa-shield-halved" />
 
 
     {{-- =========================================================
-         DESCRIPTION SECTION
+         PROGRAMME OBJECTIVES BRIEF
     ========================================================== --}}
     <div
-        class="relative overflow-hidden rounded-xl border border-primary/20
-               bg-gradient-to-br from-primary/5 via-white to-white
-               dark:from-primary/10 dark:via-slate-900 dark:to-slate-900
-               shadow-sm">
-
-        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-primary/10 blur-2xl"></div>
-
-        <div class="relative p-3.5 sm:p-4">
-
-            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <i class="fas fa-bullseye text-primary text-sm"></i>
+        class="rounded-xl border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-primary bg-white dark:bg-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div class="p-4 sm:p-5">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <i class="fas fa-bullseye text-primary text-xs"></i>
                 Pest Surveillance Programme Objectives
             </h2>
 
-            <div class="grid md:grid-cols-2 gap-3 mt-3">
-
-                {{-- Objective 01 --}}
-                <div class="flex items-start gap-2.5">
-
+            <div class="grid md:grid-cols-2 gap-4 mt-3">
+                <div class="flex items-start gap-3">
                     <div
-                        class="w-7 h-7 shrink-0 rounded-full bg-primary text-white
-                               text-sm font-bold flex items-center justify-center mt-0.5">
+                        class="w-6 h-6 shrink-0 rounded-md bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 text-xs font-bold flex items-center justify-center mt-0.5">
                         1
                     </div>
-
-                    <p class="text-slate-600 dark:text-slate-300 leading-snug text-sm">
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
                         Enables the National Plant Protection Service to efficiently gather field data via a
                         mobile-friendly web application focused on pest surveillance.
                     </p>
-
                 </div>
 
-
-                {{-- Objective 02 --}}
-                <div class="flex items-start gap-2.5">
-
+                <div class="flex items-start gap-3">
                     <div
-                        class="w-7 h-7 shrink-0 rounded-full bg-primary text-white
-                               text-sm font-bold flex items-center justify-center mt-0.5">
+                        class="w-6 h-6 shrink-0 rounded-md bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 text-xs font-bold flex items-center justify-center mt-0.5">
                         2
                     </div>
-
-                    <p class="text-slate-600 dark:text-slate-300 leading-snug text-sm">
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
                         Records pest density and damage intensity weekly throughout the cropping season across
                         selected locations.
                     </p>
-
                 </div>
-
             </div>
         </div>
     </div>
 
 
     {{-- =========================================================
-         COUNT CARDS GRID
+         COUNT CARDS GRID (Restrained 4-Column Executive Layout)
     ========================================================== --}}
-    <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-1 2xl:gap-2">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
 
-        <livewire:count-card :cardName="'Users'" :iconName="'fas fa-users'" :color="'from-purple-600 to-indigo-600'" />
+        <livewire:count-card :cardName="'Users'" :iconName="'fas fa-users'" :color="'from-slate-700 to-slate-800'" />
 
-        <livewire:count-card :cardName="'Collectors'" :iconName="'fas fa-user-check'" :color="'from-emerald-500 to-teal-500'" />
+        <livewire:count-card :cardName="'Collectors'" :iconName="'fas fa-user-check'" :color="'from-emerald-600 to-emerald-700'" />
 
-        <livewire:count-card :cardName="'Provinces'" :iconName="'fas fa-map'" :color="'from-sky-500 to-blue-600'" />
+        <livewire:count-card :cardName="'Provinces'" :iconName="'fas fa-map'" :color="'from-sky-700 to-sky-800'" />
 
-        <livewire:count-card :cardName="'Districts'" :iconName="'fas fa-flag'" :color="'from-rose-500 to-red-600'" />
+        <livewire:count-card :cardName="'Districts'" :iconName="'fas fa-location-dot'" :color="'from-teal-700 to-teal-800'" />
 
-        <livewire:count-card :cardName="'ASC'" :iconName="'fas fa-building'" :color="'from-amber-500 to-orange-500'" />
+        <livewire:count-card :cardName="'ASC'" :iconName="'fas fa-building'" :color="'from-slate-600 to-slate-700'" />
 
-        <livewire:count-card :cardName="'AiRanges'" :iconName="'fas fa-map-pin'" :color="'from-pink-500 to-rose-500'" />
+        <livewire:count-card :cardName="'AiRanges'" :iconName="'fas fa-map-pin'" :color="'from-emerald-700 to-teal-800'" />
 
-        <livewire:count-card :cardName="'Pests'" :iconName="'fas fa-bug'" :color="'from-violet-500 to-purple-600'" />
+        <livewire:count-card :cardName="'Pests'" :iconName="'fas fa-bug'" :color="'from-amber-600 to-amber-700'" />
 
-        <livewire:count-card :cardName="'ConductedPrograms'" :iconName="'fas fa-chalkboard-teacher'" :color="'from-cyan-500 to-blue-500'" />
+        <livewire:count-card :cardName="'ConductedPrograms'" :iconName="'fas fa-chalkboard-teacher'" :color="'from-sky-600 to-slate-700'" />
 
     </div>
 

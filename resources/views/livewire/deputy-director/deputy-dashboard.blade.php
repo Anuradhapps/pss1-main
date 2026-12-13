@@ -1,11 +1,9 @@
-@section('title', 'DD-Dashboard')
+@section('title', $district->name . ' District Dashboard')
 
-<div class="space-y-2">
+<div class="space-y-5">
 
     {{-- Page Header --}}
-
-    <x-headings.top-heading title="{{ $district->name }} District Dashboard" icon="fas fa-clipboard"
-        class="bg-gradient-to-r from-emerald-400 to-teal-200 dark:from-slate-900 dark:via-emerald-900 dark:to-slate-800 dark:text-white border border-emerald-200 dark:border-slate-700 shadow-lg rounded-lg" />
+    <x-headings.top-heading title="{{ $district->name }} District Dashboard" subtitle="Deputy Director Surveillance Overview" icon="fas fa-clipboard-list" />
 
     {{-- Pest Density Card --}}
     <div

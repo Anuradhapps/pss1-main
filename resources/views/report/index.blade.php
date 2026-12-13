@@ -188,10 +188,10 @@
                         </a>
 
                         <a href="{{ route('export.collectorsList') }}"
-                            class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-all group">
+                            class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-indigo-300 dark:hover:border-primary/30 transition-all group">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+                                    class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-primary dark:text-emerald-400">
                                     <i class="fas fa-users"></i>
                                 </div>
                                 <div>
@@ -202,7 +202,7 @@
                                 </div>
                             </div>
                             <div
-                                class="flex items-center justify-center w-10 h-10 rounded-full text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/20 transition-all">
+                                class="flex items-center justify-center w-10 h-10 rounded-full text-slate-400 group-hover:text-primary dark:group-hover:text-indigo-400 group-hover:bg-indigo-50 dark:group-hover:bg-primary-hover/20 transition-all">
                                 <i class="fas fa-download"></i>
                             </div>
                         </a>

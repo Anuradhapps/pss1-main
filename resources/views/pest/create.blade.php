@@ -1,19 +1,26 @@
 <x-app-layout>
-    <div class="flex justify-between">
-        <h1 class="text-2xl font-bold mb-4 text-red-900">Create</h1>
-        <a href="{{ route('pest.index') }}" class="btn btn-primary ">Back</a>
-    </div>
-    {{-- <x-form method="POST" action="{{ route('admin.collector.update', $collector) }}"> --}}
-    <x-form method="POST" action="{{ route('pest.store') }}">
-        @csrf
-        <div class="grid grid-cols-2 gap-4">
-            <div class="col-span-2 sm:col-span-1">
-                <x-form.input name="name" label="Pest Name :"></x-form.input>
-            </div>
-            <div class="col-span-2 sm:col-span-1">
-                <x-form.submit>Add</x-form.submit>
-            </div>
-        </div>
-    </x-form>
+    @section('title', 'Add Pest')
 
+    <div class="max-w-2xl space-y-5">
+        <x-headings.chart_heading title="Add Pest Species" description="Register a new pest for surveillance tracking"
+            icon="fas fa-bug" backRoute="pest.index" backText="Back to Registry" />
+
+        <x-ui.card>
+            <x-form method="POST" action="{{ route('pest.store') }}" class="space-y-5">
+                @csrf
+                <x-form.input name="name" label="Pest Name" placeholder="e.g., Brown Planthopper" required />
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <a href="{{ route('pest.index') }}"
+                        class="px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                        Cancel
+                    </a>
+                    <x-button type="submit">
+                        <i class="fas fa-plus text-xs"></i>
+                        <span>Save Pest</span>
+                    </x-button>
+                </div>
+            </x-form>
+        </x-ui.card>
+    </div>
 </x-app-layout>

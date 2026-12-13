@@ -1,68 +1,49 @@
 <x-app-layout>
+    @section('title', 'Pest Registry')
 
-    <div
-        class="flex flex-col items-start justify-between p-2 space-y-4 rounded-md shadow-md bg-gradient-to-r from-blue-900 to-blue-600 md:flex-row md:items-center md:space-y-0">
-        <livewire:count-card :cardName="'Pests'" :iconName="'fas fa-bug'" :color="'from-indigo-900 to-indigo-700'" />
+    <div class="space-y-5">
+        <x-headings.top-heading title="Pest Registry" subtitle="Manage monitored rice pest species" icon="fas fa-bug"
+            buttonText="Add Pest" buttonAction="{{ route('pest.create') }}" buttonIcon="fas fa-plus" buttonColor="green" />
 
-        <a href="{{ route('pest.create') }}"
-            class="px-4 py-2 text-sm font-bold text-white bg-blue-800 rounded shadow-sm hover:bg-blue-900 hover:shadow-2xl whitespace-nowrap">
-            Add
-        </a>
-    </div>
+        <x-success-massage />
 
-    {{-- <x.-form method="POST" action="{{ route('admin.collector.update', $collector) }}"> --}}
-    <x-success-massage />
-    <div class="overflow-x-auto border-b border-slate-200 p-6 dark:border-slate-700">
-        <table class="table-auto text-slate-700 dark:text-slate-200">
+        @if (!empty($pests) && $pests->count())
+            <x-data.table>
+                <x-slot name="header">
+                    <th class="px-6 py-3.5 text-left">ID</th>
+                    <th class="px-6 py-3.5 text-left">Pest Name</th>
+                    <th class="px-6 py-3.5 text-right">Actions</th>
+                </x-slot>
 
-            <thead>
-                <tr>
-                    <th>Pest Id</th>
-                    <th>Pest Name</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-
-                @if (!empty($pests) && $pests->count())
-                    @foreach ($pests as $pest)
-                        <tr class="border-b border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70">
-
-                            <td class="px-6 py-4"> {{ $pest->id }}</td>
-                            <td class="px-6 py-4"> {{ $pest->name }}</td>
-                            <td class="px-6 py-4">
-                                <a class="px-4 py-2 text-sm font-bold text-white bg-blue-500 rounded hover:bg-blue-700"
-                                    href="{{ route('pest.edit', $pest->id) }}">Edit</a>
+                @foreach ($pests as $pest)
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <td class="px-6 py-3.5 text-sm font-medium text-slate-500 dark:text-slate-400 tabular-nums">#{{ $pest->id }}</td>
+                        <td class="px-6 py-3.5 text-sm font-semibold text-slate-900 dark:text-white">{{ $pest->name }}</td>
+                        <td class="px-6 py-3.5 text-right">
+                            <div class="inline-flex items-center justify-end gap-2">
+                                <a href="{{ route('pest.edit', $pest->id) }}"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                                    <i class="fas fa-pen text-[10px]"></i>
+                                    <span>Edit</span>
+                                </a>
                                 <form action="{{ route('pest.destroy', $pest->id) }}" method="POST"
-                                    style="display:inline;">
+                                    onsubmit="return confirm('Are you sure you want to delete this pest?')" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" onclick="confirmDelete(event)"
-                                        class="px-4 py-2 text-sm font-bold text-white bg-red-500 rounded hover:bg-red-700">
-                                        Delete
+                                    <button type="submit"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 rounded-lg transition-colors">
+                                        <i class="fas fa-trash-alt text-[10px]"></i>
+                                        <span>Delete</span>
                                     </button>
                                 </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                @else
-                    <tr>
-                        <td colspan="4">There are no data.</td>
+                            </div>
+                        </td>
                     </tr>
-                @endif
-            </tbody>
-        </table>
-
-
-
+                @endforeach
+            </x-data.table>
+        @else
+            <x-data.empty-state icon="fas fa-bug" title="No Pests Registered"
+                description="Add monitored pest species to begin recording field observations." />
+        @endif
     </div>
-    <!-- Include this script in your Blade view -->
-    <script>
-        function confirmDelete(event) {
-            if (!confirm('Are you sure you want to delete this pest?')) {
-                event.preventDefault();
-            }
-        }
-    </script>
-
 </x-app-layout>

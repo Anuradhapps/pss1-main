@@ -1,5 +1,5 @@
 <!-- Info Banner -->
-<div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-900 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-100">
+<div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-900 dark:border-primary/20 dark:bg-indigo-500/10 dark:text-indigo-100">
     When a user is set to "Office Login Only", only the IPs listed below will be allowed access.
 </div>
 

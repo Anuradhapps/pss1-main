@@ -77,21 +77,32 @@
         Skip to main content
     </a>
 
-    <div x-data="{ sidebarOpen: false }" x-cloak
-        class="h-screen bg-slate-50 dark:bg-slate-950 flex overflow-hidden font-sans text-slate-700 dark:text-slate-200 transition-colors duration-300">
+    <div x-data="{
+            sidebarOpen: false,
+            sidebarCollapsed: localStorage.getItem('npss-sidebar-collapsed') === 'true',
+            toggleCollapse() {
+                this.sidebarCollapsed = !this.sidebarCollapsed;
+                localStorage.setItem('npss-sidebar-collapsed', String(this.sidebarCollapsed));
+            }
+        }" x-cloak
+        class="h-screen bg-slate-50 dark:bg-slate-950 flex overflow-hidden font-sans text-slate-700 dark:text-slate-200 transition-colors duration-200">
 
         @auth
-            <!-- Desktop Sidebar (Full Height) -->
-            <aside
-                class="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-colors duration-300 z-40 flex-shrink-0">
-                <!-- Sidebar Header (Logo) -->
-                <div class="h-16 flex items-center px-5 border-b border-slate-200/80 dark:border-slate-800 flex-shrink-0">
-                    <a href="{{ route('dashboard') }}" class="block w-full">
+            <!-- Desktop Sidebar (Full Height, Collapsible) -->
+            <aside :class="sidebarCollapsed ? 'w-20' : 'w-64'"
+                class="hidden md:flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-all duration-200 z-40 flex-shrink-0">
+                <!-- Sidebar Header (Logo + Collapse Toggle) -->
+                <div class="h-16 flex items-center justify-between px-4 border-b border-slate-200/80 dark:border-slate-800 flex-shrink-0 gap-2">
+                    <a href="{{ route('dashboard') }}" class="block overflow-hidden transition-all" :class="sidebarCollapsed ? 'w-9' : 'flex-1'">
                         <x-logo />
                     </a>
+                    <button type="button" @click="toggleCollapse()" :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'" aria-label="Toggle sidebar width"
+                        class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex-shrink-0">
+                        <i class="fas text-xs" :class="sidebarCollapsed ? 'fa-angles-right' : 'fa-angles-left'" aria-hidden="true"></i>
+                    </button>
                 </div>
                 <!-- Navigation -->
-                <nav aria-label="Primary" class="flex-1 overflow-y-auto px-3 py-4 custom-scrollbar">
+                <nav aria-label="Primary" class="flex-1 overflow-y-auto px-2.5 py-4 custom-scrollbar" :class="sidebarCollapsed ? 'npss-sidebar-collapsed' : ''">
                     @include('layouts.app.navigation')
                 </nav>
             </aside>

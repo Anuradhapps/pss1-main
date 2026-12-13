@@ -6,7 +6,7 @@
                 $CollectorCount = $seasonCounts[$season->id] ?? 0;
             @endphp
             <option value="{{ $season->id }}">
-                &#x2705;{{ $season->name }}{{ $CollectorCount > 0 ? ' (Collectors : ' . $CollectorCount . ')' : '' }}
+                {{ $season->name }}{{ $CollectorCount > 0 ? ' (' . $CollectorCount . ' collectors)' : '' }}
             </option>
         @endforeach
     </x-form.select>
@@ -21,7 +21,7 @@
                     @if ($liveProvinces)
                         @foreach ($liveProvinces as $liveProvince)
                             @if ($liveProvince == $province->id)
-                                &#x2705;
+                                [Active] 
                             @endif
                         @endforeach
                     @endif
@@ -42,7 +42,7 @@
                     @if ($liveDistricts)
                         @foreach ($liveDistricts as $liveDistrict)
                             @if ($liveDistrict == $district->id)
-                                &#x2705;
+                                [Active] 
                             @endif
                         @endforeach
                     @endif
@@ -62,7 +62,7 @@
                     @if ($liveAsCenters)
                         @foreach ($liveAsCenters as $liveAsCenter)
                             @if ($liveAsCenter == $asCenter->id)
-                                &#x2705;
+                                [Active] 
                             @endif
                         @endforeach
                     @endif
@@ -82,7 +82,7 @@
                     @if ($liveAiRanges)
                         @foreach ($liveAiRanges as $liveAiRange)
                             @if ($liveAiRange == $aiRange->id)
-                                &#x2705;
+                                [Active] 
                             @endif
                         @endforeach
                     @endif

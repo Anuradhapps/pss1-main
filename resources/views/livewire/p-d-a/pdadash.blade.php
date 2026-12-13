@@ -1,20 +1,19 @@
-@section('title', 'DD-Dashboard')
+@section('title', $province->name . ' Province Dashboard')
 
 @php
-    $displayLocationName = $selectedDistrict
-        ? $districts->firstWhere('id', $selectedDistrict)->name . ' District'
+    $selectedDistrictModel = $selectedDistrict ? $districts->firstWhere('id', $selectedDistrict) : null;
+    $displayLocationName = $selectedDistrictModel
+        ? $selectedDistrictModel->name . ' District'
         : $province->name . ' Province';
 
-    $activeDistricts = $selectedDistrict ? [$districts->firstWhere('id', $selectedDistrict)] : $districts;
+    $activeDistricts = $selectedDistrictModel ? collect([$selectedDistrictModel]) : $districts;
 @endphp
 
-<div
-    class="min-h-screen bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+<div class="space-y-5 text-slate-800 dark:text-slate-100">
 
-    <x-headings.top-heading title="{{ $province->name }} Province Dashboard" icon="fas fa-clipboard"
-        class="bg-gradient-to-r from-emerald-400 to-teal-200 dark:from-slate-900 dark:via-emerald-900 dark:to-slate-800 dark:text-white border border-emerald-200 dark:border-slate-700 shadow-lg rounded-lg" />
+    <x-headings.top-heading title="{{ $province->name }} Province Dashboard" subtitle="Provincial Director of Agriculture — Surveillance Overview" icon="fas fa-map-location-dot" />
 
-    <div class="mx-auto max-w-screen-2xl space-y-4">
+    <div class="space-y-5">
 
         {{-- ============================= PEST DENSITY ============================= --}}
         <section aria-label="Pest monitoring"
@@ -86,7 +85,7 @@
                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400">
                                     <i class="fas fa-search text-[10px]"></i>
                                 </span>
-                                <input id="search-name" type="text" wire:model.live.debounce.500ms="search"
+                                <input id="search-name" type="text" wire:model.debounce.500ms="search"
                                     placeholder="Search name..."
                                     class="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/50 pl-7 pr-2.5 text-xs text-slate-800 placeholder-slate-400 outline-none transition duration-150 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-slate-800/50 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-emerald-500 dark:focus:bg-slate-800" />
                             </div>

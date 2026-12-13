@@ -77,7 +77,7 @@
             <h3 class="text-xl font-semibold text-slate-700 dark:text-slate-300">Locations</h3>
             <div class="relative w-64">
                 <input type="text" wire:model.debounce.300ms="searchProvince" placeholder="Search provinces..."
-                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-2 pl-10 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-2 pl-10 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200">
                 <svg class="absolute left-3 top-2.5 h-5 w-5 text-slate-400" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -92,7 +92,7 @@
                 <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">New Province
                     Name</label>
                 <input type="text" wire:model.defer="newProvinceName" placeholder="Enter province name"
-                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" />
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
                 @error('newProvinceName')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
@@ -118,7 +118,7 @@
         <ul class="space-y-3">
             @forelse ($provinces as $province)
                 <li wire:key="province-{{ $province->id }}"
-                    class="border rounded-lg overflow-hidden transition duration-200 {{ (int) $selectedProvince === $province->id ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-700' }}"
+                    class="border rounded-lg overflow-hidden transition duration-200 {{ (int) $selectedProvince === $province->id ? 'border-primary ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-700' }}"
                     x-data="{ showDeleteModal: false }">
 
                     {{-- Province row --}}
@@ -127,7 +127,7 @@
                             <form wire:submit.prevent="updateProvince" class="flex items-start space-x-3">
                                 <div class="flex-1">
                                     <input type="text" wire:model.defer="editingProvinceName"
-                                        class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-3 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" />
+                                        class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-3 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
                                     @error('editingProvinceName')
                                         <span class="text-red-500 text-sm">{{ $message }}</span>
                                     @enderror
@@ -153,7 +153,7 @@
                             <div class="flex justify-between items-center text-slate-900 dark:text-white">
                                 <button
                                     wire:click="selectProvince({{ $province->id }}, '{{ addslashes($province->name) }}')"
-                                    class="font-medium text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition duration-200 flex-1 flex items-center">
+                                    class="font-medium text-left hover:text-primary dark:hover:text-indigo-400 transition duration-200 flex-1 flex items-center">
                                     {{-- expand/collapse chevron --}}
                                     <svg class="w-4 h-4 mr-2 flex-shrink-0 transition-transform duration-200 {{ (int) $selectedProvince === $province->id ? 'rotate-90 text-indigo-500' : 'text-slate-400' }}"
                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -166,7 +166,7 @@
                                 <div class="flex space-x-2">
                                     <button
                                         wire:click="selectProvince({{ $province->id }}, '{{ addslashes($province->name) }}')"
-                                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                                        class="bg-primary hover:bg-primary-hover text-white px-3 py-2 rounded-md text-sm font-medium transition duration-200">
                                         {{ (int) $selectedProvince === $province->id ? 'Collapse' : 'Expand' }}
                                     </button>
                                     <button
@@ -639,7 +639,7 @@
                                                                                                         <input
                                                                                                             type="text"
                                                                                                             wire:model.defer="editingAiRangeName"
-                                                                                                            class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" />
+                                                                                                            class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
                                                                                                         @error('editingAiRangeName')
                                                                                                             <span
                                                                                                                 class="text-red-500 text-xs">{{ $message }}</span>

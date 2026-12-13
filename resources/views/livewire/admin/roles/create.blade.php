@@ -3,7 +3,7 @@
         <x-modal>
             <x-slot name="trigger">
                 <button
-                    class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 font-semibold text-white shadow-sm transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50"
                     @click="on = true">
                     <i class="fas fa-plus text-xs"></i>
                     Add Role
@@ -25,7 +25,7 @@
                     Cancel
                 </button>
                 <button type="button" wire:click="store"
-                    class="rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white transition hover:bg-indigo-500">
+                    class="rounded-xl bg-primary px-4 py-2 font-semibold text-white transition hover:bg-primary-hover">
                     Create Role
                 </button>
             </x-slot>

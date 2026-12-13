@@ -72,7 +72,7 @@
     </div>
 
     <div>
-        <x-button class="rounded-md bg-indigo-600 px-6 py-2 text-white hover:bg-indigo-500">
+        <x-button class="rounded-md bg-primary px-6 py-2 text-white hover:bg-primary-hover">
             Save Login Logos
         </x-button>
     </div>

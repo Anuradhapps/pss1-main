@@ -3,31 +3,27 @@
 @php
     $styles = [
         'green' => [
-            'text' => 'text-emerald-700 dark:text-emerald-400',
-            'bg' => 'bg-emerald-100 dark:bg-emerald-900/30',
-            'border' => 'border-emerald-200 dark:border-emerald-800',
-            'accent' => 'bg-emerald-500',
+            'text' => 'text-primary dark:text-emerald-400',
+            'bg' => 'bg-primary/10 dark:bg-emerald-500/15',
+            'border' => 'border-l-primary',
             'icon' => 'fa-user-check',
         ],
         'red' => [
             'text' => 'text-red-700 dark:text-red-400',
-            'bg' => 'bg-red-100 dark:bg-red-900/30',
-            'border' => 'border-red-200 dark:border-red-800',
-            'accent' => 'bg-red-500',
+            'bg' => 'bg-red-50 dark:bg-red-500/15',
+            'border' => 'border-l-red-600',
             'icon' => 'fa-user-slash',
         ],
         'blue' => [
-            'text' => 'text-blue-700 dark:text-blue-400',
-            'bg' => 'bg-blue-100 dark:bg-blue-900/30',
-            'border' => 'border-blue-200 dark:border-blue-800',
-            'accent' => 'bg-blue-500',
+            'text' => 'text-sky-700 dark:text-sky-400',
+            'bg' => 'bg-sky-50 dark:bg-sky-500/15',
+            'border' => 'border-l-sky-600',
             'icon' => 'fa-users',
         ],
         'yellow' => [
             'text' => 'text-amber-700 dark:text-amber-400',
-            'bg' => 'bg-amber-100 dark:bg-amber-900/30',
-            'border' => 'border-amber-200 dark:border-amber-800',
-            'accent' => 'bg-amber-500',
+            'bg' => 'bg-amber-50 dark:bg-amber-500/15',
+            'border' => 'border-l-amber-600',
             'icon' => 'fa-user-clock',
         ],
     ];
@@ -35,36 +31,20 @@
     $style = $styles[$color] ?? $styles['blue'];
 @endphp
 
-
 <div
-    class="overflow-hidden rounded-xl border {{ $style['border'] }}
-            bg-white shadow-sm transition-all duration-300
-            hover:shadow-md dark:bg-slate-900">
-
-    <div class="h-1 {{ $style['accent'] }}"></div>
-
-    <div class="flex items-center gap-3 px-3 py-2.5">
-
-        {{-- Icon --}}
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $style['bg'] }}">
-            <i class="fas {{ $style['icon'] }} text-sm {{ $style['text'] }}"></i>
-        </div>
-
-        {{-- Title + Value --}}
-        <div class="flex min-w-0 flex-1 items-center justify-between gap-2">
-
-            <p
-                class="truncate text-[11px] font-semibold uppercase tracking-wide
-                      text-slate-500 dark:text-slate-400">
+    class="rounded-xl border border-slate-200/80 dark:border-slate-800 border-l-4 {{ $style['border'] }} bg-white dark:bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:shadow-sm">
+    <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+            <p class="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {{ $title }}
             </p>
-
-            <h2 class="text-xl font-black tracking-tight {{ $style['text'] }}">
-                {{ $value }}
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
+                {{ is_numeric($value) ? number_format((int) $value) : $value }}
             </h2>
-
         </div>
 
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {{ $style['bg'] }}">
+            <i class="fas {{ $style['icon'] }} text-sm {{ $style['text'] }}" aria-hidden="true"></i>
+        </div>
     </div>
-
 </div>

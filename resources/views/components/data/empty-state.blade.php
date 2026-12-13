@@ -4,21 +4,21 @@
     'description' => 'There are currently no records to display.',
 ])
 
-<div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="inline-flex items-center justify-center w-20 h-20 mb-4 rounded-full bg-slate-50 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500 transition-colors">
-        <i class="{{ $icon }} text-4xl"></i>
+<div class="flex flex-col items-center justify-center py-12 px-6 text-center bg-white dark:bg-slate-900 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+    <div class="inline-flex items-center justify-center w-14 h-14 mb-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500">
+        <i class="{{ $icon }} text-2xl" aria-hidden="true"></i>
     </div>
-    
-    <h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+
+    <h3 class="mb-1.5 text-base font-semibold text-slate-900 dark:text-white">
         {{ $title }}
     </h3>
-    
-    <p class="mb-6 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+
+    <p class="mb-5 max-w-sm text-sm text-slate-500 dark:text-slate-400">
         {{ $description }}
     </p>
-    
+
     @if(isset($action))
-        <div class="mt-2">
+        <div>
             {{ $action }}
         </div>
     @endif

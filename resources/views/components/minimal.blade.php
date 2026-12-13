@@ -8,18 +8,21 @@
 
     <title>@yield('title', config('app.name'))</title>
     <link rel="icon" href="{{ asset('images/LOGO.ico') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 
-    <!-- Core CSS -->
-    @vite(['resources/sass/app.scss'])
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' ||
+            (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
 
-    <!-- Font Awesome -->
+    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
 
     @stack('styles')
     @livewireStyles
@@ -28,53 +31,32 @@
         [x-cloak] {
             display: none !important;
         }
-
-        body {
-            @apply min-h-screen bg-gray-900 text-white antialiased;
-        }
-
-        .content-wrapper {
-            @apply min-h-screen flex flex-col;
-        }
     </style>
 </head>
 
-<body>
-    <!-- Simplified Loader -->
+<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+    <!-- Subtle Loader -->
     <div id="pageLoader"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/90 transition-opacity duration-300">
-        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xs transition-opacity duration-200">
+        <div class="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 dark:border-slate-800 border-t-primary"></div>
     </div>
 
-    <div class="content-wrapper">
-        <!-- Main Content Only - No Sidebar/Topbar/Footer -->
-        <main class="flex-grow">
+    <div class="min-h-screen flex flex-col">
+        <main class="flex-grow max-w-[1600px] w-full mx-auto p-4 sm:p-6 lg:p-8">
             {{ $slot }}
         </main>
     </div>
-
-    <!-- Core JS -->
-    @vite(['resources/js/app.js'])
-    <script src="//unpkg.com/alpinejs" defer></script>
-
-    <!-- AOS Animation -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script>
-        AOS.init();
-    </script>
-
-    <!-- Chart Zoom Plugin -->
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
 
     @livewireScripts
     @stack('scripts')
 
     <script>
-        // Simplified loader control
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('pageLoader').style.display = 'none';
-            }, 300);
+            const loader = document.getElementById('pageLoader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.display = 'none'; }, 200);
+            }
         });
     </script>
 </body>

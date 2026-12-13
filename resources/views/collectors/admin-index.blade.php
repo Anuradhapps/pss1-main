@@ -1,113 +1,117 @@
 <x-app-layout>
-    @if (session('success'))
-        <div class="p-4 mb-6 text-sm font-medium text-white rounded-lg shadow-lg bg-emerald-600 animate-fade-in-down"
-            role="alert">
-            🎉 {{ session('success') }}
-        </div>
-    @endif
+    @section('title', 'Collector Records — ' . $user->name)
 
-    <div class="container mx-auto">
-        <!-- Page Header -->
-        <div
-            class="flex flex-col items-start justify-between p-4 mb-8 space-y-4 shadow-xl rounded-xl bg-gradient-to-r from-sky-900 to-sky-700 md:flex-row md:items-center md:space-y-0">
-            <!-- Breadcrumb -->
-            <nav class="mb-4 text-sm text-gray-400">
-                <a href="{{ route('admin.users.index') }}" class="text-emerald-400 hover:underline">Users</a>
-                <span class="mx-2">›</span>
-                <span class="text-gray-300">{{ $user->name }}</span>
+    <div class="space-y-5">
+        @if (session('success'))
+            <div class="flex items-center gap-3 p-4 text-sm font-medium text-emerald-800 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded-xl"
+                role="alert">
+                <i class="fas fa-circle-check text-emerald-600 dark:text-emerald-400"></i>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        <!-- Breadcrumb + Page Header -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">
+                <a href="{{ route('admin.users.index') }}" class="hover:text-primary transition-colors">Users</a>
+                <i class="fas fa-chevron-right text-[9px] opacity-60"></i>
+                <span class="text-slate-800 dark:text-slate-200">{{ $user->name }}</span>
             </nav>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 border border-primary/15 flex items-center justify-center">
+                        <i class="fas fa-clipboard-user text-base"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">{{ $user->name }}</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">{{ $collectors->count() }} seasonal surveillance {{ \Illuminate\Support\Str::plural('record', $collectors->count()) }}</p>
+                    </div>
+                </div>
+                <a href="{{ route('admin.users.index') }}"
+                    class="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-arrow-left text-xs"></i>
+                    <span>Back to Users</span>
+                </a>
+            </div>
         </div>
 
         <!-- Collector Cards -->
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($collectors as $collector)
-                <div
-                    class="p-5 transition duration-300 bg-gradient-to-br from-slate-800 via-slate-900 to-gray-900 rounded-2xl shadow-sm hover:shadow-3xl hover:scale-[1.01]">
-                    <div class="flex items-center justify-between mb-2">
-                        <!-- Arrow Tag -->
-                        <span class="inline-flex items-center">
-                            <span
-                                class="inline-flex items-center py-1 pl-3 pr-3 text-sm font-bold text-white rounded-l-full shadow-md bg-emerald-600">
-                                {{ $collectors->count() - $loop->index }}
-                            </span>
-                            <span
-                                class="w-0 h-0 border-t-8 border-b-8 border-l-8 border-t-transparent border-b-transparent border-l-emerald-600"></span>
-                            <span
-                                class="inline-flex items-center px-3 py-1 text-sm font-semibold tracking-wide text-white rounded-r-full shadow-md bg-emerald-700">
-                                {{ $collector->riceSeason->name }} Season
-                            </span>
-                        </span>
+        @if ($collectors->isEmpty())
+            <x-data.empty-state icon="fas fa-clipboard-list" title="No Collector Records"
+                description="This user has no seasonal collector profiles registered yet." />
+        @else
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($collectors as $collector)
+                    <div
+                        class="flex flex-col justify-between bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-200">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 text-xs font-bold tabular-nums">
+                                        {{ $collectors->count() - $loop->index }}
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white truncate">
+                                        {{ $collector->riceSeason?->name ?? 'Unknown' }} Season
+                                    </span>
+                                </div>
 
+                                <form action="{{ route('admin.collector.destroy', $collector->id) }}" method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this collector?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" aria-label="Delete collector"
+                                        class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+                                        <i class="fas fa-trash-alt text-sm"></i>
+                                    </button>
+                                </form>
+                            </div>
 
-                        <form action="{{ route('admin.collector.destroy', $collector->id) }}" method="POST"
-                            onsubmit="return confirm('Are you sure you want to delete this collector?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit"
-                                class="text-red-500 transition duration-150 hover:text-red-700">
-                                <i class="text-lg fas fa-trash-alt"></i>
-                            </button>
-                        </form>
+                            <!-- Location Hierarchy -->
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 mb-4">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{{ $collector->getDistrict?->name ?? 'N/A' }}</span>
+                                <i class="fas fa-chevron-right text-[9px] text-slate-400"></i>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">{{ $collector->getAsCenter?->name ?? 'N/A' }}</span>
+                                <i class="fas fa-chevron-right text-[9px] text-slate-400"></i>
+                                <span class="px-2 py-0.5 rounded bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-300">{{ $collector->getAiRange?->name ?? 'N/A' }}</span>
+                            </div>
 
+                            <!-- Metadata -->
+                            <dl class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 mb-5">
+                                <div class="flex justify-between gap-2">
+                                    <dt class="font-medium">Rice Variety</dt>
+                                    <dd class="font-semibold text-slate-800 dark:text-slate-200">{{ $collector->rice_variety ?? 'N/A' }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <dt class="font-medium">Established Date</dt>
+                                    <dd class="font-semibold text-slate-800 dark:text-slate-200 tabular-nums">{{ $collector->date_establish ?? 'N/A' }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <dt class="font-medium">Method</dt>
+                                    <dd class="font-semibold text-slate-800 dark:text-slate-200">{{ $collector->established_method ?: 'N/A' }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <dt class="font-medium">Pest Datasets</dt>
+                                    <dd class="font-bold text-primary dark:text-emerald-400 tabular-nums">{{ $collector->commonDataCollect->count() }}</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <a href="{{ route('admin.collector.edit', $collector->id) }}"
+                                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                                <i class="fas fa-pen text-[11px]"></i>
+                                <span>Edit</span>
+                            </a>
+                            <a href="{{ route('admin.collector.pest.view', $collector->id) }}"
+                                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-primary hover:bg-primary-hover rounded-lg shadow-sm transition-colors">
+                                <i class="fas fa-bug text-[11px]"></i>
+                                <span>Pest Data</span>
+                            </a>
+                        </div>
                     </div>
-
-                    <!-- Location Info -->
-                    <p class="mt-1 mb-1 text-sm text-slate-300">
-                        <span class="font-medium text-orange-400">{{ $collector->getDistrict->name }}</span>
-                        <i class="mx-1 text-slate-400 fas fa-chevron-right"></i>
-                        <span class="font-medium text-pink-400">{{ $collector->getAsCenter->name }}</span>
-                        <i class="mx-1 text-slate-400 fas fa-chevron-right"></i>
-                        <span class="font-medium text-yellow-400">{{ $collector->getAiRange->name }}</span>
-                    </p>
-
-                    <!-- Metadata -->
-                    <div class="mb-4 space-y-1 text-xs leading-snug text-slate-400">
-                        <div><span class="font-semibold text-slate-300">Created at:</span> {{ $collector->created_at }}
-                        </div>
-                        <div><span class="font-semibold text-slate-300">Updated at:</span> {{ $collector->updated_at }}
-                        </div>
-                        <div><span class="font-semibold text-slate-300">Rice Varity:</span>
-                            {{ $collector->rice_variety }}
-                        </div>
-                        <div><span class="font-semibold text-slate-300">Rice Established Date:</span>
-                            {{ $collector->date_establish }}
-                        </div>
-                        <div><span class="font-semibold text-slate-300">Established Method:</span>
-                            {{ $collector->established_method ? $collector->established_method : 'N/A' }}
-                        </div>
-                        <div><span class="font-semibold text-slate-300">Pest Dataset Count:</span>
-                            {{ $collector->commonDataCollect->count() }}</div>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="grid grid-cols-2 gap-3">
-                        <a href="{{ route('admin.collector.edit', $collector->id) }}"
-                            class="w-full px-4 py-2 text-sm font-bold text-white transition duration-200 rounded-full shadow-md bg-rose-700 hover:bg-rose-900 hover:shadow-lg">
-                            ✏️ Edit Collector
-                        </a>
-                        <a href="{{ route('admin.collector.pest.view', $collector->id) }}"
-                            class="w-full px-4 py-2 text-sm font-bold text-white transition duration-200 bg-indigo-700 rounded-full shadow-md hover:bg-indigo-900 hover:shadow-lg">
-                            🐛Pest Data
-                        </a>
-                    </div>
-                </div>
-            @endforeach
-        </div>
+                @endforeach
+            </div>
+        @endif
     </div>
-
-    <!-- JavaScript to Hide Message After 5 Seconds -->
-    <script>
-        setTimeout(() => {
-            const successMessage = document.querySelector('.alert-success');
-            if (successMessage) {
-                successMessage.style.display = 'none';
-            }
-        }, 5000);
-
-        function confirmDelete(event) {
-            if (!confirm('Are you sure you want to delete this collector?')) {
-                event.preventDefault();
-            }
-        }
-    </script>
 </x-app-layout>
