@@ -1,19 +1,19 @@
 @props([
     'title' => 'Pest Data Overview',
-    'icon' => 'fas fa-bug',
+    'icon' => 'bug',
     'labels' => [],
     'data' => [],
-    'bgColor' => 'rgba(59, 130, 246, 0.7)',
-    'borderColor' => 'rgba(59, 130, 246, 1)',
+    'bgColor' => 'rgba(23, 107, 80, 0.85)',
+    'borderColor' => '#176B50',
     'id' => 'pestChart',
 ])
 
-<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm rounded-2xl p-6 w-full transition-colors duration-300">
-    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3 mb-6">
-        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 dark:bg-primary/20 text-primary">
-            <i class="{{ $icon }} text-lg"></i>
+<div class="bg-surface border border-line shadow-ds-xs rounded-ds-lg p-6 w-full">
+    <h2 class="text-base font-semibold tracking-tight text-ink flex items-center gap-3 mb-5">
+        <div class="flex items-center justify-center w-9 h-9 rounded-ds-md bg-primary-light text-primary">
+            <x-icon :name="$icon" size="md" />
         </div>
-        {{ $title }}
+        <span>{{ $title }}</span>
     </h2>
 
     <div class="h-[300px] relative w-full">
@@ -31,15 +31,13 @@
             const maxY = data.length > 0 ? Math.max(...data) + 1 : 10;
 
             const isDark = () => document.documentElement.classList.contains('dark');
-            const getTextColor = () => isDark() ? '#94a3b8' : '#64748b'; // slate-400 / slate-500
-            const getGridColor = () => isDark() ? 'rgba(248, 250, 252, 0.05)' : 'rgba(15, 23, 42, 0.05)';
+            const getTextColor = () => isDark() ? '#A2B1AA' : '#68756F';
+            const getGridColor = () => isDark() ? 'rgba(38, 53, 48, 0.9)' : 'rgba(225, 232, 227, 0.9)';
 
-            // Create Premium Gradient
             const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-            gradient.addColorStop(0, 'rgba(79, 70, 229, 0.9)'); // primary (indigo-600)
-            gradient.addColorStop(1, 'rgba(79, 70, 229, 0.1)'); // transparent primary
+            gradient.addColorStop(0, 'rgba(23, 107, 80, 0.92)');
+            gradient.addColorStop(1, 'rgba(23, 107, 80, 0.25)');
 
-            // Destroy previous chart instance if it exists
             if (canvas.chartInstance) {
                 canvas.chartInstance.destroy();
             }
@@ -49,15 +47,15 @@
                 data: {
                     labels: labels,
                     datasets: [{
-                        label: 'Pest Occurrences',
+                        label: 'Pest Risk Code',
                         data: data,
                         backgroundColor: gradient,
-                        borderColor: 'rgba(79, 70, 229, 1)',
+                        borderColor: '#176B50',
                         borderWidth: 0,
-                        borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 },
+                        borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
                         borderSkipped: false,
                         barPercentage: 0.5,
-                        hoverBackgroundColor: 'rgba(79, 70, 229, 1)',
+                        hoverBackgroundColor: '#125640',
                     }]
                 },
                 options: {

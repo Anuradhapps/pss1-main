@@ -5,8 +5,8 @@
         class="mx-auto max-w-md rounded-lg bg-white p-6 text-slate-900 shadow-xl dark:bg-slate-900 dark:text-white">
         <!-- Page Title -->
         <div class="mb-6 text-center">
-            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Reset Password</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <h1 class="text-2xl font-bold text-ink">Reset Password</h1>
+            <p class="mt-1 text-sm text-ink-secondary">
                 Enter your email to receive a password reset link.
             </p>
         </div>
@@ -35,7 +35,7 @@
 
             <!-- Email Input -->
             <div>
-                <label for="email" class="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">Email
+                <label for="email" class="mb-1 block text-sm font-medium text-ink-secondary">Email
                     Address</label>
                 <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus
                     placeholder="you@example.com"
@@ -49,7 +49,7 @@
             </button>
 
             <!-- Back to Login -->
-            <div class="text-center text-sm text-slate-500 dark:text-slate-400">
+            <div class="text-center text-sm text-ink-secondary">
                 <a href="{{ route('login') }}" class="underline transition duration-200 hover:text-blue-400">
                     Back to Login
                 </a>

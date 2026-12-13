@@ -15,7 +15,7 @@
 
         <!-- ==================== CHART ==================== -->
         <section
-            class="overflow-hidden rounded-2xl border border-slate-200
+            class="overflow-hidden rounded-ds-lg border border-slate-200
                    bg-white shadow-sm
                    dark:border-slate-800 dark:bg-slate-900">
 
@@ -30,7 +30,7 @@
 
         <!-- ==================== COLLECTOR INFO ==================== -->
         <section
-            class="overflow-hidden rounded-2xl border border-slate-200
+            class="overflow-hidden rounded-ds-lg border border-slate-200
                    bg-white shadow-sm
                    dark:border-slate-800 dark:bg-slate-900">
 
@@ -43,15 +43,15 @@
                     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg
                            bg-blue-100 text-blue-600
                            dark:bg-blue-500/10 dark:text-blue-400">
-                    <i class="fas fa-user"></i>
+                    <x-icon name="user" size="sm" />
                 </div>
 
                 <div>
-                    <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100 sm:text-base">
+                    <h2 class="text-sm font-bold text-ink sm:text-base">
                         Collector Information
                     </h2>
 
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                    <p class="text-xs text-ink-secondary">
                         Details of the data collector
                     </p>
                 </div>
@@ -69,11 +69,11 @@
 
                     <p
                         class="text-[11px] font-medium uppercase tracking-wide
-                               text-slate-500 dark:text-slate-400">
+                               text-ink-secondary">
                         Name
                     </p>
 
-                    <p class="mt-1 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <p class="mt-1 truncate text-sm font-semibold text-ink">
                         {{ $collector->user->name }}
                     </p>
                 </div>
@@ -86,11 +86,11 @@
 
                     <p
                         class="text-[11px] font-medium uppercase tracking-wide
-                               text-slate-500 dark:text-slate-400">
+                               text-ink-secondary">
                         E-Mail
                     </p>
 
-                    <p class="mt-1 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <p class="mt-1 truncate text-sm font-semibold text-ink">
                         {{ $collector->user->email }}
                     </p>
                 </div>
@@ -103,11 +103,11 @@
 
                     <p
                         class="text-[11px] font-medium uppercase tracking-wide
-                               text-slate-500 dark:text-slate-400">
+                               text-ink-secondary">
                         Phone Number
                     </p>
 
-                    <p class="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <p class="mt-1 text-sm font-semibold text-ink">
                         {{ $collector->phone_no }}
                     </p>
                 </div>
@@ -120,11 +120,11 @@
 
                     <p
                         class="text-[11px] font-medium uppercase tracking-wide
-                               text-slate-500 dark:text-slate-400">
+                               text-ink-secondary">
                         Season
                     </p>
 
-                    <p class="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <p class="mt-1 text-sm font-semibold text-ink">
                         {{ $collector->riceSeason->name }}
                     </p>
                 </div>
@@ -137,7 +137,7 @@
         <!-- ==================== PEST DATA ==================== -->
         @foreach ($collector->commonDataCollect as $commonData)
             <section
-                class="overflow-hidden rounded-2xl border border-slate-200
+                class="overflow-hidden rounded-ds-lg border border-slate-200
                        bg-white shadow-sm
                        dark:border-slate-800 dark:bg-slate-900">
 
@@ -153,15 +153,15 @@
                             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg
                                    bg-amber-100 text-amber-600
                                    dark:bg-amber-500/10 dark:text-amber-400">
-                            <i class="fas fa-bug"></i>
+                            <x-icon name="bug" size="sm" />
                         </div>
 
                         <div>
-                            <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100 sm:text-base">
+                            <h2 class="text-sm font-bold text-ink sm:text-base">
                                 Pest Surveillance Data
                             </h2>
 
-                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                            <p class="text-xs text-ink-secondary">
                                 Collection and environmental information
                             </p>
                         </div>
@@ -173,7 +173,7 @@
                         class="flex items-center gap-2 text-xs text-slate-500
                                dark:text-slate-400">
 
-                        <i class="far fa-calendar-alt"></i>
+                        <x-icon name="calendar" size="sm" />
 
                         <span>
                             {{ $commonData->c_date }}
@@ -193,16 +193,16 @@
                                dark:border-slate-700 dark:bg-slate-800/60">
 
                         <div class="flex items-center gap-2">
-                            <i class="fas fa-clock text-xs text-slate-400"></i>
+                            <x-icon name="clock" size="xs" class="text-slate-400" />
 
                             <span
                                 class="text-[10px] font-medium uppercase
-                                         text-slate-500 dark:text-slate-400 sm:text-xs">
+                                         text-ink-secondary sm:text-xs">
                                 Created
                             </span>
                         </div>
 
-                        <p class="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <p class="mt-1 text-xs font-semibold text-ink">
                             {{ $commonData->created_at }}
                         </p>
 
@@ -215,16 +215,16 @@
                                dark:border-slate-700 dark:bg-slate-800/60">
 
                         <div class="flex items-center gap-2">
-                            <i class="fas fa-calendar-day text-xs text-blue-500"></i>
+                            <x-icon name="calendar" size="xs" class="text-blue-500" />
 
                             <span
                                 class="text-[10px] font-medium uppercase
-                                         text-slate-500 dark:text-slate-400 sm:text-xs">
+                                         text-ink-secondary sm:text-xs">
                                 Collected
                             </span>
                         </div>
 
-                        <p class="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <p class="mt-1 text-xs font-semibold text-ink">
                             {{ $commonData->c_date }}
                         </p>
 
@@ -237,16 +237,16 @@
                                dark:border-slate-700 dark:bg-slate-800/60">
 
                         <div class="flex items-center gap-2">
-                            <i class="fas fa-temperature-high text-xs text-red-500"></i>
+                            <x-icon name="thermometer" size="xs" class="text-red-500" />
 
                             <span
                                 class="text-[10px] font-medium uppercase
-                                         text-slate-500 dark:text-slate-400 sm:text-xs">
+                                         text-ink-secondary sm:text-xs">
                                 Temperature
                             </span>
                         </div>
 
-                        <p class="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <p class="mt-1 text-xs font-semibold text-ink">
                             {{ $commonData->temperature }} °C
                         </p>
 
@@ -259,16 +259,16 @@
                                dark:border-slate-700 dark:bg-slate-800/60">
 
                         <div class="flex items-center gap-2">
-                            <i class="fas fa-cloud-rain text-xs text-blue-500"></i>
+                            <x-icon name="cloud-rain" size="xs" class="text-blue-500" />
 
                             <span
                                 class="text-[10px] font-medium uppercase
-                                         text-slate-500 dark:text-slate-400 sm:text-xs">
+                                         text-ink-secondary sm:text-xs">
                                 Rainy Days
                             </span>
                         </div>
 
-                        <p class="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <p class="mt-1 text-xs font-semibold text-ink">
                             {{ $commonData->numbrer_r_day }}
                         </p>
 
@@ -282,16 +282,16 @@
                                sm:col-span-1">
 
                         <div class="flex items-center gap-2">
-                            <i class="fas fa-seedling text-xs text-emerald-500"></i>
+                            <x-icon name="sprout" size="xs" class="text-emerald-500" />
 
                             <span
                                 class="text-[10px] font-medium uppercase
-                                         text-slate-500 dark:text-slate-400 sm:text-xs">
+                                         text-ink-secondary sm:text-xs">
                                 Growth Stage
                             </span>
                         </div>
 
-                        <p class="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        <p class="mt-1 text-xs font-semibold text-ink">
                             {{ $commonData->growth_s_c }}
                         </p>
 
@@ -367,7 +367,7 @@
                                                         class="flex h-7 w-7 items-center justify-center
                                                                rounded-lg bg-amber-100 text-amber-600
                                                                dark:bg-amber-500/10 dark:text-amber-400">
-                                                        <i class="fas fa-bug text-xs"></i>
+                                                        <x-icon name="bug" size="xs" />
                                                     </span>
 
                                                     {{ $pestData->pest_name }}
@@ -392,7 +392,7 @@
                                             <!-- Total -->
                                             <td
                                                 class="px-4 py-3 text-center font-bold
-                                                       text-slate-800 dark:text-white">
+                                                       text-ink">
 
                                                 {{ $pestData->pest_name == 'Thrips' ? '-' : $pestData->total }}
 
@@ -445,7 +445,7 @@
 
                     <!-- Mobile Table Hint -->
                     <p class="mt-2 text-[11px] text-slate-400 sm:hidden">
-                        <i class="fas fa-arrows-alt-h mr-1"></i>
+                        <x-icon name="arrow-up-down" size="sm" class="mr-1" />
                         Swipe horizontally to view all pest data.
                     </p>
 
@@ -465,11 +465,11 @@
 
                             <div class="mb-2 flex items-center gap-2">
 
-                                <i class="fas fa-sticky-note text-xs text-emerald-500"></i>
+                                <x-icon name="sticky-note" size="xs" class="text-emerald-500" />
 
                                 <h3
                                     class="text-xs font-bold uppercase tracking-wide
-                                           text-slate-600 dark:text-slate-300">
+                                           text-ink-secondary">
                                     Other Information
                                 </h3>
 
@@ -508,7 +508,7 @@
                                    active:scale-95
                                    sm:w-auto">
 
-                            <i class="fas fa-trash-alt text-xs"></i>
+                            <x-icon name="trash-2" size="xs" />
 
                             <span>Delete Record</span>
 

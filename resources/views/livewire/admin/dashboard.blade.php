@@ -1,42 +1,37 @@
 @section('title', 'Dashboard')
 
-<div class="space-y-5">
+<div class="space-y-6">
 
-    {{-- =========================================================
-         HEADER
-    ========================================================== --}}
-    <x-headings.basic_heading title="Surveillance Overview" description="National Plant Protection Service — Real-time Rice Pest Intelligence" icon="fas fa-shield-halved" />
+    {{-- Header --}}
+    <x-headings.basic_heading
+        title="Surveillance Overview"
+        description="National Plant Protection Service — Real-time Rice Pest Intelligence"
+        icon="shield-check" />
 
-
-    {{-- =========================================================
-         PROGRAMME OBJECTIVES BRIEF
-    ========================================================== --}}
-    <div
-        class="rounded-xl border border-slate-200/80 dark:border-slate-800 border-l-4 border-l-primary bg-white dark:bg-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-        <div class="p-4 sm:p-5">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                <i class="fas fa-bullseye text-primary text-xs"></i>
-                Pest Surveillance Programme Objectives
+    {{-- Programme Objectives Brief --}}
+    <div class="rounded-ds-lg border border-line border-l-4 border-l-primary bg-surface shadow-ds-xs">
+        <div class="p-5 sm:p-6">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-ink flex items-center gap-2">
+                <x-icon name="target" size="sm" class="text-primary" />
+                <span>Pest Surveillance Programme Objectives</span>
             </h2>
 
-            <div class="grid md:grid-cols-2 gap-4 mt-3">
+            <div class="grid md:grid-cols-2 gap-4 mt-3.5">
                 <div class="flex items-start gap-3">
-                    <div
-                        class="w-6 h-6 shrink-0 rounded-md bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 text-xs font-bold flex items-center justify-center mt-0.5">
+                    <span class="w-6 h-6 shrink-0 rounded-ds-sm bg-primary-light text-primary text-xs font-semibold flex items-center justify-center mt-0.5">
                         1
-                    </div>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+                    </span>
+                    <p class="text-ink-secondary leading-relaxed text-sm">
                         Enables the National Plant Protection Service to efficiently gather field data via a
                         mobile-friendly web application focused on pest surveillance.
                     </p>
                 </div>
 
                 <div class="flex items-start gap-3">
-                    <div
-                        class="w-6 h-6 shrink-0 rounded-md bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-400 text-xs font-bold flex items-center justify-center mt-0.5">
+                    <span class="w-6 h-6 shrink-0 rounded-ds-sm bg-primary-light text-primary text-xs font-semibold flex items-center justify-center mt-0.5">
                         2
-                    </div>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+                    </span>
+                    <p class="text-ink-secondary leading-relaxed text-sm">
                         Records pest density and damage intensity weekly throughout the cropping season across
                         selected locations.
                     </p>
@@ -45,562 +40,174 @@
         </div>
     </div>
 
-
-    {{-- =========================================================
-         COUNT CARDS GRID (Restrained 4-Column Executive Layout)
-    ========================================================== --}}
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-
-        <livewire:count-card :cardName="'Users'" :iconName="'fas fa-users'" :color="'from-slate-700 to-slate-800'" />
-
-        <livewire:count-card :cardName="'Collectors'" :iconName="'fas fa-user-check'" :color="'from-emerald-600 to-emerald-700'" />
-
-        <livewire:count-card :cardName="'Provinces'" :iconName="'fas fa-map'" :color="'from-sky-700 to-sky-800'" />
-
-        <livewire:count-card :cardName="'Districts'" :iconName="'fas fa-location-dot'" :color="'from-teal-700 to-teal-800'" />
-
-        <livewire:count-card :cardName="'ASC'" :iconName="'fas fa-building'" :color="'from-slate-600 to-slate-700'" />
-
-        <livewire:count-card :cardName="'AiRanges'" :iconName="'fas fa-map-pin'" :color="'from-emerald-700 to-teal-800'" />
-
-        <livewire:count-card :cardName="'Pests'" :iconName="'fas fa-bug'" :color="'from-amber-600 to-amber-700'" />
-
-        <livewire:count-card :cardName="'ConductedPrograms'" :iconName="'fas fa-chalkboard-teacher'" :color="'from-sky-600 to-slate-700'" />
-
+    {{-- Executive KPI Count Cards (4-Column Grid) --}}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <livewire:count-card :cardName="'Users'" :iconName="'users'" :color="'primary'" />
+        <livewire:count-card :cardName="'Collectors'" :iconName="'user-check'" :color="'primary'" />
+        <livewire:count-card :cardName="'Provinces'" :iconName="'map'" :color="'info'" />
+        <livewire:count-card :cardName="'Districts'" :iconName="'map-pin'" :color="'primary'" />
+        <livewire:count-card :cardName="'ASC'" :iconName="'building-2'" :color="'secondary'" />
+        <livewire:count-card :cardName="'AiRanges'" :iconName="'compass'" :color="'success'" />
+        <livewire:count-card :cardName="'Pests'" :iconName="'bug'" :color="'warning'" />
+        <livewire:count-card :cardName="'ConductedPrograms'" :iconName="'graduation-cap'" :color="'info'" />
     </div>
 
-
-    {{-- =========================================================
-         DISTRICT PEST SUMMARY
-    ========================================================== --}}
     @php
-
-        /*
-        |--------------------------------------------------------------------------
-        | Centralized Pest Metadata
-        |--------------------------------------------------------------------------
-        | genus  = abbreviated genus, displayed in italic
-        | species = species name, displayed normally
-        |--------------------------------------------------------------------------
-        */
-
         $pestMeta = [
-            'thrips' => [
-                'label' => 'Thrips',
-                'genus' => null,
-                'species' => null,
-                'icon' => 'fa-magnifying-glass-plus',
-            ],
-
-            'gallMidge' => [
-                'label' => 'Gall Midge',
-                'genus' => null,
-                'species' => null,
-                'icon' => 'fa-seedling',
-            ],
-
-            'leaffolder' => [
-                'label' => 'Leaffolder',
-                'genus' => null,
-                'species' => null,
-                'icon' => 'fa-leaf',
-            ],
-
-            'yellowStemBorer' => [
-                'label' => 'Stem Borer',
-                'genus' => null,
-                'species' => null,
-                'icon' => 'fa-wheat-awn',
-            ],
-
-            'bphWbph' => [
-                'label' => 'BPH / WBPH',
-                'genus' => null,
-                'species' => null,
-                'icon' => 'fa-bug',
-            ],
-
-            'paddyBug' => [
-                'label' => 'Paddy Bug',
-                'genus' => null,
-                'species' => null,
-                'icon' => 'fa-spider',
-            ],
+            'thrips' => ['label' => 'Thrips'],
+            'gallMidge' => ['label' => 'Gall Midge'],
+            'leaffolder' => ['label' => 'Leaffolder'],
+            'yellowStemBorer' => ['label' => 'Stem Borer'],
+            'bphWbph' => ['label' => 'BPH / WBPH'],
+            'paddyBug' => ['label' => 'Paddy Bug'],
         ];
-
-        /*
-        |--------------------------------------------------------------------------
-        | Risk Level Resolver
-        |--------------------------------------------------------------------------
-        */
 
         $riskLevel = function ($code) {
             return match (true) {
-                $code >= 9 => [
-                    'badge' => 'bg-red-50 text-red-700 ring-red-200
-                         dark:bg-red-500/15 dark:text-red-400
-                         dark:ring-red-500/30 font-bold',
-
-                    'dot' => 'bg-red-500',
+                $code >= 7 => [
+                    'badge' => 'bg-danger-light text-danger ring-danger/25 font-bold',
+                    'dot' => 'bg-danger',
                     'label' => 'Critical',
                 ],
-
                 $code >= 5 => [
-                    'badge' => 'bg-orange-50 text-orange-700 ring-orange-200
-                         dark:bg-orange-500/15 dark:text-orange-400
-                         dark:ring-orange-500/30 font-bold',
-
-                    'dot' => 'bg-orange-500',
-                    'label' => 'High',
+                    'badge' => 'bg-warning-light text-warning ring-warning/25 font-bold',
+                    'dot' => 'bg-warning',
+                    'label' => 'Threshold',
                 ],
-
                 $code >= 1 => [
-                    'badge' => 'bg-amber-50 text-amber-700 ring-amber-200
-                         dark:bg-amber-500/15 dark:text-amber-400
-                         dark:ring-amber-500/30 font-semibold',
-
-                    'dot' => 'bg-amber-500',
+                    'badge' => 'bg-primary-light text-primary ring-primary/20 font-semibold',
+                    'dot' => 'bg-primary',
                     'label' => 'Low',
                 ],
-
                 default => [
-                    'badge' => 'bg-slate-50 text-slate-500 ring-slate-200
-                         dark:bg-slate-800 dark:text-slate-400
-                         dark:ring-slate-700 font-medium',
-
-                    'dot' => 'bg-slate-300 dark:bg-slate-600',
+                    'badge' => 'bg-subtle text-ink-muted ring-line font-medium',
+                    'dot' => 'bg-ink-muted',
                     'label' => 'None',
                 ],
             };
         };
-
     @endphp
 
-
-    {{-- =========================================================
-         MAIN PEST SUMMARY CONTAINER
-    ========================================================== --}}
-    <div
-        class="rounded-xl border border-slate-200 dark:border-slate-800
-               bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-
-
-        {{-- =====================================================
-             HEADER
-        ====================================================== --}}
-        <div
-            class="flex items-center justify-between gap-3
-                   px-3.5 sm:px-4 py-3
-                   border-b border-slate-200 dark:border-slate-800
-                   bg-gradient-to-r from-slate-50 to-white
-                   dark:from-slate-800/60 dark:to-slate-900">
-
-            <div class="flex items-center gap-2.5 min-w-0">
-
-                <div
-                    class="w-9 h-9 shrink-0 rounded-lg
-                           bg-amber-500/10 flex items-center justify-center
-                           text-amber-600 dark:text-amber-400
-                           ring-1 ring-amber-500/20">
-
-                    <i class="fas fa-calendar-week text-sm"></i>
-
+    {{-- 7-Day District Pest Risk Summary --}}
+    <div class="rounded-ds-lg border border-line bg-surface shadow-ds-xs overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-b border-line bg-surface">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 shrink-0 rounded-ds-md bg-warning-light text-warning flex items-center justify-center">
+                    <x-icon name="calendar" size="sm" />
                 </div>
-
                 <div class="min-w-0">
-
-                    <h2
-                        class="my-0 py-0 2xl:my-1 2xl:py-1
-                               text-base font-bold
-                               text-slate-900 dark:text-white
-                               leading-tight truncate">
-
+                    <h2 class="text-base font-semibold text-ink leading-tight truncate">
                         Pest Risk Summary by District
-
                     </h2>
-
-                    <p
-                        class="my-0 py-0 2xl:my-1 2xl:py-1
-                               text-xs text-slate-400 dark:text-slate-500
-                               leading-tight">
-
-                        Last 7 days · averaged risk codes
-
+                    <p class="text-xs text-ink-secondary mt-0.5">
+                        Last 7 days · averaged risk codes (0–9 scale)
                     </p>
-
                 </div>
-
             </div>
 
-
-            {{-- =================================================
-                 LEGEND
-            ================================================== --}}
             @if (!empty($districtSummaries))
-
-                <div class="hidden sm:flex items-center gap-3 shrink-0">
-
-                    @foreach ([9 => 'Critical', 5 => 'High', 1 => 'Low', 0 => 'None'] as $code => $label)
-                        @php
-                            $lvl = $riskLevel($code);
-                        @endphp
-
-                        <span
-                            class="inline-flex items-center gap-1
-                                   text-xs font-medium
-                                   text-slate-500 dark:text-slate-400">
-
-                            <span class="w-1.5 h-1.5 rounded-full {{ $lvl['dot'] }}">
-                            </span>
-
+                <div class="flex flex-wrap items-center gap-4 shrink-0">
+                    @foreach ([7 => 'Critical (7–9)', 5 => 'Threshold (5)', 1 => 'Low (1–3)', 0 => 'None (0)'] as $code => $label)
+                        @php $lvl = $riskLevel($code); @endphp
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary">
+                            <span class="w-2 h-2 rounded-full {{ $lvl['dot'] }}"></span>
                             {{ $label }}
-
                         </span>
                     @endforeach
-
                 </div>
-
             @endif
-
         </div>
 
-
-        {{-- =====================================================
-             EMPTY STATE
-        ====================================================== --}}
         @if (empty($districtSummaries))
-
-            <div class="p-8 text-center">
-
-                <div
-                    class="w-12 h-12 bg-slate-100 dark:bg-slate-800
-                           rounded-full flex items-center justify-center
-                           mx-auto mb-3 text-slate-400">
-
-                    <i class="fas fa-folder-open text-lg"></i>
-
-                </div>
-
-                <h3 class="text-base font-semibold
-                           text-slate-900 dark:text-white mb-1">
-
-                    No Recent Data
-
-                </h3>
-
-                <p class="text-sm text-slate-500 dark:text-slate-400
-                           max-w-xs mx-auto">
-
-                    No pest data records were uploaded in the past 7 days.
-
-                </p>
-
+            <div class="p-6">
+                <x-data.empty-state
+                    icon="folder-open"
+                    title="No Recent Data"
+                    description="No pest surveillance records were uploaded in the past 7 days." />
             </div>
         @else
-            {{-- =================================================
-                 DESKTOP / TABLET
-            ================================================== --}}
+            {{-- Desktop / Tablet Matrix --}}
             <div class="hidden md:block overflow-x-auto">
-
-                <table class="w-full text-sm text-left border-collapse">
-
-                    {{-- TABLE HEADER --}}
+                <table class="ds-table">
                     <thead>
-
-                        <tr class="bg-slate-50 dark:bg-slate-800/60">
-
-                            {{-- District --}}
-                            <th scope="col"
-                                class="sticky left-0 z-10
-                                       bg-slate-50 dark:bg-slate-800/60
-                                       px-4 py-3
-                                       font-semibold
-                                       text-slate-500 dark:text-slate-400
-                                       uppercase tracking-wide text-xs
-                                       align-middle">
-
-                                District
-
-                            </th>
-
-
-                            {{-- Pest Headers --}}
+                        <tr>
+                            <th scope="col" class="sticky left-0 z-10 bg-subtle">District</th>
                             @foreach ($pestMeta as $meta)
-                                <th scope="col"
-                                    class="px-2.5 py-3 text-center
-                                           align-middle min-w-[100px]">
-
-                                    {{-- Pest Name --}}
-                                    <span
-                                        class="block text-xs font-bold
-                                               text-slate-700 dark:text-slate-200
-                                               tracking-wide
-                                               leading-tight my-0 py-0">
-
-                                        {{ $meta['label'] }}
-
-                                    </span>
-
-
-                                    {{-- Scientific Name --}}
-
-                                    <p
-                                        class="text-[10.5px] font-medium my-0 py-0
-           text-slate-400 dark:text-slate-500
-           leading-tight normal-case">
-
-                                        <em>
-                                            {{ $meta['genus'] }} {{ strtolower($meta['species']) }}
-                                        </em>
-
-                                    </p>
+                                <th scope="col" class="text-center min-w-[100px]">
+                                    {{ $meta['label'] }}
                                 </th>
                             @endforeach
-
                         </tr>
-
                     </thead>
-
-
-                    {{-- TABLE BODY --}}
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-
+                    <tbody>
                         @foreach ($districtSummaries as $district => $pests)
-                            <tr
-                                class="hover:bg-slate-50/80
-                                       dark:hover:bg-slate-800/40
-                                       transition-colors">
-
-                                {{-- District --}}
-                                <td
-                                    class="sticky left-0 z-10
-                                           bg-white dark:bg-slate-900
-                                           px-4 py-2.5
-                                           font-semibold
-                                           text-slate-800 dark:text-slate-100
-                                           whitespace-nowrap text-sm">
-
-                                    <i
-                                        class="fas fa-location-dot
-                                               text-primary/60 mr-1.5 text-xs">
-                                    </i>
-
-                                    {{ $district }}
-
+                            <tr>
+                                <td class="sticky left-0 z-10 bg-surface font-semibold text-ink whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-2">
+                                        <x-icon name="map-pin" size="xs" class="text-primary" />
+                                        {{ $district }}
+                                    </span>
                                 </td>
-
-
-                                {{-- Pest Values --}}
                                 @foreach ($pestMeta as $pestKey => $meta)
                                     @php
-
                                         $code = $pests[$pestKey] ?? 0;
-
                                         $lvl = $riskLevel($code);
-
                                     @endphp
-
-                                    <td class="px-2.5 py-2.5 text-center">
-
-                                        <span
-                                            title="{{ $meta['label'] }}: {{ $lvl['label'] }} risk (code {{ $code }})"
-                                            class="inline-flex items-center justify-center
-                                                   w-8 h-8 rounded-md text-sm
-                                                   ring-1 ring-inset
-                                                   {{ $lvl['badge'] }}">
-
+                                    <td class="text-center">
+                                        <span title="{{ $meta['label'] }}: {{ $lvl['label'] }} risk (code {{ $code }})"
+                                            class="inline-flex items-center justify-center w-8 h-8 rounded-ds-sm text-sm tabular-nums ring-1 ring-inset {{ $lvl['badge'] }}">
                                             {{ $code }}
-
                                         </span>
-
                                     </td>
                                 @endforeach
-
                             </tr>
                         @endforeach
-
                     </tbody>
-
                 </table>
-
             </div>
 
-
-            {{-- =================================================
-                 MOBILE
-            ================================================== --}}
-            <div class="md:hidden divide-y
-                       divide-slate-100 dark:divide-slate-800">
-
+            {{-- Mobile Accordion --}}
+            <div class="md:hidden divide-y divide-line">
                 @foreach ($districtSummaries as $district => $pests)
                     @php
-
-                        $worstCode = -1;
-
-                        foreach ($pestMeta as $key => $meta) {
-                            $c = $pests[$key] ?? 0;
-
-                            if ($c > $worstCode) {
-                                $worstCode = $c;
-                            }
-                        }
-
+                        $worstCode = max(array_map(fn ($k) => $pests[$k] ?? 0, array_keys($pestMeta)));
                         $worstLvl = $riskLevel($worstCode);
-
                     @endphp
-
-
-                    {{-- District Accordion --}}
                     <details class="group">
-
-                        <summary
-                            class="list-none flex items-center justify-between
-                                   gap-2 px-3.5 py-2.5
-                                   cursor-pointer select-none
-                                   active:bg-slate-50
-                                   dark:active:bg-slate-800/40">
-
-
-                            {{-- District Name --}}
+                        <summary class="list-none flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none active:bg-subtle">
                             <div class="flex items-center gap-2 min-w-0">
-
-                                <i
-                                    class="fas fa-location-dot
-                                           text-primary/60 text-sm shrink-0">
-                                </i>
-
-                                <span
-                                    class="font-semibold
-                                           text-slate-800 dark:text-white
-                                           text-sm truncate">
-
-                                    {{ $district }}
-
-                                </span>
-
+                                <x-icon name="map-pin" size="sm" class="text-primary shrink-0" />
+                                <span class="font-semibold text-ink text-sm truncate">{{ $district }}</span>
                             </div>
 
-
-                            {{-- Risk + Arrow --}}
-                            <div class="flex items-center gap-1.5 shrink-0">
-
-                                <span
-                                    class="inline-flex items-center gap-1
-                                           text-xs font-semibold
-                                           px-2 py-0.5 rounded-full
-                                           ring-1 ring-inset
-                                           {{ $worstLvl['badge'] }}">
-
-                                    <span
-                                        class="w-1.5 h-1.5 rounded-full
-                                               {{ $worstLvl['dot'] }}">
-                                    </span>
-
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full ring-1 ring-inset {{ $worstLvl['badge'] }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $worstLvl['dot'] }}"></span>
                                     {{ $worstCode > 0 ? $worstLvl['label'] : 'No risk' }}
-
                                 </span>
-
-
-                                <i
-                                    class="fas fa-chevron-down text-xs
-                                           text-slate-400
-                                           transition-transform duration-200
-                                           group-open:rotate-180">
-                                </i>
-
+                                <x-icon name="chevron-down" size="sm" class="text-ink-muted transition-transform duration-150 group-open:rotate-180" />
                             </div>
-
                         </summary>
 
-
-                        {{-- =================================================
-                             MOBILE PEST CARDS
-                        ================================================== --}}
-                        <div
-                            class="px-3.5 pb-3 pt-0.5
-                                   bg-slate-50/60 dark:bg-slate-800/20">
-
-                            <div class="grid grid-cols-2 gap-1.5">
-
+                        <div class="px-4 pb-4 pt-1 bg-canvas">
+                            <div class="grid grid-cols-2 gap-2">
                                 @foreach ($pestMeta as $pestKey => $meta)
                                     @php
-
                                         $code = $pests[$pestKey] ?? 0;
-
                                         $lvl = $riskLevel($code);
-
                                     @endphp
-
-
-                                    <div
-                                        class="flex items-center justify-between
-                                               gap-1.5 rounded-md
-                                               bg-white dark:bg-slate-900
-                                               ring-1 ring-slate-200
-                                               dark:ring-slate-700
-                                               px-2.5 py-2">
-
-
-                                        {{-- Pest Information --}}
-                                        <div class="min-w-0">
-
-                                            {{-- Pest Name --}}
-                                            <p
-                                                class="text-xs font-bold
-                                                       text-slate-700
-                                                       dark:text-slate-100
-                                                       truncate leading-tight">
-
-                                                {{ $meta['label'] }}
-
-                                            </p>
-
-
-                                            {{-- Scientific Name --}}
-                                            <p
-                                                class="text-[10.5px] font-medium
-                                                       text-slate-400
-                                                       dark:text-slate-500
-                                                       truncate leading-tight">
-
-                                                @if (!empty($meta['genus']))
-                                                    <em>{{ $meta['genus'] }}</em>
-                                                    <em> {{ $meta['species'] }}</em>
-                                                @else
-                                                    <em> {{ $meta['species'] }}</em>
-                                                @endif
-
-                                            </p>
-
-                                        </div>
-
-
-                                        {{-- Risk Code --}}
-                                        <span
-                                            class="inline-flex items-center justify-center
-                                                   w-8 h-8 shrink-0 rounded-md
-                                                   text-xs font-semibold
-                                                   ring-1 ring-inset
-                                                   {{ $lvl['badge'] }}">
-
+                                    <div class="flex items-center justify-between gap-2 rounded-ds-md bg-surface border border-line px-3 py-2">
+                                        <span class="text-xs font-medium text-ink truncate">{{ $meta['label'] }}</span>
+                                        <span class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded-ds-sm text-xs tabular-nums ring-1 ring-inset {{ $lvl['badge'] }}">
                                             {{ $code }}
-
                                         </span>
-
                                     </div>
                                 @endforeach
-
                             </div>
-
                         </div>
-
                     </details>
                 @endforeach
-
             </div>
-
         @endif
-
     </div>
-
 </div>

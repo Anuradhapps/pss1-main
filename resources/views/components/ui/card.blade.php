@@ -1,16 +1,22 @@
 @props([
     'padding' => 'p-6',
-    'shadow' => 'shadow-sm',
+    'shadow' => 'shadow-ds-xs',
 ])
 
-<div
-    {{ $attributes->merge(['class' => "bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl $shadow hover:shadow-md transition-all duration-300 relative overflow-hidden group"]) }}>
-    <div class="{{ $padding }} relative z-10">
+<div {{ $attributes->merge(['class' => "bg-surface border border-line rounded-ds-lg {$shadow} transition-colors duration-200 overflow-hidden"]) }}>
+    @if (isset($header))
+        <div class="px-6 py-4 border-b border-line bg-surface">
+            {{ $header }}
+        </div>
+    @endif
+
+    <div class="{{ $padding }}">
         {{ $slot }}
     </div>
 
-    <!-- Optional hover glass effect overlay -->
-    <div
-        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-    </div>
+    @if (isset($footer))
+        <div class="px-6 py-3.5 border-t border-line bg-subtle">
+            {{ $footer }}
+        </div>
+    @endif
 </div>

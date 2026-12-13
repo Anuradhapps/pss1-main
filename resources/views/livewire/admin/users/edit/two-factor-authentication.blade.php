@@ -1,7 +1,7 @@
 <div wire:poll>
     <x-2col>
         <x-slot name="left">
-            <h3 class="mb-4 text-2xl font-semibold text-slate-900 dark:text-white">Two-Factor Authentication</h3>
+            <h3 class="mb-4 text-2xl font-semibold text-ink">Two-Factor Authentication</h3>
 
             @if (auth()->user()->two_fa_active == 'No')
                 <p class="mb-3 leading-relaxed text-slate-600 dark:text-gray-300">
@@ -53,7 +53,7 @@
                     <p class="mb-4 text-slate-600 dark:text-gray-300 break-words">
                         Scan the QR code in your authenticator app, or manually enter this key:
                         <span
-                            class="px-2 py-1 font-mono bg-slate-100 dark:bg-gray-700 rounded text-emerald-600 dark:text-emerald-400">{{ $secretKey }}</span>
+                            class="px-2 py-1 font-mono bg-slate-100 dark:bg-gray-700 rounded text-primary">{{ $secretKey }}</span>
                     </p>
 
                     <x-form wire:submit.prevent="update" method="put"
@@ -65,7 +65,7 @@
                             label-class="text-slate-700 dark:text-gray-300" />
 
                         <x-button
-                            class="w-full py-2 font-semibold rounded-lg shadow-md bg-emerald-600 hover:bg-emerald-700">
+                            class="w-full py-2 font-semibold rounded-lg shadow-md bg-primary hover:bg-primary-hover">
                             Turn On 2FA
                         </x-button>
 

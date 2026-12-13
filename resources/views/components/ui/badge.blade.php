@@ -1,19 +1,32 @@
 @props([
-    'variant' => 'info',
+    'variant' => 'neutral',
+    'dot' => false,
 ])
 
 @php
     $variantClasses = [
-        'primary' => 'bg-primary/10 text-primary dark:bg-emerald-500/15 dark:text-emerald-300 border-primary/20',
-        'secondary' => 'bg-secondary/10 text-secondary dark:bg-sky-500/15 dark:text-sky-300 border-secondary/20',
-        'success' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/25',
-        'warning' => 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border-amber-200 dark:border-amber-500/25',
-        'danger' => 'bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300 border-red-200 dark:border-red-500/25',
-        'info' => 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border-sky-200 dark:border-sky-500/25',
-        'gray' => 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700',
-    ][$variant] ?? 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        'primary' => 'bg-primary-light text-primary border-primary/20',
+        'secondary' => 'bg-secondary/10 text-secondary dark:bg-secondary/30 dark:text-ink border-secondary/20',
+        'active' => 'bg-success-light text-success border-success/25',
+        'approved' => 'bg-success-light text-success border-success/25',
+        'resolved' => 'bg-success-light text-success border-success/25',
+        'success' => 'bg-success-light text-success border-success/25',
+        'pending' => 'bg-warning-light text-warning border-warning/25',
+        'investigating' => 'bg-warning-light text-warning border-warning/25',
+        'warning' => 'bg-warning-light text-warning border-warning/25',
+        'rejected' => 'bg-danger-light text-danger border-danger/25',
+        'critical' => 'bg-danger-light text-danger border-danger/25',
+        'danger' => 'bg-danger-light text-danger border-danger/25',
+        'info' => 'bg-info-light text-info border-info/25',
+        'inactive' => 'bg-subtle text-ink-secondary border-line-strong',
+        'neutral' => 'bg-subtle text-ink-secondary border-line-strong',
+        'gray' => 'bg-subtle text-ink-secondary border-line-strong',
+    ][$variant] ?? 'bg-subtle text-ink-secondary border-line-strong';
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold border $variantClasses"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-ds-sm text-xs font-medium border {$variantClasses}"]) }}>
+    @if ($dot)
+        <span class="w-1.5 h-1.5 rounded-full bg-current shrink-0"></span>
+    @endif
     {{ $slot }}
 </span>

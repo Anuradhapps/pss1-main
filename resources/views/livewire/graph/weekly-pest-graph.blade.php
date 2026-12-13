@@ -1,10 +1,10 @@
 <div
     class="rounded-xl border border-slate-200 bg-white p-4 shadow-md transition-colors dark:border-slate-700 dark:bg-slate-900">
-    <h2 class="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Weekly Pest Density Chart</h2>
+    <h2 class="mb-4 text-lg font-semibold text-ink">Weekly Pest Density Chart</h2>
 
     <div class="mb-4 flex space-x-4">
         <div class="flex-1">
-            <label class="mb-1 block text-sm text-slate-500 dark:text-slate-400">Select Region:</label>
+            <label class="mb-1 block text-sm text-ink-secondary">Select Region:</label>
             <select wire:model.debounce.500ms="regionId"
                 class="w-full rounded-md border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                 <option value="">All Regions</option>
@@ -14,7 +14,7 @@
             </select>
         </div>
         <div class="flex-1">
-            <label class="mb-1 block text-sm text-slate-500 dark:text-slate-400">Select Province:</label>
+            <label class="mb-1 block text-sm text-ink-secondary">Select Province:</label>
             <select wire:model.debounce.500ms="provinceId"
                 class="w-full rounded-md border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 {{ !$regionId ? 'disabled' : '' }}>
@@ -25,7 +25,7 @@
             </select>
         </div>
         <div class="flex-1">
-            <label class="mb-1 block text-sm text-slate-500 dark:text-slate-400">Select District:</label>
+            <label class="mb-1 block text-sm text-ink-secondary">Select District:</label>
             <select wire:model.debounce.500ms="districtId"
                 class="w-full rounded-md border border-slate-300 bg-white p-2 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 {{ !$provinceId ? 'disabled' : '' }}>
@@ -38,7 +38,7 @@
     </div>
 
     @if (empty($chartData))
-        <div class="text-center text-slate-500 dark:text-slate-400">
+        <div class="text-center text-ink-secondary">
             No data available for the selected period ({{ $startDate }} to {{ $endDate }}) or area.
             @if ($regionId)
                 Region: {{ $selectedRegionName ?? 'Unknown' }}

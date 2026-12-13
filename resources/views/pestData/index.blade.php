@@ -24,9 +24,9 @@
                            rounded-lg
                            bg-primary/10 text-primary
                            ring-1 ring-primary/10
-                           dark:bg-primary/15 dark:text-indigo-400
+                           dark:bg-primary/15 dark:text-primary
                            dark:ring-primary/20">
-                            <i class="fas fa-bug text-sm"></i>
+                            <x-icon name="bug" size="sm" />
                         </div>
 
                         {{-- Title --}}
@@ -57,7 +57,7 @@
                text-sm font-semibold text-white
                shadow-sm
                transition-all duration-200
-               hover:bg-indigo-700 hover:shadow-md
+               hover:bg-primary hover:shadow-md
                active:scale-[0.98]
                focus:outline-none focus:ring-2
                focus:ring-primary focus:ring-offset-2
@@ -65,7 +65,7 @@
                sm:min-h-0 sm:w-auto sm:px-4 sm:py-2
                sm:text-sm">
 
-                        <i class="fas fa-plus text-sm"></i>
+                        <x-icon name="plus" size="sm" />
 
                         <span>Add Pest Data</span>
                     </a>
@@ -93,7 +93,7 @@
                sm:min-h-0 sm:w-auto sm:px-4 sm:py-2
                sm:text-sm">
 
-                        <i class="fas fa-arrow-left text-sm"></i>
+                        <x-icon name="arrow-left" size="sm" />
 
                         <span>Back</span>
                     </a>
@@ -107,18 +107,16 @@
 
         <!-- Collector Info Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            @foreach ([['fas fa-user', 'text-primary bg-primary/10 dark:bg-emerald-500/15 dark:text-emerald-400', 'Collector Name', $collector->user?->name ?? 'Unknown'], ['fas fa-map-marker-alt', 'text-sky-700 bg-sky-50 dark:bg-sky-500/15 dark:text-sky-400', 'Location', $collector->getAiRange?->name ?? 'N/A'], ['fas fa-seedling', 'text-emerald-700 bg-emerald-50 dark:bg-emerald-500/15 dark:text-emerald-400', 'Rice Variety', $collector->rice_variety ?? 'N/A'], ['fas fa-database', 'text-amber-700 bg-amber-50 dark:bg-amber-500/15 dark:text-amber-400', 'Uploads This Season', method_exists($CommonData, 'total') ? $CommonData->total() : $CommonData->count()]] as [$icon, $iconColor, $label, $value])
-                <div
-                    class="flex items-center gap-3.5 p-4 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                    <div
-                        class="flex items-center justify-center w-10 h-10 {{ $iconColor }} rounded-lg flex-shrink-0">
-                        <i class="{{ $icon }} text-base"></i>
+            @foreach ([['user', 'text-primary bg-primary-light', 'Collector Name', $collector->user?->name ?? 'Unknown'], ['map-pin', 'text-info bg-info-light', 'Location', $collector->getAiRange?->name ?? 'N/A'], ['sprout', 'text-primary bg-primary-light', 'Rice Variety', $collector->rice_variety ?? 'N/A'], ['database', 'text-warning bg-warning-light', 'Uploads This Season', method_exists($CommonData, 'total') ? $CommonData->total() : $CommonData->count()]] as [$icon, $iconColor, $label, $value])
+                <div class="flex items-center gap-3.5 p-4 bg-surface border border-line rounded-ds-lg shadow-ds-xs">
+                    <div class="flex items-center justify-center w-10 h-10 {{ $iconColor }} rounded-ds-md flex-shrink-0">
+                        <x-icon :name="$icon" size="md" />
                     </div>
                     <div class="flex flex-col min-w-0">
                         <div
-                            class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                            class="text-[11px] font-semibold text-ink-secondary uppercase tracking-wider truncate">
                             {{ $label }}</div>
-                        <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5 truncate tabular-nums">
+                        <div class="text-sm font-bold text-ink mt-0.5 truncate tabular-nums">
                             {{ $value }}</div>
                     </div>
                 </div>
@@ -130,29 +128,29 @@
             <!-- Pest Data Uploads -->
             <div class="w-full lg:w-1/2 flex flex-col gap-4">
                 <div class="flex items-center gap-2.5 px-1">
-                    <i class="fas fa-history text-slate-400 dark:text-slate-500 text-sm"></i>
-                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Data Uploads History</h2>
+                    <x-icon name="history" size="sm" class="text-ink-muted" />
+                    <h2 class="text-base font-bold text-ink">Data Uploads History</h2>
                 </div>
 
                 <div class="space-y-3">
                     @forelse ($CommonData as $row)
                         <div
-                            class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 rounded-2xl shadow-sm hover:shadow-md hover:border-primary/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300">
+                            class="bg-surface border border-line p-3 rounded-ds-lg shadow-sm hover:shadow-md hover:border-primary/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300">
                             <!-- Date Info -->
                             <div class="flex flex-col gap-2">
                                 <div
-                                    class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                                    class="flex items-center gap-2.5 text-sm font-medium text-ink-secondary">
                                     <div
-                                        class="flex items-center justify-center w-6 h-6 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400">
-                                        <i class="fas fa-calendar-alt text-xs"></i>
+                                        class="flex items-center justify-center w-6 h-6 rounded-md bg-warning-light text-warning">
+                                        <x-icon name="calendar" size="xs" />
                                     </div>
                                     <span>Created: {{ $row->created_at }}</span>
                                 </div>
                                 <div
-                                    class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+                                    class="flex items-center gap-2.5 text-sm font-medium text-ink-secondary">
                                     <div
-                                        class="flex items-center justify-center w-6 h-6 rounded-md bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                                        <i class="fas fa-calendar-check text-xs"></i>
+                                        class="flex items-center justify-center w-6 h-6 rounded-md bg-emerald-100 dark:bg-emerald-500/20 text-primary">
+                                        <x-icon name="calendar-check" size="xs" />
                                     </div>
                                     <span>Collected: {{ $row->c_date }}</span>
                                 </div>
@@ -163,20 +161,20 @@
                                 <!-- View Button -->
                                 <a href="{{ route('pestdata.show', $row->id) }}"
                                     class="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-4 py-2 text-sm font-semibold text-green-600 bg-green-100 hover:bg-green-200 dark:bg-green-500/20 dark:hover:bg-green-500/30 dark:text-green-400 rounded-lg transition-colors duration-200">
-                                    <i class="fas fa-eye"></i> View
+                                    <x-icon name="eye" size="sm" /> View
                                 </a>
 
                                 <!-- Edit Button -->
                                 <a href="{{ route('pestdata.edit', $row->id) }}"
                                     class="flex-1 sm:flex-none inline-flex justify-center items-center gap-1.5 px-4 py-2 text-sm font-semibold text-amber-600 bg-amber-100 hover:bg-amber-200 dark:bg-amber-500/20 dark:hover:bg-amber-500/30 dark:text-amber-400 rounded-lg transition-colors duration-200">
-                                    <i class="fas fa-edit"></i> Edit
+                                    <x-icon name="pencil" size="sm" /> Edit
                                 </a>
 
                                 <!-- Delete Button with Alpine Modal -->
                                 <div x-data="{ showConfirm: false }" class="flex-1 sm:flex-none">
                                     <button @click="showConfirm = true" type="button"
                                         class="w-full inline-flex justify-center items-center gap-1.5 px-4 py-2 text-sm font-semibold text-red-600 bg-red-100 hover:bg-red-200 dark:bg-red-500/20 dark:hover:bg-red-500/30 dark:text-red-400 rounded-lg transition-colors duration-200">
-                                        <i class="fas fa-trash-alt"></i> Delete
+                                        <x-icon name="trash-2" size="sm" /> Delete
                                     </button>
 
                                     <!-- Beautiful Delete Modal -->
@@ -201,27 +199,27 @@
                                                 x-transition:leave="transition ease-in duration-200 transform"
                                                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                                                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                                                class="relative w-full max-w-sm bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 overflow-hidden">
+                                                class="relative w-full max-w-sm bg-surface rounded-ds-lg shadow-2xl border border-line p-6 overflow-hidden">
 
                                                 <div class="flex flex-col items-center text-center">
                                                     <div
-                                                        class="w-16 h-16 bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mb-4 border-4 border-white dark:border-slate-800 shadow-sm">
-                                                        <i class="fas fa-exclamation-triangle text-2xl"></i>
+                                                        class="w-16 h-16 bg-danger-light text-danger rounded-full flex items-center justify-center mb-4 border-4 border-white dark:border-slate-800 shadow-sm">
+                                                        <x-icon name="alert-triangle" size="xl" />
                                                     </div>
-                                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                                                    <h3 class="text-xl font-bold text-ink mb-2">
                                                         Delete Record?</h3>
-                                                    <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm">This
+                                                    <p class="text-ink-secondary mb-6 text-sm">This
                                                         action cannot be undone. Are you sure you want to permanently
                                                         delete this pest data record?</p>
                                                     <div class="flex gap-3 w-full">
                                                         <button @click="showConfirm = false" type="button"
-                                                            class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl font-semibold transition-colors">Cancel</button>
+                                                            class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-ink rounded-xl font-semibold transition-colors">Cancel</button>
                                                         <form action="{{ route('pestdata.destroy', $row->id) }}"
                                                             method="POST" class="flex-1 m-0">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit"
-                                                                class="w-full px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold transition-colors shadow-sm shadow-red-600/30">Yes,
+                                                                class="w-full px-4 py-2.5 bg-danger hover:bg-danger/90 text-white rounded-xl font-semibold transition-colors shadow-sm shadow-red-600/30">Yes,
                                                                 Delete</button>
                                                         </form>
                                                     </div>
@@ -234,18 +232,18 @@
                         </div>
                     @empty
                         <div
-                            class="flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/50 border-2 border-dashed border-slate-200 dark:border-slate-700 p-10 rounded-2xl text-center">
+                            class="flex flex-col items-center justify-center bg-subtle border-2 border-dashed border-line p-10 rounded-ds-lg text-center">
                             <div
-                                class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
-                                <i class="fas fa-folder-open text-2xl text-slate-400 dark:text-slate-500"></i>
+                                class="w-16 h-16 bg-subtle rounded-full flex items-center justify-center mb-4">
+                                <x-icon name="folder-open" size="xl" class="text-ink-muted" />
                             </div>
-                            <h3 class="text-lg font-medium text-slate-900 dark:text-slate-100 mb-1">No Data Uploads Yet
+                            <h3 class="text-lg font-medium text-ink mb-1">No Data Uploads Yet
                             </h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 max-w-sm">There are currently no
+                            <p class="text-sm text-ink-secondary mb-4 max-w-sm">There are currently no
                                 pest data records associated with this collector for the selected season.</p>
                             <a href="{{ route('pestdata.create', $collectorId) }}"
-                                class="inline-flex items-center gap-2 px-4 py-2 font-semibold text-white bg-primary hover:bg-indigo-700 rounded-lg shadow-sm transition-colors duration-200">
-                                <i class="fas fa-plus"></i> Add First Record
+                                class="inline-flex items-center gap-2 px-4 py-2 font-semibold text-white bg-primary hover:bg-primary rounded-lg shadow-sm transition-colors duration-200">
+                                <x-icon name="plus" size="sm" /> Add First Record
                             </a>
                         </div>
                     @endforelse

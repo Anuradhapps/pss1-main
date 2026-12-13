@@ -4,20 +4,20 @@
     <div class="w-full py-4 px-4 sm:px-6 lg:px-8">
 
         <!-- Header Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
+        <div class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 sm:p-8 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
             <!-- Background Decoration -->
             <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-10 right-20 w-32 h-32 bg-secondary/5 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="flex items-center gap-5 relative z-10">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900/50 dark:to-emerald-800/50 flex items-center justify-center text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-300 dark:ring-emerald-700 shadow-sm shrink-0">
-                    <i class="fas fa-user-edit text-2xl"></i>
+                <div class="w-14 h-14 rounded-ds-lg bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900/50 dark:to-emerald-800/50 flex items-center justify-center text-primary ring-1 ring-emerald-300 dark:ring-emerald-700 shadow-sm shrink-0">
+                    <x-icon name="user-cog" size="xl" />
                 </div>
                 <div>
-                    <h3 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Collector Edit</h3>
+                    <h3 class="text-2xl font-bold tracking-tight text-ink">Collector Edit</h3>
                     <div class="flex items-center gap-2 mt-1.5">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                            <i class="fas fa-calendar-alt text-primary"></i> {{ $collector->riceSeason->name }} Season
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-subtle text-ink-secondary border border-line">
+                            <x-icon name="calendar" size="sm" class="text-primary" /> {{ $collector->riceSeason->name }} Season
                         </span>
                     </div>
                 </div>
@@ -25,14 +25,14 @@
 
             <div class="w-full sm:w-auto relative z-10">
                 <a href="{{ route('admin.collector.records') }}"
-                    class="inline-flex justify-center items-center gap-2 w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-primary dark:hover:text-primary transition-all">
-                    <i class="fas fa-arrow-left text-xs"></i> Back to Collectors
+                    class="inline-flex justify-center items-center gap-2 w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-ink bg-surface border border-line rounded-xl shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-primary dark:hover:text-primary transition-all">
+                    <x-icon name="arrow-left" size="xs" /> Back to Collectors
                 </a>
             </div>
         </div>
 
         <!-- Form Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="bg-surface rounded-ds-lg shadow-sm border border-line overflow-hidden">
             <x-form action="{{ route(has_role('admin') ? 'admin.collector.update' : 'collector.update', $collector->id) }}"
                 method="POST" class="p-5 sm:p-6 space-y-8">
                 @csrf
@@ -40,8 +40,8 @@
 
                 <!-- Contact & Assignment Section -->
                 <div>
-                    <h4 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2 mb-4 flex items-center gap-2">
-                        <i class="fas fa-address-card text-primary opacity-80"></i> Contact & Assignment
+                    <h4 class="text-base font-bold text-ink border-b border-line pb-2 mb-4 flex items-center gap-2">
+                        <x-icon name="id-card" size="sm" class="text-primary opacity-80" /> Contact & Assignment
                     </h4>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
@@ -74,11 +74,11 @@
 
                 <!-- Geographic Location Section -->
                 <div>
-                    <h4 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2 mb-4 flex items-center gap-2">
-                        <i class="fas fa-map-marked-alt text-primary opacity-80"></i> Geographic Location
+                    <h4 class="text-base font-bold text-ink border-b border-line pb-2 mb-4 flex items-center gap-2">
+                        <x-icon name="map-pin" size="sm" class="text-primary opacity-80" /> Geographic Location
                     </h4>
                     
-                    <div class="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 shadow-sm">
+                    <div class="bg-subtle/40 p-4 rounded-xl border border-line/60 shadow-sm">
                         <livewire:location-select :selectedProvince="$collector->province" :selectedDistrict="$collector->district" :selectedAsCenter="$collector->asc" :selectedAiRange="$collector->ai_range" />
                         
                         <div class="mt-4">
@@ -91,18 +91,18 @@
 
                 <!-- GPS Section -->
                 <div>
-                    <h4 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2 mb-4 flex items-center gap-2">
-                        <i class="fas fa-satellite text-primary opacity-80"></i> GPS Coordinates
+                    <h4 class="text-base font-bold text-ink border-b border-line pb-2 mb-4 flex items-center gap-2">
+                        <x-icon name="satellite" size="sm" class="text-primary opacity-80" /> GPS Coordinates
                     </h4>
-                    <div class="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 shadow-sm">
+                    <div class="bg-subtle/40 p-4 rounded-xl border border-line/60 shadow-sm">
                         <x-gpsFill :collector="$collector" />
                     </div>
                 </div>
 
                 <!-- Farming Details Section -->
                 <div>
-                    <h4 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2 mb-4 flex items-center gap-2">
-                        <i class="fas fa-seedling text-primary opacity-80"></i> Farming Details
+                    <h4 class="text-base font-bold text-ink border-b border-line pb-2 mb-4 flex items-center gap-2">
+                        <x-icon name="sprout" size="sm" class="text-primary opacity-80" /> Farming Details
                     </h4>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-5">
@@ -128,10 +128,10 @@
                 </div>
 
                 <!-- Submit Button -->
-                <div class="pt-6 mt-8 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                <div class="pt-6 mt-8 border-t border-line flex justify-end">
                     <button type="submit"
                         class="w-full sm:w-auto md:min-w-[250px] inline-flex justify-center items-center gap-3 px-8 py-3 text-sm font-bold text-white bg-primary hover:bg-emerald-600 rounded-xl shadow-lg hover:shadow-primary/30 transition-all transform hover:-translate-y-0.5">
-                        <i class="fas fa-save text-base"></i> Update Collector Info
+                        <x-icon name="save" size="md" /> Update Collector Info
                     </button>
                 </div>
 

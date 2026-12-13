@@ -1,12 +1,12 @@
 <x-app-layout>
-    <div class=" bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+    <div class=" bg-canvas transition-colors duration-300">
 
         <!-- Compact Page Header -->
         <x-headings.chart_heading title="All Season Chart" description="View seasonal data and trends"
             icon="fas fa-chart-line" back-route="chart.index" />
         <!-- Chart Card -->
         <div
-            class="overflow-hidden rounded-2xl border border-slate-200
+            class="overflow-hidden rounded-ds-lg border border-slate-200
                         bg-white shadow-sm
                         dark:border-slate-800 dark:bg-slate-900">
 

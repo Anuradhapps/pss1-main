@@ -1,55 +1,27 @@
 .alert {
-    @apply rounded-md shadow-md text-sm font-medium p-4 mb-5;
+    @apply rounded-ds-md border text-sm font-medium p-4 mb-5 flex items-center gap-3;
 
     &.alert-gray {
-        @apply bg-gray-500 text-gray-200;
+        @apply bg-subtle text-ink border-line-strong;
     }
 
-    &.alert-red {
-        @apply bg-red-500 text-red-200;
+    &.alert-red, &.alert-danger {
+        @apply bg-danger-light text-danger border-danger/25;
     }
 
-    &.alert-danger {
-        @apply bg-red-500 text-red-200;
+    &.alert-yellow, &.alert-warning {
+        @apply bg-warning-light text-warning border-warning/25;
     }
 
-    &.alert-yellow {
-        @apply bg-yellow-500 text-slate-900;
+    &.alert-green, &.alert-success {
+        @apply bg-success-light text-success border-success/25;
     }
 
-    &.alert-warning {
-        @apply bg-yellow-500 text-yellow-200;
-    }
-
-    &.alert-green {
-        @apply bg-green-500 text-green-200;
-    }
-
-    &.alert-success {
-        @apply bg-green-500 text-green-200;
-    }
-
-    &.alert-blue {
-        @apply bg-blue-500 text-blue-100;
-    }
-
-    &.alert-info {
-        @apply bg-blue-500 text-blue-200;
-    }
-
-    &.alert-indigo {
-        @apply bg-indigo-500 text-indigo-200;
-    }
-
-    &.alert-purple {
-        @apply bg-purple-500 text-purple-200;
-    }
-
-    &.alert-pink {
-        @apply bg-pink-500 text-pink-200;
+    &.alert-blue, &.alert-info, &.alert-indigo, &.alert-purple, &.alert-pink {
+        @apply bg-info-light text-info border-info/25;
     }
 
     &.alert-primary {
-        @apply bg-primary text-gray-200;
+        @apply bg-primary-light text-primary border-primary/25;
     }
 }

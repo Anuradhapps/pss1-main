@@ -81,9 +81,9 @@
                         class="emailitem block border-t border-slate-200 bg-white px-6 pb-4 pt-3 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700">
                         <div class="flex justify-between">
                             <span
-                                class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ $email->to }}</span>
+                                class="text-sm font-semibold text-ink">{{ $email->to }}</span>
                             <span
-                                class="text-sm text-slate-500 dark:text-slate-400">{{ $email->created_at->diffForHumans() }}</span>
+                                class="text-sm text-ink-secondary">{{ $email->created_at->diffForHumans() }}</span>
                         </div>
                         <p class="text-sm text-slate-900 dark:text-slate-200">{{ $email->subject }}</p>
                     </a>

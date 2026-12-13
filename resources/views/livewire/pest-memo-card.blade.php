@@ -43,9 +43,9 @@ $getPestLevel = function ($count) {
         $colors = [
             'gray' => [
                 'bg' => 'bg-slate-400 dark:bg-slate-600',
-                'text' => 'text-slate-600 dark:text-slate-400',
+                'text' => 'text-ink-secondary',
                 'bgLight' => 'bg-slate-50 dark:bg-slate-900/40',
-                'border' => 'border-slate-200 dark:border-slate-700',
+                'border' => 'border-line',
                 'pill' => 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
             ],
             'green' => [
@@ -91,8 +91,8 @@ $getPestLevel = function ($count) {
         {{-- Empty state: without this, "no data yet" looked identical to a rendering bug --}}
         <div
             class="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50/60 py-8 text-center dark:border-slate-700 dark:bg-slate-900/40">
-            <i class="fas fa-bug-slash text-lg text-slate-400 dark:text-slate-600" aria-hidden="true"></i>
-            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">No pest data for this period</p>
+            <x-icon name="bug" size="lg" class="text-slate-400 dark:text-slate-600" />
+            <p class="text-sm font-medium text-ink-secondary">No pest data for this period</p>
         </div>
     @else
         <!-- Pest Grid -->
@@ -119,7 +119,7 @@ $getPestLevel = function ($count) {
                                  this is the label an officer identifies the pest by,
                                  it shouldn't be the smallest thing on the card. --}}
                             <h3
-                                class="line-clamp-2 text-sm font-semibold capitalize leading-snug text-slate-900 dark:text-slate-100">
+                                class="line-clamp-2 text-sm font-semibold capitalize leading-snug text-ink">
                                 {{ $pestName }}
                             </h3>
 
@@ -127,8 +127,8 @@ $getPestLevel = function ($count) {
                                  floor for anything carrying real information — the
                                  old text-[11px] sat just under that. --}}
                             <span
-                                class="{{ $classes['pill'] }} mt-1.5 inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold">
-                                <i class="fas fa-{{ $level['icon'] }} mr-1 text-[10px]" aria-hidden="true"></i>
+                                class="{{ $classes['pill'] }} mt-1.5 inline-flex items-center gap-1 rounded-ds-sm px-2 py-0.5 text-xs font-semibold">
+                                <x-icon :name="'fa-' . $level['icon']" size="xs" />
                                 {{ $level['level'] }}
                             </span>
                         </div>
@@ -141,7 +141,7 @@ $getPestLevel = function ($count) {
                                 {{ $count }}
                             </span>
                             <div class="flex h-5 w-5 items-center justify-center rounded-full {{ $classes['bg'] }}">
-                                <i class="fas fa-bug text-[9px] text-white" aria-hidden="true"></i>
+                                <x-icon name="bug" size="sm" class="text-[9px] text-white" />
                             </div>
                         </div>
 
@@ -167,11 +167,10 @@ $getPestLevel = function ($count) {
             <div class="mb-2 flex items-center gap-2">
                 <div
                     class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border border-amber-300 bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/20">
-                    <i class="fas fa-triangle-exclamation text-xs text-amber-700 dark:text-amber-400"
-                        aria-hidden="true"></i>
+                    <x-icon name="alert-triangle" size="xs" class="text-warning" />
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                    <p class="text-xs text-ink-secondary">
                         {{ count($otherInfo) }} record(s) require attention
                     </p>
                 </div>
@@ -192,14 +191,13 @@ $getPestLevel = function ($count) {
                             <div class="mb-2.5 flex items-start gap-2">
                                 <div
                                     class="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-red-200 bg-red-100 dark:border-red-500/20 dark:bg-red-500/15">
-                                    <i class="fas fa-circle-exclamation text-xs text-red-600 dark:text-red-400"
-                                        aria-hidden="true"></i>
+                                    <x-icon name="alert-circle" size="xs" class="text-danger" />
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     {{-- Eyebrow bumped from text-[10px] to text-xs (12px):
                                          the accessibility floor for informational text --}}
                                     <div
-                                        class="mb-0.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        class="mb-0.5 text-xs font-bold uppercase tracking-wider text-ink-secondary">
                                         Reported Issue
                                     </div>
                                     <div class="text-sm font-medium leading-relaxed text-red-700 dark:text-red-300">
@@ -216,8 +214,7 @@ $getPestLevel = function ($count) {
                                     class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700/40 dark:bg-slate-800/40">
                                     <div
                                         class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-blue-100 dark:bg-blue-500/15">
-                                        <i class="fas fa-map-marker-alt text-xs text-blue-600 dark:text-blue-400"
-                                            aria-hidden="true"></i>
+                                        <x-icon name="map-pin" size="xs" class="text-info" />
                                     </div>
                                     <div class="min-w-0">
                                         {{-- Eyebrow labels bumped from text-[9px] to
@@ -225,10 +222,10 @@ $getPestLevel = function ($count) {
                                              the value below it, but no longer below
                                              any reasonable reading threshold. --}}
                                         <div
-                                            class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                            class="text-[11px] font-semibold uppercase tracking-wide text-ink-secondary">
                                             AI Range - {{ $info['region'] }}
                                         </div>
-                                        <div class="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                                        <div class="truncate text-sm font-medium text-ink">
                                             {{ $info['aiRange'] }}
                                         </div>
                                     </div>
@@ -239,15 +236,14 @@ $getPestLevel = function ($count) {
                                     class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700/40 dark:bg-slate-800/40">
                                     <div
                                         class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-emerald-100 dark:bg-emerald-500/15">
-                                        <i class="fas fa-user text-xs text-emerald-600 dark:text-emerald-400"
-                                            aria-hidden="true"></i>
+                                        <x-icon name="user" size="xs" class="text-primary" />
                                     </div>
                                     <div class="min-w-0">
                                         <div
-                                            class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                            class="text-[11px] font-semibold uppercase tracking-wide text-ink-secondary">
                                             Collector
                                         </div>
-                                        <div class="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                                        <div class="truncate text-sm font-medium text-ink">
                                             {{ $info['name'] }}
                                         </div>
                                     </div>
@@ -255,23 +251,21 @@ $getPestLevel = function ($count) {
 
                                 <!-- Contact Number (Fitts's Law: large touch target for dialing) -->
                                 <a href="tel:{{ $info['phone'] }}"
-                                    class="flex items-center gap-2 rounded-lg border border-purple-200 bg-purple-50 p-2 transition-colors hover:bg-purple-100 active:bg-purple-100 dark:border-purple-500/20 dark:bg-purple-500/10 dark:hover:bg-purple-500/20">
+                                    class="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary-light p-2 transition-colors hover:bg-primary-light active:bg-primary-light dark:border-primary/30 dark:bg-primary dark:hover:bg-primary">
                                     <div
-                                        class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-purple-100 dark:bg-purple-500/20">
-                                        <i class="fas fa-phone text-xs text-purple-600 dark:text-purple-400"
-                                            aria-hidden="true"></i>
+                                        class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-info-light">
+                                        <x-icon name="phone" size="xs" class="text-info" />
                                     </div>
                                     <div class="min-w-0 flex-1">
                                         <div
-                                            class="text-[11px] font-semibold uppercase tracking-wide text-purple-700/80 dark:text-purple-400/80">
+                                            class="text-[11px] font-semibold uppercase tracking-wide text-primary/80 dark:text-primary/80">
                                             Tap to Call
                                         </div>
                                         <div class="truncate text-sm font-bold text-purple-900 dark:text-purple-200">
                                             {{ $info['phone'] }}
                                         </div>
                                     </div>
-                                    <i class="fas fa-chevron-right flex-shrink-0 text-xs text-purple-400 dark:text-purple-500/50"
-                                        aria-hidden="true"></i>
+                                    <x-icon name="chevron-right" size="xs" class="flex-shrink-0 text-primary dark:text-primary/50" />
                                 </a>
 
                             </div>

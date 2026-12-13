@@ -4,18 +4,18 @@
         <!-- Header -->
         <x-headings.basic_heading title="All Details In Hierarchy" icon="fas fa-fw fa-sitemap" />
 
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="overflow-hidden rounded-ds-lg border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div x-data="{
                 search: '',
                 matches(element) {
                     return !this.search.trim() || element.textContent.toLowerCase().includes(this.search.trim().toLowerCase());
                 }
-            }" class="p-4 text-slate-700 dark:text-slate-200 sm:p-6">
+            }" class="p-4 text-ink sm:p-6">
 
                 <form method="GET" action="{{ route('all-details') }}"
                     class="mb-5 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60 sm:mb-6 sm:flex-row sm:items-end sm:p-4">
                     <div class="w-full sm:max-w-md">
-                        <label for="season_id" class="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">Select
+                        <label for="season_id" class="mb-1 block text-sm font-semibold text-ink">Select
                             season</label>
                         <select id="season_id" name="season_id" required
                             class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">
@@ -29,13 +29,13 @@
                     </div>
                     <button type="submit"
                         class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 sm:min-h-0">
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        <x-icon name="arrow-right" size="sm" />
                         Load details
                     </button>
                 </form>
 
                 <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <label for="hierarchy-search" class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    <label for="hierarchy-search" class="text-sm font-semibold text-ink">
                         Search hierarchy
                     </label>
                     <div class="relative w-full sm:w-96">
@@ -68,9 +68,9 @@
                                 class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
                                 <button @click="open = !open"
                                     class="flex w-full items-center justify-between bg-slate-50 px-4 py-3 text-left transition-colors duration-150 hover:bg-emerald-50 dark:bg-slate-800/80 dark:hover:bg-slate-800 sm:px-5">
-                                    <span class="font-semibold text-base text-slate-800 dark:text-slate-100 sm:text-lg">
-                                        <span class="mr-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Season</span>
-                                        <span class="text-emerald-700 dark:text-emerald-400">{{ $seasonGroup['season'] ?? 'N/A' }}</span>
+                                    <span class="font-semibold text-base text-ink sm:text-lg">
+                                        <span class="mr-2 text-xs font-bold uppercase tracking-wider text-primary">Season</span>
+                                        <span class="text-primary">{{ $seasonGroup['season'] ?? 'N/A' }}</span>
                                     </span>
                                     <svg class="w-5 h-5 text-gray-500 transform transition-transform duration-200"
                                         :class="{ 'rotate-180': open }" fill="none" stroke="currentColor"
@@ -192,12 +192,12 @@
                                                                                                         <div
                                                                                                                 class="mb-3 flex items-start justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-700">
                                                                                                             <h4
-                                                                                                                    class="font-semibold text-slate-800 dark:text-slate-100">
+                                                                                                                    class="font-semibold text-ink">
                                                                                                                 Collector:
                                                                                                                 {{ $collector->user?->name ?? 'Unknown' }}
                                                                                                             </h4>
                                                                                                             <p
-                                                                                                                class="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                                                                                                                class="shrink-0 text-xs text-ink-secondary">
                                                                                                                 ID:
                                                                                                                 {{ $collector->id }}
                                                                                                             </p>
@@ -209,19 +209,19 @@
                                                                                                                 class="space-y-4">
                                                                                                                 <div
                                                                                                                     class="grid grid-cols-1 gap-2 border-b border-slate-200 pb-3 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300 sm:grid-cols-2">
-                                                                                                                    <span class="break-words"><strong class="font-medium text-slate-500 dark:text-slate-400">Email:</strong>
+                                                                                                                    <span class="break-words"><strong class="font-medium text-ink-secondary">Email:</strong>
                                                                                                                         {{ $collector->user?->email ?? 'N/A' }}</span>
-                                                                                                                    <span><strong class="font-medium text-slate-500 dark:text-slate-400">Phone:</strong>
+                                                                                                                    <span><strong class="font-medium text-ink-secondary">Phone:</strong>
                                                                                                                         {{ $collector->phone_no ?? 'N/A' }}</span>
-                                                                                                                    <span><strong class="font-medium text-slate-500 dark:text-slate-400">Village:</strong>
+                                                                                                                    <span><strong class="font-medium text-ink-secondary">Village:</strong>
                                                                                                                         {{ $collector->village ?? 'N/A' }}</span>
-                                                                                                                    <span><strong class="font-medium text-slate-500 dark:text-slate-400">Rice variety:</strong>
+                                                                                                                    <span><strong class="font-medium text-ink-secondary">Rice variety:</strong>
                                                                                                                         {{ $collector->rice_variety ?? 'N/A' }}</span>
-                                                                                                                    <span><strong class="font-medium text-slate-500 dark:text-slate-400">Established:</strong>
+                                                                                                                    <span><strong class="font-medium text-ink-secondary">Established:</strong>
                                                                                                                         {{ $collector->date_establish ?? 'N/A' }}</span>
-                                                                                                                    <span><strong class="font-medium text-slate-500 dark:text-slate-400">Method:</strong>
+                                                                                                                    <span><strong class="font-medium text-ink-secondary">Method:</strong>
                                                                                                                         {{ $collector->established_method ?? 'N/A' }}</span>
-                                                                                                                    <span class="break-words"><strong class="font-medium text-slate-500 dark:text-slate-400">GPS:</strong>
+                                                                                                                    <span class="break-words"><strong class="font-medium text-ink-secondary">GPS:</strong>
                                                                                                                         {{ $collector->gps_lati ?? 'N/A' }},
                                                                                                                         {{ $collector->gps_long ?? 'N/A' }}</span>
                                                                                                                 </div>
@@ -229,24 +229,24 @@
                                                                                                                     <div
                                                                                                                         class="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
                                                                                                                         <h5
-                                                                                                                            class="mb-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                                                                                                            class="mb-2 text-sm font-semibold text-ink">
                                                                                                                             Common
                                                                                                                             Data
                                                                                                                             (ID:
                                                                                                                             {{ $commonData->id }})
                                                                                                                         </h5>
                                                                                                                         <div
-                                                                                                                            class="mb-3 grid grid-cols-1 gap-2 text-xs text-slate-600 dark:text-slate-300 min-[420px]:grid-cols-2">
+                                                                                                                            class="mb-3 grid grid-cols-1 gap-2 text-xs text-ink-secondary min-[420px]:grid-cols-2">
                                                                                                                             <!-- Output actual common data fields here -->
-                                                                                                                            <span><strong class="font-medium text-slate-500 dark:text-slate-400">Date:</strong>
+                                                                                                                            <span><strong class="font-medium text-ink-secondary">Date:</strong>
                                                                                                                                 {{ $commonData->c_date ? \Carbon\Carbon::parse($commonData->c_date)->format('Y-m-d') : 'N/A' }}</span>
-                                                                                                                            <span><strong class="font-medium text-slate-500 dark:text-slate-400">Temperature:</strong>
+                                                                                                                            <span><strong class="font-medium text-ink-secondary">Temperature:</strong>
                                                                                                                                 {{ $commonData->temperature ?? 'N/A' }}</span>
-                                                                                                                            <span><strong class="font-medium text-slate-500 dark:text-slate-400">Rainy days:</strong>
+                                                                                                                            <span><strong class="font-medium text-ink-secondary">Rainy days:</strong>
                                                                                                                                 {{ $commonData->numbrer_r_day ?? 'N/A' }}</span>
-                                                                                                                            <span><strong class="font-medium text-slate-500 dark:text-slate-400">Growth stage:</strong>
+                                                                                                                            <span><strong class="font-medium text-ink-secondary">Growth stage:</strong>
                                                                                                                                 {{ $commonData->growth_s_c ?? 'N/A' }}</span>
-                                                                                                                            <span class="break-words min-[420px]:col-span-2"><strong class="font-medium text-slate-500 dark:text-slate-400">Other info:</strong>
+                                                                                                                            <span class="break-words min-[420px]:col-span-2"><strong class="font-medium text-ink-secondary">Other info:</strong>
                                                                                                                                 {{ $commonData->otherinfo ?? 'N/A' }}</span>
                                                                                                                         </div>
 
@@ -255,30 +255,30 @@
                                                                                                                             <div
                                                                                                                                 class="mt-2 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 dark:border-emerald-900/70 dark:bg-emerald-950/30">
                                                                                                                                 <h6
-                                                                                                                                    class="mb-2 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                                                                                                                                    class="mb-2 text-xs font-semibold uppercase tracking-wide text-primary">
                                                                                                                                     Pest
                                                                                                                                     Data
                                                                                                                                     Records:
                                                                                                                                 </h6>
                                                                                                                                 <ul
-                                                                                                                                    class="space-y-3 text-xs text-slate-700 dark:text-slate-300">
+                                                                                                                                    class="space-y-3 text-xs text-ink-secondary">
                                                                                                                                     @foreach ($commonData->pestDataCollect as $pestData)
                                                                                                                                             <li class="border-b border-emerald-200/70 pb-3 last:border-0 last:pb-0 dark:border-emerald-900/60">
                                                                                                                                                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                                                                                                                                 <span
-                                                                                                                                                    class="font-semibold text-slate-800 dark:text-slate-100">{{ $pestData->pest_name ?? 'N/A' }}</span>
+                                                                                                                                                    class="font-semibold text-ink">{{ $pestData->pest_name ?? 'N/A' }}</span>
                                                                                                                                                 <span
-                                                                                                                                                    class="text-slate-500 dark:text-slate-400">Code:
+                                                                                                                                                    class="text-ink-secondary">Code:
                                                                                                                                                     {{ $pestData->code ?? 'N/A' }}</span>
                                                                                                                                             </div>
                                                                                                                                             <div
                                                                                                                                                 class="grid grid-cols-2 gap-x-3 gap-y-1 pl-0 text-[11px] min-[420px]:grid-cols-3">
-                                                                                                                                                <span><strong class="font-medium text-slate-500 dark:text-slate-400">Total:</strong>
+                                                                                                                                                <span><strong class="font-medium text-ink-secondary">Total:</strong>
                                                                                                                                                     {{ $pestData->total ?? 'N/A' }}</span>
-                                                                                                                                                <span><strong class="font-medium text-slate-500 dark:text-slate-400">Mean:</strong>
+                                                                                                                                                <span><strong class="font-medium text-ink-secondary">Mean:</strong>
                                                                                                                                                     {{ $pestData->mean ?? 'N/A' }}</span>
                                                                                                                                                 @foreach (range(1, 10) as $location)
-                                                                                                                                                    <span><strong class="font-medium text-slate-500 dark:text-slate-400">L{{ $location }}:</strong>
+                                                                                                                                                    <span><strong class="font-medium text-ink-secondary">L{{ $location }}:</strong>
                                                                                                                                                         {{ $pestData->{'location_' . $location} ?? 'N/A' }}</span>
                                                                                                                                                 @endforeach
                                                                                                                                             </div>
@@ -288,7 +288,7 @@
                                                                                                                             </div>
                                                                                                                         @else
                                                                                                                             <p
-                                                                                                                                class="mt-1 text-xs italic text-slate-500 dark:text-slate-400">
+                                                                                                                                class="mt-1 text-xs italic text-ink-secondary">
                                                                                                                                 No
                                                                                                                                 Pest
                                                                                                                                 Data
@@ -300,7 +300,7 @@
                                                                                                             </div>
                                                                                                         @else
                                                                                                             <p
-                                                                                                                class="text-sm italic text-slate-500 dark:text-slate-400">
+                                                                                                                class="text-sm italic text-ink-secondary">
                                                                                                                 No
                                                                                                                 Common
                                                                                                                 Data

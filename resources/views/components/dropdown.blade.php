@@ -12,27 +12,22 @@
 
 <div class="relative" x-data="{ open: false }" @click.away="open = false">
     <div>
-        <span class="static z-50 rounded-md shadow-sm">
-            <button @click="open = !open" type="button"
-                {{ $attributes->merge(['class' => 'inline-flex justify-center w-full rounded-md border border-gray-300 px-4 py-2 bg-white bg-gray-900 text-gray-200 text-sm leading-5 font-medium text-gray-700 hover:text-gray-500 focus:outline-none focus:border-blue-300 focus:shadow-outline-blue active:bg-gray-50 active:text-gray-800 transition ease-in-out duration-150']) }}
-                id="options-menu" aria-haspopup="true" x-bind:aria-expanded="open" aria-expanded="true">
-                {{ $label }}
-
-                <svg class="w-5 h-5 ml-2 -mr-1" x-description="Heroicon name: chevron-down"
-                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd"
-                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                        clip-rule="evenodd"></path>
-                </svg>
-            </button>
-        </span>
+        <button @click="open = !open" type="button"
+            {{ $attributes->merge(['class' => 'inline-flex items-center justify-between gap-2 w-full h-10 rounded-ds-md border border-line-strong px-3.5 bg-surface text-sm font-medium text-ink hover:bg-subtle focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors duration-150']) }}
+            id="options-menu" aria-haspopup="true" :aria-expanded="open">
+            <span>{{ $label }}</span>
+            <x-icon name="chevron-down" size="sm" class="text-ink-muted transition-transform duration-150"
+                x-bind:class="open ? 'rotate-180' : ''" />
+        </button>
     </div>
 
-    <div class="absolute {{ $alignmentClasses[$alignment] }} z-20  bg-gray-900 rounded shadow-md mt-1 w-full"
-        x-show="open" x-transition:enter="transition transform duration-300"
+    <div class="absolute {{ $alignmentClasses[$alignment] ?? 'right-0' }} z-40 bg-surface border border-line rounded-ds-lg shadow-ds-md mt-1.5 min-w-[180px] w-full p-1.5"
+        x-show="open"
+        x-transition:enter="transition ease-out duration-150"
         x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        x-transition:leave="transition transform duration-300" x-transition:leave-start="opacity-100 scale-100"
-        x-transition:leave-end="opacity-0 scale-95">
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+        style="display: none;">
         {{ $slot }}
     </div>
 </div>

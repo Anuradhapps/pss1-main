@@ -6,33 +6,30 @@
 ])
 
 @php
-    $baseClasses = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed group';
+    $baseClasses = 'inline-flex items-center justify-center gap-2 font-medium rounded-ds-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed';
 
     $sizeClasses = [
-        'sm' => 'px-3 py-1.5 text-xs',
-        'md' => 'px-4 py-2 text-sm',
-        'lg' => 'px-6 py-3 text-base',
-    ][$size];
+        'sm' => 'h-8 px-3 text-xs',
+        'md' => 'h-10 px-4 text-sm',
+        'lg' => 'h-11 px-5 text-sm',
+        'icon' => 'h-9 w-9 p-0',
+    ][$size] ?? 'h-10 px-4 text-sm';
 
     $variantClasses = [
-        'primary' => 'bg-primary hover:bg-primary-hover text-white shadow-md hover:shadow-lg focus:ring-primary/50 dark:focus:ring-offset-slate-900',
-        'secondary' => 'bg-secondary hover:bg-sky-800 text-white shadow-md hover:shadow-lg focus:ring-secondary/50 dark:focus:ring-offset-slate-900',
-        'success' => 'bg-success hover:bg-green-700 text-white shadow-md hover:shadow-lg focus:ring-success/50 dark:focus:ring-offset-slate-900',
-        'danger' => 'bg-danger hover:bg-red-700 text-white shadow-md hover:shadow-lg focus:ring-danger/50 dark:focus:ring-offset-slate-900',
-        'outline' => 'border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary focus:ring-primary/50 dark:focus:ring-offset-slate-900',
-        'ghost' => 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200',
-    ][$variant];
+        'primary' => 'bg-primary hover:bg-primary-hover text-ink-inverse shadow-ds-xs focus:ring-primary/40',
+        'secondary' => 'bg-secondary hover:bg-secondary-hover text-ink-inverse shadow-ds-xs focus:ring-secondary/40',
+        'outline' => 'bg-surface hover:bg-subtle text-ink border border-line-strong focus:ring-primary/30',
+        'ghost' => 'bg-transparent hover:bg-subtle text-ink-secondary hover:text-ink focus:ring-primary/30',
+        'danger' => 'bg-danger hover:bg-danger/90 text-ink-inverse shadow-ds-xs focus:ring-danger/40',
+        'success' => 'bg-success hover:bg-success/90 text-ink-inverse shadow-ds-xs focus:ring-success/40',
+        'icon' => 'bg-transparent hover:bg-subtle text-ink-secondary hover:text-ink border border-transparent hover:border-line focus:ring-primary/30',
+    ][$variant] ?? 'bg-primary hover:bg-primary-hover text-ink-inverse shadow-ds-xs focus:ring-primary/40';
 @endphp
 
 <button {{ $attributes->merge(['type' => $type, 'class' => "$baseClasses $sizeClasses $variantClasses"]) }}
     @if($loading) disabled @endif>
-    
     @if($loading)
-        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
+        <x-icon name="loader-2" size="sm" class="animate-spin" />
     @endif
-
     {{ $slot }}
 </button>

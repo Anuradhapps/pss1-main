@@ -9,21 +9,21 @@
     <div x-data="{ showFilters: {{ $openFilter || request('openFilter') ? 'true' : 'false' }} }">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <button @click="showFilters = !showFilters"
-                class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-primary/40 hover:bg-primary/5 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all w-full sm:w-auto group">
+                class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-ink bg-surface border border-line rounded-xl shadow-sm hover:border-primary/40 hover:bg-primary/5 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all w-full sm:w-auto group">
                 <div
                     class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary transition-colors">
-                    <i class="fas fa-filter text-xs"></i>
+                    <x-icon name="sliders-horizontal" size="xs" />
                 </div>
                 <span x-text="showFilters ? 'Hide Filters' : 'Filter Users'"></span>
                 @if ($name || $email || $joined)
                     <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
                 @endif
-                <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-300"
-                    :class="{ 'rotate-180': showFilters }"></i>
+                <x-icon name="chevron-down" size="xs" class="text-ink-muted transition-transform duration-200"
+                    x-bind:class="{ 'rotate-180': showFilters }" />
             </button>
 
-            <p class="text-sm text-slate-500 dark:text-slate-400 sm:ml-auto">
-                <span class="font-semibold text-slate-700 dark:text-slate-300">{{ $users->total() }}</span>
+            <p class="text-sm text-ink-secondary sm:ml-auto">
+                <span class="font-semibold text-ink-secondary">{{ $users->total() }}</span>
                 {{ Str::plural('user', $users->total()) }} found
             </p>
         </div>
@@ -33,7 +33,7 @@
             x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 -translate-y-2"
-            class="mt-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-hidden"
+            class="mt-3 bg-surface border border-line rounded-xl shadow-sm overflow-hidden"
             style="display: none;">
 
             <div class="p-5 flex flex-col gap-5">
@@ -41,29 +41,27 @@
                     {{-- Name Filter --}}
                     <div class="flex flex-col">
                         <label
-                            class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                            class="text-xs font-bold text-ink-secondary uppercase tracking-wider mb-2">
                             Search Name
                         </label>
                         <div class="relative">
-                            <i
-                                class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <x-icon name="search" size="sm" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                             <input type="search" wire:model.live.debounce.300ms="name" placeholder="Search by name..."
-                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors">
+                                class="w-full pl-10 pr-4 py-2.5 bg-subtle border border-line rounded-lg text-sm text-ink focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors">
                         </div>
                     </div>
 
                     {{-- Email Filter --}}
                     <div class="flex flex-col">
                         <label
-                            class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                            class="text-xs font-bold text-ink-secondary uppercase tracking-wider mb-2">
                             Search Email
                         </label>
                         <div class="relative">
-                            <i
-                                class="fas fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <x-icon name="mail" size="sm" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                             <input type="email" wire:model.live.debounce.300ms="email"
                                 placeholder="Search by email..."
-                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors">
+                                class="w-full pl-10 pr-4 py-2.5 bg-subtle border border-line rounded-lg text-sm text-ink focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors">
                         </div>
                     </div>
 
@@ -78,8 +76,8 @@
                 <div
                     class="flex flex-col sm:flex-row gap-3 justify-end items-center pt-5 mt-1 border-t border-slate-100 dark:border-slate-700/50">
                     <button type="button" wire:click="resetFilters" @click="showFilters = false"
-                        class="w-full sm:w-auto inline-flex justify-center items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 py-2 px-4 rounded-lg transition-colors focus:outline-none">
-                        <i class="fas fa-undo opacity-70 text-xs"></i> Clear Filters
+                        class="w-full sm:w-auto inline-flex justify-center items-center gap-2 text-sm font-semibold text-ink-secondary hover:text-rose-600 dark:hover:text-rose-400 py-2 px-4 rounded-lg transition-colors focus:outline-none">
+                        <x-icon name="rotate-ccw" size="xs" class="opacity-70" /> Clear Filters
                     </button>
                 </div>
             </div>
@@ -143,10 +141,10 @@
 
                             <div class="flex flex-col min-w-0">
                                 <h3
-                                    class="text-sm font-bold my-0 py-0 text-slate-900 dark:text-white group-hover:text-primary transition-colors truncate">
+                                    class="text-sm font-bold my-0 py-0 text-ink group-hover:text-primary transition-colors truncate">
                                     {{ $user->name }}
                                 </h3>
-                                <p class="text-sm text-slate-500 dark:text-slate-400 my-0 py-0 truncate">
+                                <p class="text-sm text-ink-secondary my-0 py-0 truncate">
                                     {{ $user->email }}
                                 </p>
 
@@ -156,7 +154,7 @@
                                         {{ $firstRole->label ?? 'No Role' }}
                                     </x-ui.badge>
                                     <span class="inline-flex items-center gap-1 text-xs text-slate-400">
-                                        <i class="far fa-clock"></i>
+                                        <x-icon name="clock" size="sm" />
                                         {{ $user->created_at ? $user->created_at->format('j M Y') : '-' }}
                                     </span>
                                 </div>
@@ -171,33 +169,33 @@
                     </td>
 
                     <td
-                        class="px-6 py-3.5 hidden lg:table-cell text-sm font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
-                        <i class="far fa-calendar-alt text-slate-400 mr-1.5"></i>
+                        class="px-6 py-3.5 hidden lg:table-cell text-sm font-medium text-ink-secondary whitespace-nowrap">
+                        <x-icon name="calendar" size="sm" class="text-slate-400 mr-1.5" />
                         {{ $user->created_at ? $user->created_at->format('jS M Y') : '-' }}
                     </td>
 
                     <td class="px-6 py-3.5">
                         <div class="flex items-center justify-center gap-2">
                             <a href="{{ route('admin.users.show', $user->id) }}"
-                                class="flex items-center justify-center w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 hover:text-white hover:bg-primary dark:hover:bg-primary transition-all border border-slate-200 dark:border-slate-700 hover:border-primary shadow-sm"
+                                class="flex items-center justify-center w-9 h-9 rounded-lg bg-subtle text-slate-500 hover:text-white hover:bg-primary dark:hover:bg-primary transition-all border border-line hover:border-primary shadow-sm"
                                 title="View Profile">
-                                <i class="fas fa-user-circle"></i>
+                                <x-icon name="user-circle" size="sm" />
                             </a>
 
                             @if ($user->hasRole('collector') && $user->collector_count > 0)
                                 <a href="{{ route('admin.collectors.view', $user->id) }}"
-                                    class="flex items-center justify-center w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 hover:text-white hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-all border border-slate-200 dark:border-slate-700 hover:border-emerald-600 shadow-sm"
+                                    class="flex items-center justify-center w-9 h-9 rounded-lg bg-subtle text-slate-500 hover:text-white hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-all border border-line hover:border-emerald-600 shadow-sm"
                                     title="View Collector Data">
-                                    <i class="fas fa-clipboard-list"></i>
+                                    <x-icon name="clipboard-list" size="sm" />
                                 </a>
                             @endif
 
                             @if (auth()->id() !== $user->id)
                                 <button type="button"
                                     @click="deleteModalOpen = true; userToDelete = '{{ $user->id }}'; userName = '{{ addslashes($user->name) }}'"
-                                    class="flex items-center justify-center w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 hover:text-white hover:bg-rose-600 dark:hover:bg-rose-500 transition-all border border-slate-200 dark:border-slate-700 hover:border-rose-600 shadow-sm"
+                                    class="flex items-center justify-center w-9 h-9 rounded-lg bg-subtle text-slate-500 hover:text-white hover:bg-rose-600 dark:hover:bg-rose-500 transition-all border border-line hover:border-rose-600 shadow-sm"
                                     title="Delete User">
-                                    <i class="fas fa-trash-alt text-sm"></i>
+                                    <x-icon name="trash-2" size="sm" />
                                 </button>
                             @endif
                         </div>
@@ -230,22 +228,22 @@
                     x-transition:leave="ease-in duration-200"
                     x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                     x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                    class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-900 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-slate-200 dark:border-slate-800">
+                    class="relative transform overflow-hidden rounded-ds-lg bg-surface text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-line">
                     <div class="px-5 pb-4 pt-6 sm:p-6 sm:pb-4">
                         <div class="sm:flex sm:items-start">
                             <div
                                 class="mx-auto flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-900/30 sm:mx-0">
-                                <i class="fas fa-exclamation-triangle text-rose-600 dark:text-rose-500"></i>
+                                <x-icon name="alert-triangle" size="sm" class="text-rose-600 dark:text-rose-500" />
                             </div>
                             <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
-                                <h3 class="text-lg font-bold leading-6 text-slate-900 dark:text-white"
+                                <h3 class="text-lg font-bold leading-6 text-ink"
                                     id="modal-title">
                                     Delete User
                                 </h3>
                                 <div class="mt-2">
-                                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                                    <p class="text-sm text-ink-secondary">
                                         Are you sure you want to permanently delete
-                                        <strong x-text="userName" class="text-slate-900 dark:text-white"></strong>?
+                                        <strong x-text="userName" class="text-ink"></strong>?
                                         All of their data will be permanently removed. This action cannot be undone.
                                     </p>
                                 </div>
@@ -253,14 +251,14 @@
                         </div>
                     </div>
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/50 px-5 py-3.5 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-200 dark:border-slate-700">
+                        class="bg-subtle px-5 py-3.5 sm:flex sm:flex-row-reverse sm:px-6 border-t border-line">
                         <button type="button"
                             @click="@this.call('deleteUser', userToDelete); deleteModalOpen = false"
                             class="inline-flex w-full justify-center items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-500 sm:ml-3 sm:w-auto transition-colors">
-                            <i class="fas fa-trash-alt text-xs"></i> Yes, Delete User
+                            <x-icon name="trash-2" size="xs" /> Yes, Delete User
                         </button>
                         <button type="button" @click="deleteModalOpen = false"
-                            class="mt-2 sm:mt-0 inline-flex w-full justify-center rounded-xl bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-slate-300 shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 sm:w-auto transition-colors">
+                            class="mt-2 sm:mt-0 inline-flex w-full justify-center rounded-xl bg-surface px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-slate-300 shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 sm:w-auto transition-colors">
                             Cancel
                         </button>
                     </div>

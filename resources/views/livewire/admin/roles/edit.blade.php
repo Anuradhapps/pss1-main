@@ -6,15 +6,15 @@
 <div>
 <div class="mb-6 flex flex-wrap items-center justify-between">
     <a href="{{ route('admin.settings.roles.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition">
-        <i class="fas fa-arrow-left text-xs"></i> Roles
+        <x-icon name="arrow-left" size="xs" /> Roles
     </a>
-    <div class="text-sm text-slate-500 dark:text-slate-400">
+    <div class="text-sm text-ink-secondary">
         <span class="text-red-600">*</span> required fields
     </div>
 </div>
 
 <div
-    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+    class="rounded-ds-lg border border-slate-200 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
     <x-form wire:submit.prevent="update" method="put" class="space-y-6">
         <div class="mb-6 md:max-w-md">
             @if ($role?->label == 'Admin')
@@ -25,7 +25,7 @@
         </div>
 
         <div
-            class="space-y-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-inner transition-colors dark:border-slate-800 dark:bg-slate-950/40">
+            class="space-y-6 rounded-ds-lg border border-slate-200 bg-slate-50 p-4 shadow-inner transition-colors dark:border-slate-800 dark:bg-slate-950/40">
             @foreach ($modules as $module)
                 <div class="space-y-3">
                     <h3
@@ -34,7 +34,7 @@
                     </h3>
                     <div
                         class="overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors dark:border-slate-800 dark:bg-slate-900">
-                        <table class="min-w-full text-sm text-slate-700 dark:text-slate-300">
+                        <table class="min-w-full text-sm text-ink-secondary">
                             <thead
                                 class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
                                 <tr>
@@ -42,9 +42,9 @@
                                     <th class="px-4 py-3 text-center">Action</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tbody class="divide-y divide-line">
                                 @foreach ($permissionsByModule[$module] ?? [] as $perm)
-                                    <tr class="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                    <tr class="transition-colors hover:bg-canvas">
                                         <td class="px-4 py-3">{{ $perm->label }}</td>
                                         <td class="px-4 py-3 text-center">
                                             <input type="checkbox" wire:model="permission" value="{{ $perm->id }}"

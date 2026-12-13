@@ -3,21 +3,21 @@
 
         <!-- Header -->
         <div class="text-center space-y-1 mt-4">
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                <i class="fas fa-book-open text-4xl text-primary me-2"></i> National Pest Surveillance System
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+                <x-icon name="book-open" size="feature" class="text-primary me-2" /> National Pest Surveillance System
             </h1>
-            <p class="text-lg text-primary dark:text-emerald-400 font-medium tracking-wide">
+            <p class="text-lg text-primary font-medium tracking-wide">
                 User Manual & Guidance
             </p>
         </div>
 
         <!-- Introduction -->
         <section
-            class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+            class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 sm:p-8">
             <div class="flex items-center gap-3 mb-4">
-                <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">Introduction</h2>
+                <h2 class="text-2xl font-bold text-ink">Introduction</h2>
             </div>
-            <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+            <div class="space-y-4 text-ink-secondary leading-relaxed">
                 <p>This manual is designed to help Subject Matter Officers (SMOs) at Agrarian Service Centers use the
                     NPSS for effective rice pest monitoring across Sri Lanka.</p>
                 <p>The NPSS is a web-based platform that is user-friendly, accessible from any internet-connected
@@ -28,7 +28,7 @@
         <!-- Main Steps Header -->
         <div class="flex items-center gap-2">
             <div class="flex-grow h-px bg-slate-200 dark:bg-slate-800"></div>
-            <h2 class="text-2xl font-bold text-slate-900 dark:text-white px-4">Main Steps to Use NPSS</h2>
+            <h2 class="text-2xl font-bold text-ink px-4">Main Steps to Use NPSS</h2>
             <div class="flex-grow h-px bg-slate-200 dark:bg-slate-800"></div>
         </div>
 
@@ -36,20 +36,20 @@
 
             <!-- Step 1 -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                     <span
                         class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">1</span>
                     Accessing the System
                 </h3>
-                <ul class="list-disc list-inside space-y-2 text-slate-600 dark:text-slate-400 mb-6">
+                <ul class="list-disc list-inside space-y-2 text-ink-secondary mb-6">
                     <li>Open your web browser.</li>
                     <li>Visit: <a href="https://uat.pps.doa.gov.lk"
                             class="text-primary hover:underline font-medium">https://uat.pps.doa.gov.lk</a></li>
                     <li>Or scan the QR code below:</li>
                 </ul>
                 <div
-                    class="flex flex-col items-center p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                    class="flex flex-col items-center p-4 bg-subtle rounded-xl border border-slate-100 dark:border-slate-700">
                     <img src="{{ asset('images/qr.jpg') }}" alt="NPSS QR Code"
                         class="w-32 h-32 object-contain rounded-lg shadow-sm">
                     <p class="text-xs text-slate-500 mt-3 font-medium">NPSS QR Code</p>
@@ -58,12 +58,12 @@
 
             <!-- Account Access Alert -->
             <div
-                class="bg-primary/5 dark:bg-primary/10 rounded-2xl shadow-sm border border-primary/20 dark:border-primary/30 p-6 flex flex-col justify-center">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
-                    <i class="fas fa-lock text-primary"></i>
+                class="bg-primary/5 dark:bg-primary/10 rounded-ds-lg shadow-sm border border-primary/20 dark:border-primary/30 p-6 flex flex-col justify-center">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
+                    <x-icon name="lock" size="sm" class="text-primary" />
                     Account Access
                 </h3>
-                <div class="space-y-4 text-slate-600 dark:text-slate-400">
+                <div class="space-y-4 text-ink-secondary">
                     <p>If you <strong>already have an account</strong>, please <a href="{{ route('login') }}"
                             class="text-primary hover:underline font-semibold">log in here</a>.</p>
                     <p>If you <strong>do not have an account</strong> yet, you need to <a href="{{ route('register') }}"
@@ -74,13 +74,13 @@
 
             <!-- Step 2 -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                     <span
                         class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">2</span>
                     Registering an Account
                 </h3>
-                <ol class="list-decimal list-inside space-y-3 text-slate-600 dark:text-slate-400">
+                <ol class="list-decimal list-inside space-y-3 text-ink-secondary">
                     <li>Click <strong>Register</strong>.</li>
                     <li>Fill in the required details:
                         <ul class="list-disc ml-6 mt-2 space-y-1 text-sm">
@@ -95,13 +95,13 @@
 
             <!-- Step 3 -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                     <span
                         class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">3</span>
                     Logging In
                 </h3>
-                <ul class="list-disc list-inside space-y-3 text-slate-600 dark:text-slate-400">
+                <ul class="list-disc list-inside space-y-3 text-ink-secondary">
                     <li>Enter your registered Email and Password.</li>
                     <li>Click <strong>Login</strong> to access the Dashboard.</li>
                 </ul>
@@ -109,26 +109,26 @@
 
             <!-- Step 4 -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                     <span
                         class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">4</span>
                     Navigating the System
                 </h3>
-                <p class="text-slate-600 dark:text-slate-400">Tap the ☰ (three-bar) menu and select <strong
-                        class="text-slate-800 dark:text-slate-200">Collector</strong> to start data entry.</p>
+                <p class="text-ink-secondary">Tap the ☰ (three-bar) menu and select <strong
+                        class="text-ink">Collector</strong> to start data entry.</p>
             </div>
 
             <!-- Step 5 -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                     <span
                         class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">5</span>
                     Entering Collector Info
                 </h3>
-                <p class="text-slate-600 dark:text-slate-400 mb-3">On first login, fill the Collector Info Form:</p>
-                <ul class="list-disc list-inside ml-2 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                <p class="text-ink-secondary mb-3">On first login, fill the Collector Info Form:</p>
+                <ul class="list-disc list-inside ml-2 space-y-1 text-sm text-ink-secondary">
                     <li>Phone Number</li>
                     <li>Region: Provincial / Interprovincial / Mahaveli</li>
                     <li>Location: Province → District → ASC → AI Range → Village</li>
@@ -139,26 +139,26 @@
 
             <!-- Step 6 & 7 -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                    <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                         <span
                             class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">6</span>
                         Managing Data
                     </h3>
-                    <ul class="list-disc list-inside space-y-2 text-slate-600 dark:text-slate-400">
+                    <ul class="list-disc list-inside space-y-2 text-ink-secondary">
                         <li>Edit your collector information anytime.</li>
-                        <li>Navigate to <strong class="text-slate-800 dark:text-slate-200">Pest Data</strong> to input
+                        <li>Navigate to <strong class="text-ink">Pest Data</strong> to input
                             field observations.</li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-4">
+                    <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-4">
                         <span
                             class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm">7</span>
                         Adding Pest Data
                     </h3>
-                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                    <ul class="list-disc list-inside space-y-1 text-sm text-ink-secondary">
                         <li>Data Collecting Date & Growth Stage Code</li>
                         <li>Temperature & Rainy Days</li>
                         <li>Tillers SP1–SP10 (mandatory)</li>
@@ -169,19 +169,19 @@
 
             <!-- Mobile Shortcuts -->
             <div
-                class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 hover:shadow-md transition-shadow md:col-span-2">
-                <h3 class="flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white mb-6">
-                    <i class="fas fa-mobile-alt text-primary"></i>
+                class="bg-surface rounded-ds-lg shadow-sm border border-line p-6 hover:shadow-md transition-shadow md:col-span-2">
+                <h3 class="flex items-center gap-3 text-lg font-bold text-ink mb-6">
+                    <x-icon name="smartphone" size="sm" class="text-primary" />
                     Creating a Mobile Shortcut
                 </h3>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-100 dark:border-slate-700">
-                        <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-3 flex items-center gap-2">
-                            <i class="fab fa-android"></i> For Android (Chrome)
+                        class="bg-subtle p-5 rounded-xl border border-slate-100 dark:border-slate-700">
+                        <h4 class="font-bold text-primary mb-3 flex items-center gap-2">
+                            <x-icon name="smartphone" size="sm" /> For Android (Chrome)
                         </h4>
-                        <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-ink-secondary">
                             <li>Open Chrome and go to <a href="https://uat.pps.doa.gov.lk"
                                     class="text-primary hover:underline">uat.pps.doa.gov.lk</a></li>
                             <li>Tap the 3-dot menu (⋮)</li>
@@ -191,11 +191,11 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-100 dark:border-slate-700">
-                        <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-3 flex items-center gap-2">
-                            <i class="fab fa-apple"></i> For iPhone/iPad (Safari)
+                        class="bg-subtle p-5 rounded-xl border border-slate-100 dark:border-slate-700">
+                        <h4 class="font-bold text-primary mb-3 flex items-center gap-2">
+                            <x-icon name="smartphone" size="sm" /> For iPhone/iPad (Safari)
                         </h4>
-                        <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-ink-secondary">
                             <li>Open Safari and go to <a href="https://uat.pps.doa.gov.lk"
                                     class="text-primary hover:underline">uat.pps.doa.gov.lk</a></li>
                             <li>Tap the Share icon (box with up arrow)</li>
@@ -210,23 +210,23 @@
 
         <!-- Footer Credits -->
         <section
-            class="mt-12 p-8 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-b-3xl">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-slate-600 dark:text-slate-400">
+            class="mt-12 p-8 bg-slate-50 dark:bg-slate-900 border-t border-line rounded-b-3xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-ink-secondary">
                 <div class="space-y-2">
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
+                    <h3 class="text-base font-bold text-ink uppercase tracking-wider mb-3">
                         Prepared By</h3>
-                    <p><strong class="text-slate-800 dark:text-slate-200">Dhammika Sarathchandra</strong><br>Agriculture
+                    <p><strong class="text-ink">Dhammika Sarathchandra</strong><br>Agriculture
                         Instructor <br>National Plant Protection Service </p>
-                    <p><strong class="text-slate-800 dark:text-slate-200">Darsha Anuradha</strong><br>Lead Developer &
+                    <p><strong class="text-ink">Darsha Anuradha</strong><br>Lead Developer &
                         Technical Assistant<br>AFACI Project / National Plant Protection Service</p>
                 </div>
 
                 <div class="space-y-2">
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
+                    <h3 class="text-base font-bold text-ink uppercase tracking-wider mb-3">
                         Directed By</h3>
-                    <p><strong class="text-slate-800 dark:text-slate-200">Dr. K.M.D.W. Prabath
+                    <p><strong class="text-ink">Dr. K.M.D.W. Prabath
                             Nishantha</strong><br>Additional Director, National Plant Protection Service</p>
-                    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700">
+                    <div class="mt-6 pt-4 border-t border-line">
                         <p class="italic text-slate-500">Department of Agriculture<br>National Plant Protection
                             Service<br>Gannoruwa, Peradeniya – Sri Lanka</p>
                     </div>

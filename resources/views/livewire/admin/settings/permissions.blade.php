@@ -1,15 +1,15 @@
 <div
     class="min-h-screen bg-slate-50 p-6 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 space-y-6">
     <div class="text-center">
-        <h1 class="text-3xl font-bold text-slate-900 dark:text-white"><i class="fas fa-shield-alt text-green-400"></i>
+        <h1 class="text-3xl font-bold text-ink"><x-icon name="shield-check" size="sm" class="text-green-400" />
             Permissions</h1>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Create, update, and attach permissions to roles.</p>
+        <p class="mt-1 text-sm text-ink-secondary">Create, update, and attach permissions to roles.</p>
     </div>
 
     <div class="grid gap-4 md:grid-cols-[1.5fr_auto]">
         <div class="space-y-4">
             <div
-                class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+                class="rounded-ds-lg border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
                 <div class="grid gap-4 sm:grid-cols-3">
                     <div class="sm:col-span-2">
                         <x-form.input wire:model="search" label="Search" name="search" placeholder="Search permissions"
@@ -28,11 +28,11 @@
             </div>
 
             <div
-                class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+                class="rounded-ds-lg border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
                 <div class="mb-4 flex items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Permission Details</h2>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Create or edit a permission and attach it
+                        <h2 class="text-lg font-semibold text-ink">Permission Details</h2>
+                        <p class="text-sm text-ink-secondary">Create or edit a permission and attach it
                             to roles.</p>
                     </div>
                     <button wire:click="resetForm" type="button"
@@ -53,7 +53,7 @@
                         class="border-slate-300 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
 
                     <div class="space-y-2">
-                        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Attach Roles</p>
+                        <p class="text-sm font-medium text-ink">Attach Roles</p>
                         <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach ($roles as $role)
                                 <label
@@ -82,8 +82,8 @@
 
         <div class="space-y-4">
             <div
-                class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-                <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Permissions</h2>
+                class="rounded-ds-lg border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+                <h2 class="text-lg font-semibold text-ink">Permissions</h2>
                 <div class="mt-4 overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-700">
                         <thead
@@ -96,7 +96,7 @@
                                 <th class="px-4 py-3 text-left">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                        <tbody class="divide-y divide-line">
                             @forelse ($permissions as $permission)
                                 <tr
                                     class="bg-white transition hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800">
@@ -122,7 +122,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">
+                                    <td colspan="5" class="px-4 py-6 text-center text-ink-secondary">
                                         No permissions found.
                                     </td>
                                 </tr>

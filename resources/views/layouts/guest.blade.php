@@ -7,19 +7,18 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('images/LOGO.ico') }}" />
     <title>@yield('title', 'Welcome') - {{ config('app.name', 'NPSS') }}</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 
     <script>
-        // Force light mode for auth pages as requested
         document.documentElement.classList.remove('dark');
     </script>
 
-    <!-- Vite -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen text-slate-800 bg-slate-50 font-sans antialiased transition-colors duration-300">
-
+<body class="min-h-screen text-ink bg-canvas font-sans antialiased">
     <div class="font-sans antialiased">
         {{ $slot }}
     </div>

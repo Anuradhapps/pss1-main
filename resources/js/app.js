@@ -13,33 +13,33 @@ if (!window.Alpine) {
     Alpine.start();
 }
 
-// Unified NPSS Chart.js Design System
+// Unified NPSS Chart.js Design System (Forest Green + Deep Navy + Warm Neutral)
 window.NPSS_CHART_PALETTE = [
-    '#15803D', // Forest Emerald
-    '#0369A1', // Calm Navy-Blue
-    '#D97706', // Muted Amber
-    '#DC2626', // Refined Crimson
-    '#0F766E', // Deep Teal
-    '#475569', // Slate Charcoal
-    '#65A30D', // Leaf Lime
-    '#0284C7', // Sky Blue
+    '#176B50', // Primary Forest Green
+    '#172B3A', // Secondary Deep Navy
+    '#3478A5', // Semantic Info
+    '#B87922', // Semantic Warning
+    '#C34D4D', // Semantic Danger
+    '#25845A', // Semantic Success
+    '#68756F', // Secondary Warm Neutral
+    '#249B74', // Light Forest Accent
 ];
 
 window.NPSS_PEST_COLORS = {
-    thrips: '#0F766E',
-    gallMidge: '#D97706',
-    leaffolder: '#15803D',
-    yellowStemBorer: '#0369A1',
-    bphWbph: '#DC2626',
-    paddyBug: '#475569',
+    thrips: '#3478A5',
+    gallMidge: '#B87922',
+    leaffolder: '#176B50',
+    yellowStemBorer: '#172B3A',
+    bphWbph: '#C34D4D',
+    paddyBug: '#25845A',
 };
 
 function applyNpssChartDefaults() {
     if (typeof window.Chart === 'undefined') return;
     const isDark = document.documentElement.classList.contains('dark');
-    const textColor = isDark ? '#cbd5e1' : '#475569';
-    const titleColor = isDark ? '#f8fafc' : '#0f172a';
-    const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.22)';
+    const textColor = isDark ? '#A2B1AA' : '#68756F';
+    const titleColor = isDark ? '#EDF3F0' : '#202B28';
+    const gridColor = isDark ? 'rgba(38, 53, 48, 0.9)' : 'rgba(225, 232, 227, 0.9)';
 
     const d = window.Chart.defaults;
     d.font.family = "'Inter', system-ui, -apple-system, sans-serif";
@@ -97,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
             Object.values(window.Chart.instances).forEach((instance) => {
                 if (instance && typeof instance.update === 'function') {
                     const isDark = document.documentElement.classList.contains('dark');
-                    const textColor = isDark ? '#cbd5e1' : '#475569';
-                    const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.22)';
+                    const textColor = isDark ? '#A2B1AA' : '#68756F';
+                    const gridColor = isDark ? 'rgba(38, 53, 48, 0.9)' : 'rgba(225, 232, 227, 0.9)';
                     if (instance.options?.scales) {
                         Object.values(instance.options.scales).forEach((scale) => {
                             if (scale.ticks) scale.ticks.color = textColor;

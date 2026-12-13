@@ -1,9 +1,9 @@
-<div class="mx-auto p-2 bg-white dark:bg-slate-900">
+<div class="mx-auto p-2 bg-surface">
     <div class="mx-auto">
         <!-- Main Title Container -->
-        <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/50 overflow-hidden">
+        <div class="bg-surface/95 backdrop-blur-sm border border-line rounded-xl shadow-sm dark:shadow-slate-900/50 overflow-hidden">
             <!-- Gradient Header Bar -->
-            <div class="bg-gradient-to-r from-indigo-600 to-emerald-600 py-2 px-4">
+            <div class="bg-gradient-to-r from-primary to-emerald-600 py-2 px-4">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                     <!-- Main Title -->
                     <h1 class="text-xl md:text-2xl font-bold text-white tracking-tight">
@@ -24,16 +24,16 @@
 
                         <a href="{{ url('/') }}"
                             class="inline-flex items-center px-3 py-1 rounded-full bg-red-500 hover:bg-red-600 transition-colors duration-200 text-sm font-semibold text-white">
-                            <i class="fas fa-home mr-2"></i> Home
+                            <x-icon name="layout-dashboard" size="sm" class="mr-2" /> Home
                         </a>
                     </div>
                 </div>
             </div>
 
             <!-- Description Box -->
-            <div class="px-4  bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800">
+            <div class="px-4  bg-canvas border-t border-line">
                 <div class="prose prose-indigo max-w-none">
-                    <p class="text-slate-700 dark:text-slate-300 text-sm italic">
+                    <p class="text-ink-secondary text-sm italic">
                         Visualized weekly averages of pest damage intensity using a coded risk index (0-9 scale)
                         for field assessment.
                     </p>
@@ -49,11 +49,11 @@
         </div>
     </div>
     <!-- Header & Filters -->
-    <div x-data="{ open: true }" class="bg-white dark:bg-slate-900 rounded-xl shadow-sm dark:shadow-slate-900/50 border border-slate-200 dark:border-slate-800 my-2">
+    <div x-data="{ open: true }" class="bg-surface rounded-xl shadow-sm dark:shadow-slate-900/50 border border-line my-2">
         <!-- Header -->
         <div class="flex items-center justify-between px-4 border-b mb-2" @click="open = !open">
-            <h2 class="text-base font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2"
+            <h2 class="text-base font-semibold text-ink flex items-center gap-2">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2H3V4zM4 9h16l-1.5 11h-13L4 9z" />
@@ -63,7 +63,7 @@
 
             <!-- Toggle Button -->
             <button
-                class="flex items-center gap-1 text-xs font-medium text-primary bg-indigo-100 px-2 py-1 rounded-full  hover:text-primary transition">
+                class="flex items-center gap-1 text-xs font-medium text-primary bg-primary-light px-2 py-1 rounded-full  hover:text-primary transition">
                 <span x-show="open">Hide</span>
                 <span x-show="!open">Show</span>
                 <svg :class="{ 'rotate-180': !open }" class="w-4 h-4 transform transition-transform" fill="none"
@@ -78,13 +78,13 @@
             <div class="p-4 space-y-4">
                 <!-- District Selector -->
                 <div>
-                    <label for="districtSelect" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label for="districtSelect" class="block text-sm font-medium text-ink-secondary mb-1">
                         District
                     </label>
                     <select wire:model="districtId" id="districtSelect"
-                        class="block w-full pl-3 pr-10 py-2 text-base border border-slate-300 dark:border-slate-700 rounded-lg
+                        class="block w-full pl-3 pr-10 py-2 text-base border border-line-strong rounded-lg
                            focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary
-                           sm:text-sm bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 shadow-sm dark:shadow-slate-900/50">
+                           sm:text-sm bg-surface text-ink shadow-sm dark:shadow-slate-900/50">
                         <option value="0">All Districts</option>
                         @foreach ($districts as $district)
                         <option value="{{ $district->id }}">{{ $district->name }}</option>
@@ -94,7 +94,7 @@
 
                 <!-- Season Selector -->
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    <label class="block text-sm font-medium text-ink-secondary mb-1">
                         Season
                     </label>
                     <div
@@ -103,8 +103,8 @@
                             class="px-4 py-1.5 text-sm font-medium rounded-full whitespace-nowrap border
                                transition-all duration-200
                                {{ $selectedSeason == '0'
-                                   ? 'bg-primary text-white border-indigo-600 shadow'
-                                   : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700' }}">
+                                   ? 'bg-primary text-white border-primary/30 shadow'
+                                   : 'bg-surface text-ink-secondary hover:bg-subtle border-line-strong' }}">
                             All
                         </button>
                         @foreach ($seasons as $season)
@@ -112,8 +112,8 @@
                             class="px-4 py-1.5 text-sm font-medium rounded-full whitespace-nowrap border
                                    transition-all duration-200
                                    {{ $selectedSeason == $season->id
-                                       ? 'bg-primary text-white border-indigo-600 shadow'
-                                       : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700' }}">
+                                       ? 'bg-primary text-white border-primary/30 shadow'
+                                       : 'bg-surface text-ink-secondary hover:bg-subtle border-line-strong' }}">
                             {{ $season->name }}
                         </button>
                         @endforeach
@@ -126,9 +126,9 @@
     <!-- Metrics Dashboard - Compact Modern Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
         <!-- Time Period Card -->
-        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg p-3 shadow-sm dark:shadow-slate-900/50 border border-indigo-100">
+        <div class="bg-gradient-to-br from-primary to-secondary rounded-lg p-3 shadow-sm dark:shadow-slate-900/50 border border-indigo-100">
             <div class="flex items-center space-x-3">
-                <div class="p-2 rounded-md bg-white dark:bg-slate-900 shadow-sm dark:shadow-slate-900/50">
+                <div class="p-2 rounded-md bg-surface shadow-sm dark:shadow-slate-900/50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -136,8 +136,8 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-indigo-800 uppercase tracking-wider">Time Period</p>
-                    <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                    <p class="text-xs font-medium text-primary uppercase tracking-wider">Time Period</p>
+                    <p class="text-sm font-semibold text-ink">
                         @if (count($dates) > 0)
                         {{ \Carbon\Carbon::parse($dates[0])->format('M d, Y') }} -
                         {{ \Carbon\Carbon::parse(end($dates))->addDays(7)->format('M d, Y') }}
@@ -152,7 +152,7 @@
         <!-- Data Points Card -->
         <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-3 shadow-sm dark:shadow-slate-900/50 border border-green-100">
             <div class="flex items-center space-x-3">
-                <div class="p-2 rounded-md bg-white dark:bg-slate-900 shadow-sm dark:shadow-slate-900/50">
+                <div class="p-2 rounded-md bg-surface shadow-sm dark:shadow-slate-900/50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -161,7 +161,7 @@
                 </div>
                 <div>
                     <p class="text-xs font-medium text-green-800 uppercase tracking-wider">Data Points</p>
-                    <p class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
+                    <p class="text-sm font-semibold text-ink mt-0.5">
                         {{ count($dates) }} {{ \Illuminate\Support\Str::plural('week', count($dates)) }} tracked
                     </p>
                 </div>
@@ -169,18 +169,18 @@
         </div>
 
         <!-- Pests Tracked Card -->
-        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-3 shadow-sm dark:shadow-slate-900/50 border border-purple-100">
+        <div class="bg-gradient-to-br from-primary to-secondary rounded-lg p-3 shadow-sm dark:shadow-slate-900/50 border border-purple-100">
             <div class="flex items-center space-x-3">
-                <div class="p-2 rounded-md bg-white dark:bg-slate-900 shadow-sm dark:shadow-slate-900/50">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-600" fill="none"
+                <div class="p-2 rounded-md bg-surface shadow-sm dark:shadow-slate-900/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-purple-800 uppercase tracking-wider">Pest Species</p>
-                    <p class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
+                    <p class="text-xs font-medium text-primary uppercase tracking-wider">Pest Species</p>
+                    <p class="text-sm font-semibold text-ink mt-0.5">
                         {{ count($pestData) }} species monitored
                     </p>
                 </div>
@@ -191,34 +191,34 @@
 
     <!-- Loading State with Animation -->
     @if ($isLoading)
-    <div class="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800">
+    <div class="flex flex-col items-center justify-center p-8 bg-canvas rounded-xl border border-line">
         <div class="relative w-12 h-12 mb-4">
             <div
                 class="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin">
             </div>
             <div
-                class="absolute inset-1 rounded-full border-4 border-indigo-300 border-b-transparent animate-spin animation-delay-150">
+                class="absolute inset-1 rounded-full border-4 border-primary/30 border-b-transparent animate-spin animation-delay-150">
             </div>
         </div>
-        <p class="text-slate-600 dark:text-slate-400 font-medium">Loading pest monitoring data...</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">This may take a moment</p>
+        <p class="text-ink-secondary font-medium">Loading pest monitoring data...</p>
+        <p class="text-sm text-ink-secondary mt-1">This may take a moment</p>
     </div>
     @endif
 
     <!-- Chart Section with Enhanced UI -->
-    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm dark:shadow-slate-900/50 overflow-hidden">
+    <div class="bg-surface rounded-xl border border-line p-4 shadow-sm dark:shadow-slate-900/50 overflow-hidden">
         <!-- Chart Canvas with Glass Morphism Effect -->
         <div class="relative h-80 w-full bg-gradient-to-br from-gray-50 to-white rounded-lg overflow-hidden">
             <div class="absolute inset-0 backdrop-blur-sm bg-white/30 z-10 flex items-center justify-center"
                 id="chartOverlay" style="display: none;">
-                <div class="text-center p-6 bg-white/90 dark:bg-slate-900/90 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 max-w-xs">
+                <div class="text-center p-6 bg-surface/95 rounded-xl shadow-lg border border-line max-w-xs">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-primary mx-auto mb-3"
                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Interactive Chart</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Hover over data points for details. Click legend items to toggle
+                    <h3 class="font-semibold text-ink mb-1">Interactive Chart</h3>
+                    <p class="text-sm text-ink-secondary">Hover over data points for details. Click legend items to toggle
                         visibility.</p>
                 </div>
             </div>
@@ -227,7 +227,7 @@
 
         <!-- Enhanced Chart Controls -->
         <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-center space-x-2 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex items-center space-x-2 text-xs text-ink-secondary">
                 <button type="button" onclick="toggleChartHelp()"
                     class="p-1.5 rounded-full hover:bg-slate-300 dark:bg-slate-600 transition" title="Chart Help">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-900" fill="none"
@@ -241,7 +241,7 @@
 
             <div class="flex space-x-2">
                 <button type="button" onclick="resetZoom()"
-                    class="flex items-center space-x-1 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:bg-slate-950/50 transition shadow-sm dark:shadow-slate-900/50">
+                    class="flex items-center space-x-1 px-3 py-1.5 bg-surface border border-line-strong rounded-lg text-sm font-medium text-ink-secondary hover:bg-canvas transition shadow-sm dark:shadow-slate-900/50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -251,7 +251,7 @@
                 </button>
 
                 <button type="button" onclick="exportChart()"
-                    class="flex items-center space-x-1 px-3 py-1.5 bg-primary border border-indigo-700 rounded-lg text-sm font-medium text-white hover:bg-primary-hover transition shadow-sm dark:shadow-slate-900/50">
+                    class="flex items-center space-x-1 px-3 py-1.5 bg-primary border border-primary/30 rounded-lg text-sm font-medium text-white hover:bg-primary-hover transition shadow-sm dark:shadow-slate-900/50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

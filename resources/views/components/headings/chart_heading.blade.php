@@ -1,22 +1,20 @@
-@props(['title', 'description' => null, 'icon' => 'fas fa-chart-line', 'backRoute' => null, 'backText' => 'Back'])
+@props(['title', 'description' => null, 'icon' => 'trending-up', 'backRoute' => null, 'backText' => 'Back'])
 
-<div
-    {{ $attributes->merge([
-        'class' => 'mb-4 rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-slate-900',
-    ]) }}>
-    <div class="flex items-center justify-between gap-3 px-5 py-4">
-        <div class="flex min-w-0 items-center gap-3.5">
-            <div
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15 dark:bg-emerald-500/15 dark:text-emerald-400">
-                <i class="{{ $icon }} text-base" aria-hidden="true"></i>
+<div {{ $attributes->merge([
+    'class' => 'mb-6 rounded-ds-lg border border-line bg-surface shadow-ds-xs',
+]) }}>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5">
+        <div class="flex min-w-0 items-center gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-ds-md bg-primary-light text-primary border border-primary/15">
+                <x-icon :name="$icon" size="lg" />
             </div>
 
             <div class="min-w-0">
-                <h1 class="truncate text-lg sm:text-xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
+                <h1 class="truncate text-xl sm:text-2xl font-bold leading-tight tracking-tight text-ink">
                     {{ $title }}
                 </h1>
                 @if ($description)
-                    <p class="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
+                    <p class="mt-1 text-[13px] text-ink-secondary truncate">
                         {{ $description }}
                     </p>
                 @endif
@@ -25,8 +23,8 @@
 
         @if ($backRoute)
             <a href="{{ route($backRoute) }}"
-                class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
-                <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+                class="inline-flex shrink-0 items-center justify-center gap-2 h-10 rounded-ds-md border border-line-strong bg-surface px-4 text-sm font-medium text-ink shadow-ds-xs transition-colors hover:bg-subtle">
+                <x-icon name="arrow-left" size="sm" />
                 <span>{{ $backText }}</span>
             </a>
         @endif

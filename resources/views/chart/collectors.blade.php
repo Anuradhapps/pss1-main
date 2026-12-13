@@ -30,7 +30,7 @@
                                    rounded-xl bg-orange-100 text-orange-600
                                    dark:bg-orange-500/10 dark:text-orange-400">
 
-                            <i class="fas fa-user text-sm"></i>
+                            <x-icon name="user" size="sm" />
 
                         </div>
 
@@ -39,7 +39,7 @@
 
                             <p
                                 class="truncate text-sm font-semibold
-                                      text-slate-800 dark:text-slate-100">
+                                      text-ink">
                                 {{ $collector->user->name }}
                             </p>
 
@@ -47,7 +47,7 @@
 
                                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
 
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                                <span class="text-[11px] text-ink-secondary">
                                     Collector
                                 </span>
 
@@ -71,10 +71,7 @@
 
                         <span>View</span>
 
-                        <i
-                            class="fas fa-arrow-right text-[10px]
-                                  transition-transform duration-200
-                                  group-hover:translate-x-0.5"></i>
+                        <x-icon name="arrow-right" size="sm" class="text-[10px] transition-transform duration-200 group-hover:translate-x-0.5" />
 
                     </a>
 
@@ -87,7 +84,7 @@
             <!-- Empty State -->
             <div
                 class="flex min-h-[250px] flex-col items-center justify-center
-                       rounded-2xl border border-dashed
+                       rounded-ds-lg border border-dashed
                        border-slate-300 bg-white px-4
                        dark:border-slate-700 dark:bg-slate-900">
 
@@ -96,15 +93,15 @@
                            rounded-full bg-slate-100 text-slate-400
                            dark:bg-slate-800 dark:text-slate-500">
 
-                    <i class="fas fa-users text-lg"></i>
+                    <x-icon name="users" size="lg" />
 
                 </div>
 
-                <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                <h3 class="text-sm font-semibold text-ink">
                     No collectors found
                 </h3>
 
-                <p class="mt-1 text-center text-xs text-slate-500 dark:text-slate-400">
+                <p class="mt-1 text-center text-xs text-ink-secondary">
                     There are currently no collectors available to display.
                 </p>
 

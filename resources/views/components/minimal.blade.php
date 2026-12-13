@@ -34,11 +34,11 @@
     </style>
 </head>
 
-<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+<body class="min-h-screen bg-canvas text-ink font-sans antialiased transition-colors duration-200">
     <!-- Subtle Loader -->
     <div id="pageLoader"
         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xs transition-opacity duration-200">
-        <div class="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 dark:border-slate-800 border-t-primary"></div>
+        <div class="animate-spin rounded-full h-10 w-10 border-2 border-line border-t-primary"></div>
     </div>
 
     <div class="min-h-screen flex flex-col">

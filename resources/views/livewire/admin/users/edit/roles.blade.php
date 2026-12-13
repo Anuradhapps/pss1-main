@@ -1,8 +1,8 @@
 <div>
     <x-2col>
         <x-slot name="left">
-            <h3 class="mb-3 text-2xl font-semibold text-slate-900 dark:text-white">Roles</h3>
-            <p class="max-w-md leading-relaxed text-slate-600 dark:text-slate-400">
+            <h3 class="mb-3 text-2xl font-semibold text-ink">Roles</h3>
+            <p class="max-w-md leading-relaxed text-ink-secondary">
                 Turn roles on and off. Disabled roles will disable the user's permissions.
             </p>
         </x-slot>

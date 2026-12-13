@@ -9,7 +9,7 @@
     $activeDistricts = $selectedDistrictModel ? collect([$selectedDistrictModel]) : $districts;
 @endphp
 
-<div class="space-y-5 text-slate-800 dark:text-slate-100">
+<div class="space-y-5 text-ink">
 
     <x-headings.top-heading title="{{ $province->name }} Province Dashboard" subtitle="Provincial Director of Agriculture — Surveillance Overview" icon="fas fa-map-location-dot" />
 
@@ -18,8 +18,8 @@
         {{-- ============================= PEST DENSITY ============================= --}}
         <section aria-label="Pest monitoring"
             class="bg-white/80 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/60">
-            <p class="text-[11px] ps-1 font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Pest Monitoring : <span class="text-[10px] text-slate-500 dark:text-slate-400">Last 7 days</span>
+            <p class="text-[11px] ps-1 font-semibold uppercase tracking-wider text-ink-secondary">
+                Pest Monitoring : <span class="text-[10px] text-ink-secondary">Last 7 days</span>
             </p>
 
             @foreach ($activeDistricts as $dst)
@@ -29,7 +29,7 @@
                         class="mb-3 flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-100 px-3 py-2.5 dark:border-emerald-900/50 dark:bg-emerald-950/40">
                         <div
                             class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm">
-                            <i class="fas fa-bug text-sm"></i>
+                            <x-icon name="bug" size="sm" />
                         </div>
                         <div>
                             <h2 class="text-sm font-bold text-emerald-900 dark:text-emerald-100">{{ $dst->name }}
@@ -44,7 +44,7 @@
         {{-- ============================= QUICK STATS ============================= --}}
         <section aria-labelledby="stats-heading">
             <p id="stats-heading"
-                class="mb-3 ps-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                class="mb-3 ps-1 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                 Overview
             </p>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -55,20 +55,20 @@
 
         {{-- ============================= FILTERS + USER TABLE ============================= --}}
         <section aria-labelledby="collectors-heading"
-            class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-xl shadow-slate-200/50 backdrop-blur-md transition-colors duration-300 dark:border-slate-800/80 dark:bg-slate-900/80 dark:shadow-none sm:p-5">
+            class="rounded-ds-lg border border-slate-200/80 bg-white/90 p-4 shadow-xl shadow-slate-200/50 backdrop-blur-md transition-colors duration-300 dark:border-slate-800/80 dark:bg-slate-900/80 dark:shadow-none sm:p-5">
 
             <div class="flex flex-col gap-4">
                 <div class="flex items-center gap-3 shrink-0">
                     <div
                         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
-                        <i class="fa-solid fa-users text-lg"></i>
+                        <x-icon name="users" size="lg" />
                     </div>
                     <div class="flex items-center gap-2">
                         <h2 id="collectors-heading"
-                            class="truncate text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-base">
+                            class="truncate text-sm font-bold tracking-tight text-ink sm:text-base">
                             Users in {{ ucfirst(strtolower($displayLocationName)) }}
                         </h2>
-                        <span class="hidden text-xs text-slate-400 dark:text-slate-500 sm:inline">
+                        <span class="hidden text-xs text-ink-muted sm:inline">
                             • Filter and manage records
                         </span>
                     </div>
@@ -79,11 +79,11 @@
                     <div class="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:min-w-[280px] lg:basis-[280px]">
                         <div>
                             <label for="search-name"
-                                class="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">Name</label>
+                                class="mb-1 block text-[11px] font-medium text-ink-secondary">Name</label>
                             <div class="relative">
                                 <span
                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400">
-                                    <i class="fas fa-search text-[10px]"></i>
+                                    <x-icon name="search" size="sm" class="text-[10px]" />
                                 </span>
                                 <input id="search-name" type="text" wire:model.debounce.500ms="search"
                                     placeholder="Search name..."
@@ -93,11 +93,11 @@
 
                         <div>
                             <label for="search-phone"
-                                class="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">Phone</label>
+                                class="mb-1 block text-[11px] font-medium text-ink-secondary">Phone</label>
                             <div class="relative">
                                 <span
                                     class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-slate-400">
-                                    <i class="fas fa-phone text-[10px]"></i>
+                                    <x-icon name="phone" size="sm" class="text-[10px]" />
                                 </span>
                                 <input id="search-phone" type="number" inputmode="numeric"
                                     wire:model.live.debounce.500ms="searchNumber" placeholder="Search phone..."
@@ -111,7 +111,7 @@
                     <div class="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-3 lg:min-w-[360px] lg:basis-[360px]">
                         <div>
                             <label for="filter-district"
-                                class="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">District</label>
+                                class="mb-1 block text-[11px] font-medium text-ink-secondary">District</label>
                             <select id="filter-district" wire:model.live="selectedDistrict"
                                 class="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/50 px-2.5 text-xs text-slate-800 outline-none transition duration-150 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800">
                                 <option value="">All Districts</option>
@@ -123,7 +123,7 @@
 
                         <div>
                             <label for="filter-ai-range"
-                                class="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">AI
+                                class="mb-1 block text-[11px] font-medium text-ink-secondary">AI
                                 Range</label>
                             <select id="filter-ai-range" wire:model.live="selectedAiRange"
                                 class="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/50 px-2.5 text-xs text-slate-800 outline-none transition duration-150 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800">
@@ -136,7 +136,7 @@
 
                         <div>
                             <label for="filter-season"
-                                class="mb-1 block text-[11px] font-medium text-slate-600 dark:text-slate-300">Season</label>
+                                class="mb-1 block text-[11px] font-medium text-ink-secondary">Season</label>
                             <select id="filter-season" wire:model.live="selectedSeason"
                                 class="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/50 px-2.5 text-xs text-slate-800 outline-none transition duration-150 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-slate-800/50 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800">
                                 <option value="">All Seasons</option>
@@ -152,14 +152,14 @@
                     <div class="flex shrink-0 gap-1.5 sm:w-auto">
                         <button wire:click="resetFilters" title="Reset all filters"
                             class="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-400/20 sm:flex-none dark:border-slate-700/80 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-white">
-                            <i class="fas fa-rotate-left text-[10px] text-slate-400"></i>
+                            <x-icon name="rotate-ccw" size="sm" class="text-[10px] text-slate-400" />
                             <span>Reset</span>
                         </button>
 
                         <div class="group relative flex-1 sm:flex-none">
                             <button wire:click="downloadCollectorsList" aria-label="Export collector list"
                                 class="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 active:scale-95 sm:w-auto">
-                                <i class="fas fa-download text-[10px]"></i>
+                                <x-icon name="download" size="sm" class="text-[10px]" />
                                 <span>Export</span>
                             </button>
                             <span
@@ -173,18 +173,18 @@
 
             {{-- Desktop Table --}}
             <div
-                class="relative mt-5 overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-800/80 hidden sm:block">
+                class="relative mt-5 overflow-x-auto rounded-xl border border-line/80 hidden sm:block">
                 <div wire:loading.flex
                     wire:target="search, searchNumber, selectedDistrict, selectedAiRange, selectedSeason"
                     class="absolute inset-0 z-10 items-center justify-center bg-white/50 backdrop-blur-[1px] dark:bg-slate-900/50">
                     <div
                         class="flex items-center gap-2 rounded-full bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur dark:bg-slate-100 dark:text-slate-900">
-                        <i class="fas fa-spinner fa-spin text-emerald-400 dark:text-emerald-600"></i>
+                        <x-icon name="loader-2" size="sm" class="animate-spin text-emerald-400 dark:text-emerald-600" />
                         Updating...
                     </div>
                 </div>
 
-                <table class="w-full text-left text-xs text-slate-600 dark:text-slate-300 min-w-[750px]">
+                <table class="w-full text-left text-xs text-ink-secondary min-w-[750px]">
                     <thead
                         class="border-b border-slate-200/80 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800/80 dark:bg-slate-900/60 dark:text-slate-400">
                         <tr>
@@ -200,14 +200,14 @@
                         @foreach ($filteredCollectors as $collector)
                             <tr class="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
                                 <td
-                                    class="whitespace-nowrap px-4 py-2.5 font-medium text-slate-900 dark:text-slate-100">
+                                    class="whitespace-nowrap px-4 py-2.5 font-medium text-ink">
                                     <div class="flex items-center gap-2.5">
                                         <span
                                             class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-[11px] font-bold text-emerald-600 ring-1 ring-emerald-500/20 dark:bg-emerald-500/20 dark:text-emerald-400">
                                             {{ strtoupper(substr($collector->user->name ?? 'N', 0, 1)) }}
                                         </span>
                                         <div>
-                                            <div class="font-semibold text-slate-900 dark:text-slate-100">
+                                            <div class="font-semibold text-ink">
                                                 {{ $collector->user->name ?? 'N/A' }}</div>
                                         </div>
                                     </div>
@@ -218,7 +218,7 @@
                                         {{ $districts->firstWhere('id', $collector->district)->name ?? 'N/A' }}
                                     </span>
                                 </td>
-                                <td class="whitespace-nowrap px-4 py-2.5 text-slate-600 dark:text-slate-300">
+                                <td class="whitespace-nowrap px-4 py-2.5 text-ink-secondary">
                                     {{ $collector->getAiRange->name ?? 'N/A' }}
                                 </td>
                                 <td class="whitespace-nowrap px-4 py-2.5">
@@ -228,13 +228,13 @@
                                     </span>
                                 </td>
                                 <td
-                                    class="whitespace-nowrap px-4 py-2.5 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                                    class="whitespace-nowrap px-4 py-2.5 text-ink-secondary font-mono text-[11px]">
                                     {{ $collector->phone_no ?? 'N/A' }}
                                 </td>
                                 <td class="whitespace-nowrap px-4 py-2.5 text-right">
                                     <button wire:click="viewCollector({{ $collector->id }})"
                                         class="inline-flex items-center gap-1 rounded-md bg-sky-500/10 px-2.5 py-1 text-xs font-semibold text-sky-600 transition hover:bg-sky-600 hover:text-white dark:bg-sky-500/20 dark:text-sky-400 dark:hover:bg-sky-500 dark:hover:text-white">
-                                        <i class="fa-regular fa-eye text-[11px]"></i>
+                                        <x-icon name="eye" size="sm" class="text-[11px]" />
                                         View
                                     </button>
                                 </td>
@@ -245,9 +245,9 @@
 
                 @if ($filteredCollectors->count() === 0)
                     <div
-                        class="flex flex-col items-center justify-center gap-1.5 py-8 text-center text-slate-400 dark:text-slate-500">
-                        <i class="fas fa-user-slash text-base"></i>
-                        <p class="text-xs font-medium text-slate-600 dark:text-slate-300">No collectors found</p>
+                        class="flex flex-col items-center justify-center gap-1.5 py-8 text-center text-ink-muted">
+                        <x-icon name="user-x" size="md" />
+                        <p class="text-xs font-medium text-ink-secondary">No collectors found</p>
                     </div>
                 @endif
             </div>
@@ -267,10 +267,10 @@
                                 {{ strtoupper(substr($collector->user->name ?? 'N', 0, 1)) }}
                             </span>
                             <div class="min-w-0 flex-1">
-                                <h3 class="truncate text-xs font-bold text-slate-900 dark:text-white">
+                                <h3 class="truncate text-xs font-bold text-ink">
                                     {{ $collector->user->name ?? 'N/A' }}
                                 </h3>
-                                <p class="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                <p class="truncate font-mono text-[11px] text-ink-secondary">
                                     {{ $collector->phone_no ?? 'N/A' }}
                                 </p>
                             </div>
@@ -280,19 +280,19 @@
                             class="grid grid-cols-2 gap-1.5 rounded-lg bg-slate-50/80 p-2.5 text-[11px] dark:bg-slate-800/40">
                             <div>
                                 <span class="text-[9px] uppercase tracking-wider text-slate-400">District</span>
-                                <p class="font-medium text-slate-700 dark:text-slate-200">
+                                <p class="font-medium text-ink">
                                     {{ $districts->firstWhere('id', $collector->district)->name ?? 'N/A' }}
                                 </p>
                             </div>
                             <div>
                                 <span class="text-[9px] uppercase tracking-wider text-slate-400">AI Range</span>
-                                <p class="font-medium text-slate-700 dark:text-slate-200">
+                                <p class="font-medium text-ink">
                                     {{ $collector->getAiRange->name ?? 'N/A' }}
                                 </p>
                             </div>
-                            <div class="col-span-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+                            <div class="col-span-2 pt-1 border-t border-line">
                                 <span class="text-[9px] uppercase tracking-wider text-slate-400">Season</span>
-                                <p class="font-medium text-emerald-600 dark:text-emerald-400">
+                                <p class="font-medium text-primary">
                                     {{ $collector->riceSeason->name ?? 'N/A' }}
                                 </p>
                             </div>
@@ -300,15 +300,15 @@
 
                         <button wire:click="viewCollector({{ $collector->id }})"
                             class="mt-2.5 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-sky-600 text-xs font-semibold text-white shadow-sm transition hover:bg-sky-500 focus:outline-none">
-                            <i class="fa-regular fa-eye text-xs"></i>
+                            <x-icon name="eye" size="xs" />
                             View Collector
                         </button>
                     </div>
                 @empty
                     <div
                         class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 py-8 text-center text-slate-400 dark:border-slate-800 dark:bg-slate-900/40">
-                        <i class="fas fa-user-slash text-base"></i>
-                        <p class="text-xs font-medium text-slate-600 dark:text-slate-300">No collectors found</p>
+                        <x-icon name="user-x" size="md" />
+                        <p class="text-xs font-medium text-ink-secondary">No collectors found</p>
                     </div>
                 @endforelse
 
@@ -326,18 +326,17 @@
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
-                <x-dd.card title="🏆 Top Collectors"
-                    class="border border-slate-200 bg-white/80 text-slate-800 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/60 dark:text-white">
+                <x-dd.card title="Top Collectors" icon="award">
                     <div class="mb-4">
                         <h2 class="text-base font-semibold text-emerald-400">By Data Count &gt; 0</h2>
-                        <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        <div class="mt-1 text-xs text-ink-secondary">
                             @if ($filteredCollectorsBy->isNotEmpty())
-                                <span class="font-medium text-slate-700 dark:text-slate-200">
+                                <span class="font-medium text-ink">
                                     {{ $selectedSeasonName ?? 'All Seasons' }} &middot;
                                     {{ $displayLocationName }}
                                 </span>
                             @else
-                                <span class="font-medium text-slate-700 dark:text-slate-200">No collectors
+                                <span class="font-medium text-ink">No collectors
                                     available</span>
                             @endif
                         </div>
@@ -351,7 +350,7 @@
                                         'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                                         'bg-amber-400/20 text-amber-700 dark:text-amber-300' =>
                                             $loop->iteration === 1,
-                                        'bg-slate-300/20 text-slate-700 dark:text-slate-200' =>
+                                        'bg-slate-300/20 text-ink' =>
                                             $loop->iteration === 2,
                                         'bg-orange-700/25 text-orange-600 dark:text-orange-400' =>
                                             $loop->iteration === 3,
@@ -360,14 +359,14 @@
                                     ])>
                                         {{ $loop->iteration }}
                                     </span>
-                                    <span class="truncate text-slate-700 dark:text-slate-200">
+                                    <span class="truncate text-ink">
                                         {{ $collector->user->name ?? 'Unnamed Collector' }}
-                                        <span class="text-slate-500 dark:text-slate-400">&middot;
+                                        <span class="text-ink-secondary">&middot;
                                             {{ $collector->getAiRange->name ?? 'Unnamed Ai' }}</span>
                                     </span>
                                 </div>
                                 <span
-                                    class="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                    class="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-primary">
                                     {{ $collector->common_data_collect_count ?? 0 }} entries
                                 </span>
                             </li>
@@ -377,32 +376,30 @@
                     </ul>
                 </x-dd.card>
 
-                <x-dd.card title="📝 Recent Activities"
-                    class="border border-slate-200 bg-white/80 text-slate-800 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/60 dark:text-white">
+                <x-dd.card title="Recent Activities" icon="history">
                     <ul class="divide-y divide-slate-200 text-sm dark:divide-slate-800">
                         @forelse ($recentActivities as $activity)
                             <li class="flex items-start gap-3 py-2.5">
                                 <span
                                     class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-sky-400">
-                                    <i class="fas fa-clock text-xs"></i>
+                                    <x-icon name="clock" size="xs" />
                                 </span>
-                                <p class="min-w-0 text-slate-600 dark:text-slate-300">
+                                <p class="min-w-0 text-ink-secondary">
                                     <strong
-                                        class="text-slate-900 dark:text-white">{{ $activity->user->name ?? 'N/A' }}</strong>
+                                        class="text-ink">{{ $activity->user->name ?? 'N/A' }}</strong>
                                     {{ $activity->title }}
                                     <span
-                                        class="block text-xs text-slate-500 dark:text-slate-400">{{ $activity->created_at->diffForHumans() }}</span>
+                                        class="block text-xs text-ink-secondary">{{ $activity->created_at->diffForHumans() }}</span>
                                 </p>
                             </li>
                         @empty
-                            <li class="py-3 text-slate-500 dark:text-slate-400">No recent activities found.</li>
+                            <li class="py-3 text-ink-secondary">No recent activities found.</li>
                         @endforelse
                     </ul>
                 </x-dd.card>
 
                 <div class="lg:col-span-2">
-                    <x-dd.card title="📌 All Collectors in {{ $displayLocationName }}"
-                        class="border border-slate-200 bg-white/80 text-slate-800 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/60 dark:text-white">
+                    <x-dd.card title="All Collectors in {{ $displayLocationName }}" icon="map-pin">
                         <div class="overflow-hidden rounded-lg">
                             <livewire:map-view :collectors="$this->collectors" />
                         </div>
@@ -424,86 +421,86 @@
             wire:key="modal-{{ $selectedCollector->id }}">
 
             <div
-                class="flex flex-col w-full sm:w-auto sm:max-w-2xl max-h-[85dvh] sm:max-h-[90dvh] rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+                class="flex flex-col w-full sm:w-auto sm:max-w-2xl max-h-[85dvh] sm:max-h-[90dvh] rounded-t-2xl sm:rounded-ds-lg border border-line bg-surface shadow-2xl overflow-hidden">
 
                 <div
-                    class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex-shrink-0">
+                    class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-line bg-subtle flex-shrink-0">
                     <div class="flex items-center gap-3">
                         <div
                             class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-green-600 text-white shadow-md shadow-green-500/30 flex-shrink-0">
-                            <i class="fas fa-user text-sm"></i>
+                            <x-icon name="user" size="sm" />
                         </div>
                         <div class="min-w-0">
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
+                            <h2 class="text-base sm:text-lg font-bold text-ink truncate">
                                 Collector Profile
                             </h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                            <p class="text-xs text-ink-secondary">
                                 {{ $selectedCollector->user->name ?? 'N/A' }}
                             </p>
                         </div>
                     </div>
                     <button wire:click="closeModal" type="button"
-                        class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex-shrink-0 ml-2">
-                        <i class="fas fa-xmark text-lg"></i>
+                        class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-subtle transition-all flex-shrink-0 ml-2">
+                        <x-icon name="x" size="lg" />
                     </button>
                 </div>
 
                 <div class="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 space-y-5">
 
                     <div
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
+                        class="flex items-center gap-4 p-4 bg-subtle rounded-xl border border-line">
                         <div
                             class="w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-green-500/30 flex-shrink-0">
                             {{ strtoupper(substr($selectedCollector->user->name ?? 'N', 0, 1)) }}
                         </div>
                         <div class="min-w-0 flex-1">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white truncate">
+                            <h3 class="text-lg font-bold text-ink truncate">
                                 {{ $selectedCollector->user->name ?? 'N/A' }}</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400">
+                            <p class="text-sm text-ink-secondary">
                                 {{ $selectedCollector->user->email ?? 'N/A' }}</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div
-                            class="p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            class="p-4 bg-surface/50 border border-line rounded-xl">
                             <div class="flex items-center gap-2 mb-2">
-                                <i class="fas fa-map-marker-alt text-blue-500 text-xs"></i>
+                                <x-icon name="map-pin" size="xs" class="text-blue-500" />
                                 <span
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">AI
+                                    class="text-xs font-medium text-ink-secondary uppercase tracking-wider">AI
                                     Range</span>
                             </div>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                            <p class="text-sm font-semibold text-ink">
                                 {{ $selectedCollector->getAiRange->name ?? 'N/A' }}</p>
                         </div>
                         <div
-                            class="p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            class="p-4 bg-surface/50 border border-line rounded-xl">
                             <div class="flex items-center gap-2 mb-2">
-                                <i class="fas fa-seedling text-green-500 text-xs"></i>
+                                <x-icon name="sprout" size="xs" class="text-green-500" />
                                 <span
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Season</span>
+                                    class="text-xs font-medium text-ink-secondary uppercase tracking-wider">Season</span>
                             </div>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                            <p class="text-sm font-semibold text-ink">
                                 {{ $selectedCollector->riceSeason->name ?? 'N/A' }}</p>
                         </div>
                         <div
-                            class="p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            class="p-4 bg-surface/50 border border-line rounded-xl">
                             <div class="flex items-center gap-2 mb-2">
-                                <i class="fas fa-phone text-amber-500 text-xs"></i>
+                                <x-icon name="phone" size="xs" class="text-amber-500" />
                                 <span
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phone</span>
+                                    class="text-xs font-medium text-ink-secondary uppercase tracking-wider">Phone</span>
                             </div>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                            <p class="text-sm font-semibold text-ink">
                                 {{ $selectedCollector->phone_no ?? 'N/A' }}</p>
                         </div>
                         <div
-                            class="p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            class="p-4 bg-surface/50 border border-line rounded-xl">
                             <div class="flex items-center gap-2 mb-2">
-                                <i class="fas fa-database text-purple-500 text-xs"></i>
+                                <x-icon name="database" size="xs" class="text-primary" />
                                 <span
-                                    class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Entries</span>
+                                    class="text-xs font-medium text-ink-secondary uppercase tracking-wider">Entries</span>
                             </div>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                            <p class="text-sm font-semibold text-ink">
                                 {{ $selectedCollector->commonDataCollect->count() }}</p>
                         </div>
                     </div>
@@ -513,23 +510,23 @@
                             <div
                                 class="flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 flex-shrink-0">
-                                    <i class="fas fa-inbox text-sm"></i>
+                                    class="w-10 h-10 rounded-full bg-warning-light flex items-center justify-center text-warning flex-shrink-0">
+                                    <x-icon name="inbox" size="sm" />
                                 </div>
                                 <div>
                                     <p class="text-sm font-semibold text-amber-800 dark:text-amber-300">No Data
                                         Submitted</p>
-                                    <p class="text-xs text-amber-600 dark:text-amber-400 mt-0.5">This collector has not
+                                    <p class="text-xs text-warning mt-0.5">This collector has not
                                         submitted any data for this season.</p>
                                 </div>
                             </div>
                         @else
                             <div class="flex items-center gap-3 mb-4">
                                 <div
-                                    class="flex items-center justify-center w-8 h-8 rounded-lg bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-400">
-                                    <i class="fas fa-calendar-days text-sm"></i>
+                                    class="flex items-center justify-center w-8 h-8 rounded-lg bg-green-100 dark:bg-green-500/20 text-primary">
+                                    <x-icon name="calendar" size="sm" />
                                 </div>
-                                <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                                <h3 class="text-sm font-bold text-ink uppercase tracking-wider">
                                     Data Collection Timeline</h3>
                                 <span
                                     class="ml-auto inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400">
@@ -539,7 +536,7 @@
                             <div class="space-y-3">
                                 @foreach ($selectedCollector->commonDataCollect as $entry)
                                     <div
-                                        class="flex items-start gap-3 p-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-green-300 dark:hover:border-green-700 transition-all group">
+                                        class="flex items-start gap-3 p-4 bg-surface/50 border border-line rounded-xl hover:border-green-300 dark:hover:border-green-700 transition-all group">
                                         <div
                                             class="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-green-500/20 flex-shrink-0">
                                             {{ $loop->iteration }}
@@ -547,15 +544,15 @@
                                         <div class="flex-1 min-w-0">
                                             <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
                                                 <div
-                                                    class="flex items-center gap-1.5 text-sm text-slate-700 dark:text-slate-300">
-                                                    <i class="fas fa-seedling text-green-500 text-xs"></i>
+                                                    class="flex items-center gap-1.5 text-sm text-ink-secondary">
+                                                    <x-icon name="sprout" size="xs" class="text-green-500" />
                                                     <span class="font-medium">Field Date:</span>
                                                     <span>{{ $entry->c_date }}</span>
                                                 </div>
                                             </div>
                                             <p
-                                                class="text-xs text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-1.5">
-                                                <i class="fas fa-clock text-[10px]"></i>
+                                                class="text-xs text-ink-muted mt-1 flex items-center gap-1.5">
+                                                <x-icon name="clock" size="sm" class="text-[10px]" />
                                                 Submitted
                                                 {{ \Carbon\Carbon::parse($entry->created_at)->diffForHumans() }}
                                                 &bull;
@@ -570,9 +567,9 @@
                 </div>
 
                 <div
-                    class="flex items-center justify-end px-4 sm:px-6 py-3 sm:py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex-shrink-0">
+                    class="flex items-center justify-end px-4 sm:px-6 py-3 sm:py-4 border-t border-line bg-subtle flex-shrink-0">
                     <button wire:click="closeModal" type="button"
-                        class="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shadow-sm">
+                        class="px-5 py-2.5 rounded-xl text-sm font-medium text-ink-secondary bg-surface border border-line-strong hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shadow-sm">
                         Close
                     </button>
                 </div>

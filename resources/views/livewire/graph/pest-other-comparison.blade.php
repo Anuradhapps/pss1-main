@@ -2,20 +2,20 @@
 
     <!-- Title Card -->
     <div
-        class="bg-white/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg overflow-hidden">
+        class="bg-white/95 backdrop-blur-md border border-line rounded-ds-lg shadow-lg overflow-hidden">
         <!-- Gradient Header -->
         <div
-            class="bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500 px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            class="bg-gradient-to-r from-primary via-sky-500 to-emerald-500 px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight drop-shadow">
                 Rice Variety & Pest
             </h1>
             <a href="{{ url('/') }}"
                 class="inline-flex items-center px-4 py-2 rounded-full bg-red-500 hover:bg-red-600 transition-colors duration-200 text-sm font-semibold text-white shadow-md">
-                <i class="fas fa-home mr-2"></i> Home
+                <x-icon name="layout-dashboard" size="sm" class="mr-2" /> Home
             </a>
         </div>
-        <div class="px-6 py-3 bg-slate-50 dark:bg-slate-950/50 border-t">
-            <p class="text-slate-700 dark:text-slate-300 text-sm italic tracking-wide">
+        <div class="px-6 py-3 bg-canvas border-t">
+            <p class="text-ink-secondary text-sm italic tracking-wide">
                 Analysis of top 15 rice varieties & their averaged pest distribution in Sri Lanka
             </p>
         </div>
@@ -45,8 +45,8 @@
 
     <!-- Rice Variety Pie Chart -->
     <div
-        class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg transition hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
-        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-200 mb-4">Rice Variety Distribution (Top 15)</h2>
+        class="rounded-ds-lg border border-slate-200 bg-white p-6 shadow-lg transition hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
+        <h2 class="text-xl font-bold text-ink mb-4">Rice Variety Distribution (Top 15)</h2>
         <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
 
             <!-- Chart -->
@@ -56,11 +56,11 @@
 
             <!-- Stats Panel -->
             <div
-                class="w-full md:w-1/2 p-5 space-y-5 bg-gradient-to-r from-green-100 to-blue-100 rounded-2xl shadow-inner text-slate-700 dark:text-slate-300">
+                class="w-full md:w-1/2 p-5 space-y-5 bg-gradient-to-r from-green-100 to-blue-100 rounded-ds-lg shadow-inner text-ink-secondary">
 
                 <!-- Most common variety -->
                 <div class="flex items-center space-x-3">
-                    <i class="fas fa-seedling text-green-700 text-2xl"></i>
+                    <x-icon name="sprout" size="xl" class="text-green-700" />
                     <div>
                         <p class="text-lg font-semibold text-green-800">Most common variety</p>
                         <p class="text-blue-700 font-bold text-lg">{{ $maxLabel }}
@@ -73,20 +73,20 @@
 
                 <!-- Data coverage -->
                 <div class="flex items-center space-x-3">
-                    <i class="fas fa-map-marked-alt text-yellow-600 text-2xl"></i>
+                    <x-icon name="map-pin" size="xl" class="text-yellow-600" />
                     <div>
                         <p class="text-lg font-semibold text-yellow-700">Data coverage</p>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm">Major agricultural regions of Sri Lanka
+                        <p class="text-ink-secondary text-sm">Major agricultural regions of Sri Lanka
                         </p>
                     </div>
                 </div>
 
                 <!-- Total collectors -->
                 <div class="flex items-center space-x-3">
-                    <i class="fas fa-users text-purple-700 text-2xl"></i>
+                    <x-icon name="users" size="xl" class="text-primary" />
                     <div>
-                        <p class="text-lg font-semibold text-purple-700">Total collectors</p>
-                        <p class="text-slate-800 dark:text-slate-200 font-bold text-lg">
+                        <p class="text-lg font-semibold text-primary">Total collectors</p>
+                        <p class="text-ink font-bold text-lg">
                             {{ array_sum($collectorsCount) }}</p>
                     </div>
                 </div>
@@ -109,10 +109,10 @@
                 }
             @endphp
             <div
-                class="bg-white dark:bg-slate-900 rounded-xl shadow p-4 border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all duration-200">
+                class="bg-surface rounded-xl shadow p-4 border border-line hover:shadow-lg transition-all duration-200">
                 <div class="flex justify-between items-center mb-3">
                     <h3
-                        class="text-sm font-semibold text-slate-800 dark:text-slate-200 tracking-wide bg-yellow-300 px-2 rounded-xl">
+                        class="text-sm font-semibold text-ink tracking-wide bg-yellow-300 px-2 rounded-xl">
                         {{ $variety }}</h3>
                     <span
                         class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">{{ $collectorsCount[$variety] }}
@@ -121,14 +121,14 @@
                 <div class="h-44 md:h-48">
                     <canvas id="pestChart-{{ \Illuminate\Support\Str::slug($variety) }}" class="pestChart"></canvas>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Highest pest: <span
+                <p class="text-xs text-ink-secondary mt-2">Highest pest: <span
                         class="font-semibold">{{ $maxPestLabel }}</span> ({{ $maxPestCount }})</p>
             </div>
         @endforeach
     </div>
 
     <!-- Footer -->
-    <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">Data updated: {{ now()->format('M j, Y') }} |
+    <p class="mt-6 text-center text-xs text-ink-secondary">Data updated: {{ now()->format('M j, Y') }} |
         Source: Field
         Research Collection</p>
 

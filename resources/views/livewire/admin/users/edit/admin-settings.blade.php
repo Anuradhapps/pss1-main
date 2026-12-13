@@ -1,7 +1,7 @@
 <div>
     <x-2col>
         <x-slot name="left">
-            <h3 class="mb-6 text-xl font-semibold text-slate-900 dark:text-white">Admin Settings</h3>
+            <h3 class="mb-6 text-xl font-semibold text-ink">Admin Settings</h3>
         </x-slot>
         <x-slot name="right">
             <div
@@ -16,9 +16,9 @@
                             <input wire:model="isOfficeLoginOnly" id="isOfficeLoginOnly" type="checkbox"
                                 class="mt-1 h-5 w-5 cursor-pointer rounded border-slate-400 text-emerald-500 focus:ring-emerald-400" />
                             <label for="isOfficeLoginOnly" class="flex flex-col cursor-pointer select-none">
-                                <span class="text-sm font-medium text-slate-800 dark:text-slate-100">Office Login
+                                <span class="text-sm font-medium text-ink">Office Login
                                     Only</span>
-                                <span class="max-w-md text-sm text-slate-600 dark:text-slate-400">
+                                <span class="max-w-md text-sm text-ink-secondary">
                                     When active, the user can only login from pre-approved IP addresses configured in
                                     <a href="{{ route('admin.settings') }}" class="text-emerald-500 hover:underline"
                                         target="_blank" rel="noopener noreferrer">
@@ -34,9 +34,9 @@
                                 <input wire:model="isActive" id="isActive" type="checkbox"
                                     class="mt-1 h-5 w-5 cursor-pointer rounded border-slate-400 text-emerald-500 focus:ring-emerald-400" />
                                 <label for="isActive" class="flex flex-col cursor-pointer select-none">
-                                    <span class="text-sm font-medium text-slate-800 dark:text-slate-100">Account
+                                    <span class="text-sm font-medium text-ink">Account
                                         Active</span>
-                                    <span class="max-w-md text-sm text-slate-600 dark:text-slate-400">
+                                    <span class="max-w-md text-sm text-ink-secondary">
                                         Only active users are allowed to login.
                                     </span>
                                 </label>

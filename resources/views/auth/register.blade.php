@@ -4,8 +4,8 @@
     <x-auth-card>
         <!-- Header -->
         <div class="mb-4 text-center">
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Create an account</h1>
-            <p class="pt-0 text-sm text-slate-600 dark:text-slate-400">
+            <h1 class="text-2xl font-bold tracking-tight text-ink">Create an account</h1>
+            <p class="pt-0 text-sm text-ink-secondary">
                 Please fill in your details to register for a new account.
             </p>
         </div>
@@ -15,7 +15,7 @@
             <div class="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800">
                 <div class="flex">
                     <div class="flex-shrink-0">
-                        <i class="fas fa-exclamation-circle text-red-600 dark:text-red-400"></i>
+                        <x-icon name="alert-circle" size="sm" class="text-danger" />
                     </div>
                     <div class="ml-3">
                         <h3 class="text-sm font-medium text-red-800 dark:text-red-200">Please fix the following errors
@@ -36,28 +36,28 @@
             @csrf
             <!-- Name -->
             <div>
-                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full
+                <label for="name" class="block text-sm font-medium text-ink-secondary mb-1.5">Full
                     Name</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-user text-slate-400 group-focus-within:text-primary transition-colors"></i>
+                        <x-icon name="user" size="sm" class="text-slate-400 group-focus-within:text-primary transition-colors" />
                     </div>
                     <input id="name" name="name" type="text" value="{{ old('name') }}" required autofocus
-                        class="block w-full pl-10 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
+                        class="block w-full pl-10 pr-3 py-2.5 text-sm bg-subtle border border-line-strong rounded-lg text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
                         placeholder="John Doe" />
                 </div>
             </div>
 
             <!-- Email -->
             <div>
-                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email
+                <label for="email" class="block text-sm font-medium text-ink-secondary mb-1.5">Email
                     address</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-envelope text-slate-400 group-focus-within:text-primary transition-colors"></i>
+                        <x-icon name="mail" size="sm" class="text-slate-400 group-focus-within:text-primary transition-colors" />
                     </div>
                     <input id="email" name="email" type="email" value="{{ old('email') }}" required
-                        class="block w-full pl-10 pr-3 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
+                        class="block w-full pl-10 pr-3 py-2.5 text-sm bg-subtle border border-line-strong rounded-lg text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
                         placeholder="you@example.com" />
                 </div>
             </div>
@@ -65,7 +65,7 @@
             <!-- Password Tips -->
             <div
                 class="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 flex items-start">
-                <i class="fas fa-info-circle mt-0.5 text-blue-600 dark:text-blue-400 mr-2"></i>
+                <x-icon name="info" size="sm" class="mt-0.5 text-info mr-2" />
                 <p class="text-xs font-medium text-blue-800 dark:text-blue-200">Password must be at least 5 characters
                     long.</p>
             </div>
@@ -73,18 +73,19 @@
             <!-- Password -->
             <div>
                 <label for="password"
-                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
+                    class="block text-sm font-medium text-ink-secondary mb-1.5">Password</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-lock text-slate-400 group-focus-within:text-primary transition-colors"></i>
+                        <x-icon name="lock" size="sm" class="text-slate-400 group-focus-within:text-primary transition-colors" />
                     </div>
                     <input id="password" name="password" type="password" required
-                        class="block w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
+                        class="block w-full pl-10 pr-10 py-2.5 text-sm bg-subtle border border-line-strong rounded-lg text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
                         placeholder="Create a password" />
                     <button type="button"
-                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors focus:outline-none toggle-password"
-                        data-target="password">
-                        <i class="fas fa-eye" id="eye-password"></i>
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-muted hover:text-ink transition-colors focus:outline-none toggle-password"
+                        data-target="password" aria-label="Toggle password visibility">
+                        <span class="eye-open"><x-icon name="eye" size="sm" /></span>
+                        <span class="eye-closed hidden"><x-icon name="eye-off" size="sm" /></span>
                     </button>
                 </div>
             </div>
@@ -92,19 +93,19 @@
             <!-- Confirm Password -->
             <div>
                 <label for="confirmPassword"
-                    class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Confirm Password</label>
+                    class="block text-sm font-medium text-ink-secondary mb-1.5">Confirm Password</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i
-                            class="fas fa-shield-alt text-slate-400 group-focus-within:text-primary transition-colors"></i>
+                        <x-icon name="shield-check" size="sm" class="text-slate-400 group-focus-within:text-primary transition-colors" />
                     </div>
                     <input id="confirmPassword" name="confirmPassword" type="password" required
-                        class="block w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
+                        class="block w-full pl-10 pr-10 py-2.5 text-sm bg-subtle border border-line-strong rounded-lg text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition duration-300"
                         placeholder="Confirm your password" />
                     <button type="button"
-                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors focus:outline-none toggle-password"
-                        data-target="confirmPassword">
-                        <i class="fas fa-eye" id="eye-confirmPassword"></i>
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-muted hover:text-ink transition-colors focus:outline-none toggle-password"
+                        data-target="confirmPassword" aria-label="Toggle confirm password visibility">
+                        <span class="eye-open"><x-icon name="eye" size="sm" /></span>
+                        <span class="eye-closed hidden"><x-icon name="eye-off" size="sm" /></span>
                     </button>
                 </div>
             </div>
@@ -112,30 +113,26 @@
             <!-- Submit & Login -->
             <div class="space-y-4 pt-2">
                 <button type="submit"
-                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-base font-semibold text-white bg-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:focus:ring-offset-slate-900 transition-all duration-300">
+                    class="w-full flex justify-center items-center h-11 px-4 rounded-ds-md shadow-ds-xs text-sm font-semibold text-ink-inverse bg-primary hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primary/40 transition-colors duration-150">
                     Create Account
                 </button>
 
                 <div class="relative py-2">
                     <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+                        <div class="w-full border-t border-line"></div>
                     </div>
-                    <div class="relative flex justify-center text-sm">
-                        <span class="px-4 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400">Already have an
-                            account?</span>
+                    <div class="relative flex justify-center text-xs">
+                        <span class="px-4 bg-surface text-ink-secondary">Already have an account?</span>
                     </div>
                 </div>
 
                 <a href="{{ route('login') }}"
-                    class="w-full flex justify-center py-3 px-4 border-2 border-slate-300 dark:border-slate-600 rounded-xl shadow-sm text-base font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 dark:focus:ring-offset-slate-900 transition-all duration-300">
+                    class="w-full flex justify-center items-center h-10 px-4 border border-line-strong rounded-ds-md text-sm font-semibold text-ink bg-surface hover:bg-subtle transition-colors duration-150">
                     Back to Sign In
                 </a>
             </div>
         </form>
     </x-auth-card>
-
-    <!-- FontAwesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <!-- Show/Hide Password Toggle Script -->
     <script>
@@ -143,13 +140,14 @@
             document.querySelectorAll('.toggle-password').forEach(button => {
                 const inputId = button.getAttribute('data-target');
                 const input = document.getElementById(inputId);
-                const icon = button.querySelector('i');
+                const eyeOpen = button.querySelector('.eye-open');
+                const eyeClosed = button.querySelector('.eye-closed');
 
                 button.addEventListener('click', () => {
-                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
-                    input.setAttribute('type', type);
-                    icon.classList.toggle('fa-eye');
-                    icon.classList.toggle('fa-eye-slash');
+                    const isPassword = input.getAttribute('type') === 'password';
+                    input.setAttribute('type', isPassword ? 'text' : 'password');
+                    eyeOpen.classList.toggle('hidden', isPassword);
+                    eyeClosed.classList.toggle('hidden', !isPassword);
                 });
             });
         });

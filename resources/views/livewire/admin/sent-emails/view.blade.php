@@ -4,31 +4,31 @@
 
         <button>
             <span class="leading-normal">
-                <i class="fas fa-reply h-5 w-5 text-2xl fill-current text-gray-600 "></i>
+                <x-icon name="reply" size="xl" class="h-5 w-5 fill-current text-gray-600" />
             </span>
         </button>
 
         <button class="ml-6">
             <span class="leading-normal">
-                <i class="fas fa-tag h-5 w-5 text-2xl fill-current text-gray-600 "></i>
+                <x-icon name="tag" size="xl" class="h-5 w-5 fill-current text-gray-600" />
             </span>
         </button>
 
         <button class="ml-6">
             <span class="leading-normal">
-                <i class="far fa-user-circle h-5 w-5 text-2xl fill-current text-gray-600 "></i>
+                <x-icon name="user-circle" size="xl" class="h-5 w-5 fill-current text-gray-600" />
             </span>
         </button>
 
         <button class="ml-6">
             <span class="leading-normal">
-                <i class="fas fa-file-download text-2xl fill-current text-gray-600 "></i>
+                <x-icon name="download" size="xl" class="fill-current text-gray-600" />
             </span>
         </button>
 
         <button class="ml-4">
             <span class="leading-normal">
-                <i class="fas fa-ellipsis-h h-5 w-5 text-2xl fill-current text-gray-600 "></i>
+                <x-icon name="more-horizontal" size="xl" class="h-5 w-5 fill-current text-gray-600" />
             </span>
         </button>
 

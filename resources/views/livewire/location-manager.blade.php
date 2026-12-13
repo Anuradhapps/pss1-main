@@ -1,14 +1,14 @@
-<div class="space-y-6 text-slate-900 dark:text-white bg-white dark:bg-slate-900 p-6 font-sans min-h-screen" x-data>
+<div class="space-y-6 text-ink bg-surface p-6 font-sans min-h-screen" x-data>
 
     {{-- =========================================================
          HEADER
     ========================================================== --}}
     <div class="mb-4 text-center p-2">
-        <h1 class="text-3xl font-bold text-slate-900 dark:text-white">
-            <i class="fas fa-location-dot text-red-700"></i>
+        <h1 class="text-3xl font-bold text-ink">
+            <x-icon name="map-pin" size="sm" class="text-red-700" />
             Location Manager
         </h1>
-        <p class="text-slate-500 dark:text-slate-400">Province &rarr; District &rarr; ASC &rarr; AI Range</p>
+        <p class="text-ink-secondary">Province &rarr; District &rarr; ASC &rarr; AI Range</p>
     </div>
 
     {{-- =========================================================
@@ -39,12 +39,12 @@
     ========================================================== --}}
     @if ($selectedProvince || $selectedDistrict || $selectedAsCenter)
         <div
-            class="flex flex-wrap items-center gap-2 text-sm bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-md px-4 py-2">
-            <span class="text-slate-500 dark:text-slate-400 font-medium">Viewing:</span>
+            class="flex flex-wrap items-center gap-2 text-sm bg-primary-light dark:bg-indigo-950/40 border border-primary/30 dark:border-primary/30 rounded-md px-4 py-2">
+            <span class="text-ink-secondary font-medium">Viewing:</span>
 
             @if ($selectedProvince)
                 <button wire:click="selectProvince({{ $selectedProvince }}, '{{ addslashes($selectedProvinceName) }}')"
-                    class="text-indigo-700 dark:text-indigo-300 hover:underline font-medium">
+                    class="text-primary dark:text-primary hover:underline font-medium">
                     {{ $selectedProvinceName }}
                 </button>
             @endif
@@ -52,7 +52,7 @@
             @if ($selectedDistrict)
                 <span class="text-slate-400">/</span>
                 <button wire:click="selectDistrict({{ $selectedDistrict }}, '{{ addslashes($selectedDistrictName) }}')"
-                    class="text-purple-700 dark:text-purple-300 hover:underline font-medium">
+                    class="text-primary dark:text-primary hover:underline font-medium">
                     {{ $selectedDistrictName }}
                 </button>
             @endif
@@ -72,12 +72,12 @@
     {{-- =========================================================
          PROVINCE TREE (everything lives inside this one panel now)
     ========================================================== --}}
-    <div class="bg-slate-50 dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-lg">
+    <div class="bg-subtle p-4 rounded-lg border border-line shadow-lg">
         <div class="flex justify-between items-center mb-4">
-            <h3 class="text-xl font-semibold text-slate-700 dark:text-slate-300">Locations</h3>
+            <h3 class="text-xl font-semibold text-ink-secondary">Locations</h3>
             <div class="relative w-64">
                 <input type="text" wire:model.debounce.300ms="searchProvince" placeholder="Search provinces..."
-                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-2 pl-10 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200">
+                    class="w-full bg-surface border border-line text-ink p-2 pl-10 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200">
                 <svg class="absolute left-3 top-2.5 h-5 w-5 text-slate-400" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -89,10 +89,10 @@
         {{-- Add Province --}}
         <form wire:submit.prevent="addProvince" class="flex mb-6 space-x-3 items-end">
             <div class="flex-1">
-                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">New Province
+                <label class="block text-sm font-medium text-ink-secondary mb-1">New Province
                     Name</label>
                 <input type="text" wire:model.defer="newProvinceName" placeholder="Enter province name"
-                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
+                    class="w-full bg-surface border border-line text-ink p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
                 @error('newProvinceName')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
                 @enderror
@@ -118,22 +118,22 @@
         <ul class="space-y-3">
             @forelse ($provinces as $province)
                 <li wire:key="province-{{ $province->id }}"
-                    class="border rounded-lg overflow-hidden transition duration-200 {{ (int) $selectedProvince === $province->id ? 'border-primary ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-700' }}"
+                    class="border rounded-lg overflow-hidden transition duration-200 {{ (int) $selectedProvince === $province->id ? 'border-primary ring-1 ring-primary/30' : 'border-line' }}"
                     x-data="{ showDeleteModal: false }">
 
                     {{-- Province row --}}
-                    <div class="bg-slate-100 dark:bg-slate-800 p-4">
+                    <div class="bg-subtle p-4">
                         @if ($editingProvinceId === $province->id)
                             <form wire:submit.prevent="updateProvince" class="flex items-start space-x-3">
                                 <div class="flex-1">
                                     <input type="text" wire:model.defer="editingProvinceName"
-                                        class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-3 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
+                                        class="w-full bg-surface text-ink p-3 border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
                                     @error('editingProvinceName')
                                         <span class="text-red-500 text-sm">{{ $message }}</span>
                                     @enderror
                                 </div>
                                 <button type="submit" wire:loading.attr="disabled" wire:target="updateProvince"
-                                    class="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white p-2 rounded-md transition duration-200"
+                                    class="bg-primary hover:bg-primary-hover disabled:opacity-50 text-white p-2 rounded-md transition duration-200"
                                     aria-label="Save Province">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -141,7 +141,7 @@
                                     </svg>
                                 </button>
                                 <button type="button" wire:click="cancelEditProvince"
-                                    class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-slate-800 dark:text-white p-2 rounded-md transition duration-200"
+                                    class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-ink p-2 rounded-md transition duration-200"
                                     aria-label="Cancel edit">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -150,17 +150,17 @@
                                 </button>
                             </form>
                         @else
-                            <div class="flex justify-between items-center text-slate-900 dark:text-white">
+                            <div class="flex justify-between items-center text-ink">
                                 <button
                                     wire:click="selectProvince({{ $province->id }}, '{{ addslashes($province->name) }}')"
-                                    class="font-medium text-left hover:text-primary dark:hover:text-indigo-400 transition duration-200 flex-1 flex items-center">
+                                    class="font-medium text-left hover:text-primary dark:hover:text-primary transition duration-200 flex-1 flex items-center">
                                     {{-- expand/collapse chevron --}}
-                                    <svg class="w-4 h-4 mr-2 flex-shrink-0 transition-transform duration-200 {{ (int) $selectedProvince === $province->id ? 'rotate-90 text-indigo-500' : 'text-slate-400' }}"
+                                    <svg class="w-4 h-4 mr-2 flex-shrink-0 transition-transform duration-200 {{ (int) $selectedProvince === $province->id ? 'rotate-90 text-primary' : 'text-slate-400' }}"
                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 5l7 7-7 7"></path>
                                     </svg>
-                                    <i class="fas fa-map text-indigo-500 mr-2"></i>
+                                    <x-icon name="map" size="sm" class="text-primary mr-2" />
                                     {{ $province->name }}
                                 </button>
                                 <div class="flex space-x-2">
@@ -171,7 +171,7 @@
                                     </button>
                                     <button
                                         wire:click="startEditProvince({{ $province->id }}, '{{ addslashes($province->name) }}')"
-                                        class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-md transition duration-200"
+                                        class="bg-primary hover:bg-primary-hover text-white p-2 rounded-md transition duration-200"
                                         aria-label="Edit Province">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24">
@@ -181,7 +181,7 @@
                                         </svg>
                                     </button>
                                     <button @click="showDeleteModal = true"
-                                        class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-md transition duration-200"
+                                        class="bg-danger hover:bg-danger/90 text-white p-2 rounded-md transition duration-200"
                                         aria-label="Delete Province">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24">
@@ -195,20 +195,20 @@
                                         class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50 px-4"
                                         style="display: none;">
                                         <div
-                                            class="bg-slate-50 dark:bg-slate-800 p-6 border border-slate-200 dark:border-slate-700 rounded-lg max-w-md w-full">
+                                            class="bg-subtle p-6 border border-line rounded-lg max-w-md w-full">
                                             <h4
-                                                class="text-lg font-semibold mb-4 text-center text-slate-900 dark:text-white">
+                                                class="text-lg font-semibold mb-4 text-center text-ink">
                                                 Confirm Deletion</h4>
-                                            <p class="mb-6 text-center text-slate-700 dark:text-slate-300">
+                                            <p class="mb-6 text-center text-ink-secondary">
                                                 Delete <strong>{{ $province->name }}</strong>? This will also affect
                                                 any districts under it. This action cannot be undone.
                                             </p>
                                             <div class="flex justify-center space-x-4">
                                                 <button @click="showDeleteModal = false"
-                                                    class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-slate-800 dark:text-white px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
+                                                    class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-ink px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
                                                 <button  wire:click="deleteProvince({{ $province->id }})"
                                                     @click="showDeleteModal = false"
-                                                    class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
+                                                    class="bg-danger hover:bg-danger/90 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
                                             </div>
                                         </div>
                                     </div>
@@ -220,18 +220,18 @@
                     {{-- ===================== NESTED: DISTRICTS (LEVEL 2) ===================== --}}
                     @if ((int) $selectedProvince === $province->id)
                         <div wire:key="district-branch-{{ $province->id }}"
-                            class="bg-white dark:bg-slate-900 p-4 border-t border-slate-200 dark:border-slate-700">
-                            <div class="ml-3 pl-4 border-l-2 border-indigo-300 dark:border-indigo-700 space-y-4">
+                            class="bg-surface p-4 border-t border-line">
+                            <div class="ml-3 pl-4 border-l-2 border-primary/30 dark:border-primary/30 space-y-4">
 
                                 <div class="flex justify-between items-center">
                                     <h4
-                                        class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                        class="text-sm font-semibold uppercase tracking-wide text-ink-secondary">
                                         Districts in {{ $selectedProvinceName }}
                                     </h4>
                                     <div class="relative w-56">
                                         <input type="text" wire:model.debounce.300ms="searchDistrict"
                                             placeholder="Search districts..."
-                                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-2 pl-9 text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 transition duration-200">
+                                            class="w-full bg-subtle border border-line text-ink p-2 pl-9 text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30 transition duration-200">
                                         <svg class="absolute left-2.5 top-2 h-4 w-4 text-slate-400" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -244,13 +244,13 @@
                                     <div class="flex-1">
                                         <input type="text" wire:model.defer="newDistrictName"
                                             placeholder="New district name"
-                                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-2 text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 transition duration-200" />
+                                            class="w-full bg-subtle border border-line text-ink p-2 text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30 transition duration-200" />
                                         @error('newDistrictName')
                                             <span class="text-red-500 text-xs">{{ $message }}</span>
                                         @enderror
                                     </div>
                                     <button type="submit" wire:loading.attr="disabled" wire:target="addDistrict"
-                                        class="bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white px-4 py-2 text-sm font-semibold rounded-md transition duration-200 flex items-center">
+                                        class="bg-primary hover:bg-primary-hover disabled:opacity-50 text-white px-4 py-2 text-sm font-semibold rounded-md transition duration-200 flex items-center">
                                         <svg wire:loading wire:target="addDistrict" class="w-4 h-4 mr-1 animate-spin"
                                             fill="none" viewBox="0 0 24 24">
                                             <circle class="opacity-25" cx="12" cy="12" r="10"
@@ -265,17 +265,17 @@
                                 <ul class="space-y-2">
                                     @forelse ($districts as $district)
                                         <li wire:key="district-{{ $district->id }}"
-                                            class="border rounded-md overflow-hidden transition duration-200 {{ (int) $selectedDistrict === $district->id ? 'border-purple-500 ring-1 ring-purple-500' : 'border-slate-200 dark:border-slate-700' }}"
+                                            class="border rounded-md overflow-hidden transition duration-200 {{ (int) $selectedDistrict === $district->id ? 'border-primary/30 ring-1 ring-primary/30' : 'border-line' }}"
                                             x-data="{ showDeleteModal: false }">
 
-                                            <div class="bg-slate-50 dark:bg-slate-800 p-3">
+                                            <div class="bg-subtle p-3">
                                                 @if ($editingDistrictId === $district->id)
                                                     <form wire:submit.prevent="updateDistrict"
                                                         class="flex items-start space-x-2">
                                                         <div class="flex-1">
                                                             <input type="text"
                                                                 wire:model.defer="editingDistrictName"
-                                                                class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-2 text-sm border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 transition duration-200" />
+                                                                class="w-full bg-surface text-ink p-2 text-sm border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-primary/30 transition duration-200" />
                                                             @error('editingDistrictName')
                                                                 <span
                                                                     class="text-red-500 text-xs">{{ $message }}</span>
@@ -283,7 +283,7 @@
                                                         </div>
                                                         <button type="submit" wire:loading.attr="disabled"
                                                             wire:target="updateDistrict"
-                                                            class="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white p-2 rounded-md transition duration-200"
+                                                            class="bg-primary hover:bg-primary-hover disabled:opacity-50 text-white p-2 rounded-md transition duration-200"
                                                             aria-label="Save District">
                                                             <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                                 viewBox="0 0 24 24">
@@ -292,7 +292,7 @@
                                                             </svg>
                                                         </button>
                                                         <button type="button" wire:click="cancelEditDistrict"
-                                                            class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-slate-800 dark:text-white p-2 rounded-md transition duration-200"
+                                                            class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-ink p-2 rounded-md transition duration-200"
                                                             aria-label="Cancel edit">
                                                             <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                                 viewBox="0 0 24 24">
@@ -303,29 +303,28 @@
                                                     </form>
                                                 @else
                                                     <div
-                                                        class="flex justify-between items-center text-slate-900 dark:text-white">
+                                                        class="flex justify-between items-center text-ink">
                                                         <button
                                                             wire:click="selectDistrict({{ $district->id }}, '{{ addslashes($district->name) }}')"
-                                                            class="font-medium text-sm text-left hover:text-purple-600 dark:hover:text-purple-400 transition duration-200 flex-1 flex items-center">
-                                                            <svg class="w-3.5 h-3.5 mr-2 flex-shrink-0 transition-transform duration-200 {{ (int) $selectedDistrict === $district->id ? 'rotate-90 text-purple-500' : 'text-slate-400' }}"
+                                                            class="font-medium text-sm text-left hover:text-primary dark:hover:text-primary transition duration-200 flex-1 flex items-center">
+                                                            <svg class="w-3.5 h-3.5 mr-2 flex-shrink-0 transition-transform duration-200 {{ (int) $selectedDistrict === $district->id ? 'rotate-90 text-primary' : 'text-slate-400' }}"
                                                                 fill="none" stroke="currentColor"
                                                                 viewBox="0 0 24 24">
                                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                                     stroke-width="2" d="M9 5l7 7-7 7"></path>
                                                             </svg>
-                                                            <i
-                                                                class="fas fa-map-location-dot text-purple-500 mr-2 text-xs"></i>
+                                                            <x-icon name="map-pin" size="xs" class="text-primary mr-2" />
                                                             {{ $district->name }}
                                                         </button>
                                                         <div class="flex space-x-1.5">
                                                             <button
                                                                 wire:click="selectDistrict({{ $district->id }}, '{{ addslashes($district->name) }}')"
-                                                                class="bg-purple-600 hover:bg-purple-700 text-white px-2.5 py-1.5 rounded-md text-xs font-medium transition duration-200">
+                                                                class="bg-primary hover:bg-primary-hover text-white px-2.5 py-1.5 rounded-md text-xs font-medium transition duration-200">
                                                                 {{ (int) $selectedDistrict === $district->id ? 'Collapse' : 'Expand' }}
                                                             </button>
                                                             <button
                                                                 wire:click="startEditDistrict({{ $district->id }}, '{{ addslashes($district->name) }}')"
-                                                                class="bg-blue-600 hover:bg-blue-700 text-white p-1.5 rounded-md transition duration-200"
+                                                                class="bg-primary hover:bg-primary-hover text-white p-1.5 rounded-md transition duration-200"
                                                                 aria-label="Edit District">
                                                                 <svg class="w-4 h-4" fill="none"
                                                                     stroke="currentColor" viewBox="0 0 24 24">
@@ -336,7 +335,7 @@
                                                                 </svg>
                                                             </button>
                                                             <button @click="showDeleteModal = true"
-                                                                class="bg-red-600 hover:bg-red-700 text-white p-1.5 rounded-md transition duration-200"
+                                                                class="bg-danger hover:bg-danger/90 text-white p-1.5 rounded-md transition duration-200"
                                                                 aria-label="Delete District">
                                                                 <svg class="w-4 h-4" fill="none"
                                                                     stroke="currentColor" viewBox="0 0 24 24">
@@ -351,23 +350,23 @@
                                                                 class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50 px-4"
                                                                 style="display: none;">
                                                                 <div
-                                                                    class="bg-slate-50 dark:bg-slate-800 p-6 border border-slate-200 dark:border-slate-700 rounded-lg max-w-md w-full">
+                                                                    class="bg-subtle p-6 border border-line rounded-lg max-w-md w-full">
                                                                     <h4
-                                                                        class="text-lg font-semibold mb-4 text-center text-slate-900 dark:text-white">
+                                                                        class="text-lg font-semibold mb-4 text-center text-ink">
                                                                         Confirm Deletion</h4>
                                                                     <p
-                                                                        class="mb-6 text-center text-slate-700 dark:text-slate-300">
+                                                                        class="mb-6 text-center text-ink-secondary">
                                                                         Delete <strong>{{ $district->name }}</strong>?
                                                                         This will also affect any ASCs under it. This
                                                                         action cannot be undone.
                                                                     </p>
                                                                     <div class="flex justify-center space-x-4">
                                                                         <button @click="showDeleteModal = false"
-                                                                            class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-slate-800 dark:text-white px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
+                                                                            class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-ink px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
                                                                         <button
                                                                             wire:click="deleteDistrict({{ $district->id }})"
                                                                             @click="showDeleteModal = false"
-                                                                            class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
+                                                                            class="bg-danger hover:bg-danger/90 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -379,20 +378,20 @@
                                             {{-- ===================== NESTED: ASCs (LEVEL 3) ===================== --}}
                                             @if ((int) $selectedDistrict === $district->id)
                                                 <div wire:key="asc-branch-{{ $district->id }}"
-                                                    class="bg-white dark:bg-slate-900 p-3 border-t border-slate-200 dark:border-slate-700">
+                                                    class="bg-surface p-3 border-t border-line">
                                                     <div
-                                                        class="ml-3 pl-4 border-l-2 border-purple-300 dark:border-purple-700 space-y-3">
+                                                        class="ml-3 pl-4 border-l-2 border-primary/30 dark:border-primary/30 space-y-3">
 
                                                         <div class="flex justify-between items-center">
                                                             <h5
-                                                                class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                                                class="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                                                                 ASCs in {{ $selectedDistrictName }}
                                                             </h5>
                                                             <div class="relative w-48">
                                                                 <input type="text"
                                                                     wire:model.debounce.300ms="searchAsCenter"
                                                                     placeholder="Search ASCs..."
-                                                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-1.5 pl-8 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200">
+                                                                    class="w-full bg-subtle border border-line text-ink p-1.5 pl-8 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200">
                                                                 <svg class="absolute left-2 top-1.5 h-3.5 w-3.5 text-slate-400"
                                                                     fill="none" stroke="currentColor"
                                                                     viewBox="0 0 24 24">
@@ -410,7 +409,7 @@
                                                                 <input type="text"
                                                                     wire:model.defer="newAsCenterName"
                                                                     placeholder="New ASC name"
-                                                                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-1.5 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200" />
+                                                                    class="w-full bg-subtle border border-line text-ink p-1.5 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200" />
                                                                 @error('newAsCenterName')
                                                                     <span
                                                                         class="text-red-500 text-xs">{{ $message }}</span>
@@ -436,17 +435,17 @@
                                                         <ul class="space-y-2">
                                                             @forelse ($asCenters as $asCenter)
                                                                 <li wire:key="asc-{{ $asCenter->id }}"
-                                                                    class="border rounded-md overflow-hidden transition duration-200 {{ (int) $selectedAsCenter === $asCenter->id ? 'border-teal-500 ring-1 ring-teal-500' : 'border-slate-200 dark:border-slate-700' }}"
+                                                                    class="border rounded-md overflow-hidden transition duration-200 {{ (int) $selectedAsCenter === $asCenter->id ? 'border-teal-500 ring-1 ring-teal-500' : 'border-line' }}"
                                                                     x-data="{ showDeleteModal: false }">
 
-                                                                    <div class="bg-slate-50 dark:bg-slate-800 p-2.5">
+                                                                    <div class="bg-subtle p-2.5">
                                                                         @if ($editingAsCenterId === $asCenter->id)
                                                                             <form wire:submit.prevent="updateAsCenter"
                                                                                 class="flex items-start space-x-2">
                                                                                 <div class="flex-1">
                                                                                     <input type="text"
                                                                                         wire:model.defer="editingAsCenterName"
-                                                                                        class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200" />
+                                                                                        class="w-full bg-surface text-ink p-1.5 text-xs border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-200" />
                                                                                     @error('editingAsCenterName')
                                                                                         <span
                                                                                             class="text-red-500 text-xs">{{ $message }}</span>
@@ -455,7 +454,7 @@
                                                                                 <button type="submit"
                                                                                     wire:loading.attr="disabled"
                                                                                     wire:target="updateAsCenter"
-                                                                                    class="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white p-1.5 rounded-md transition duration-200"
+                                                                                    class="bg-primary hover:bg-primary-hover disabled:opacity-50 text-white p-1.5 rounded-md transition duration-200"
                                                                                     aria-label="Save ASC">
                                                                                     <svg class="w-3.5 h-3.5"
                                                                                         fill="none"
@@ -469,7 +468,7 @@
                                                                                 </button>
                                                                                 <button type="button"
                                                                                     wire:click="cancelEditAsCenter"
-                                                                                    class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-slate-800 dark:text-white p-1.5 rounded-md transition duration-200"
+                                                                                    class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-ink p-1.5 rounded-md transition duration-200"
                                                                                     aria-label="Cancel edit">
                                                                                     <svg class="w-3.5 h-3.5"
                                                                                         fill="none"
@@ -485,7 +484,7 @@
                                                                             </form>
                                                                         @else
                                                                             <div
-                                                                                class="flex justify-between items-center text-slate-900 dark:text-white">
+                                                                                class="flex justify-between items-center text-ink">
                                                                                 <button
                                                                                     wire:click="selectAsCenter({{ $asCenter->id }}, '{{ addslashes($asCenter->name) }}')"
                                                                                     class="font-medium text-xs text-left hover:text-teal-600 dark:hover:text-teal-400 transition duration-200 flex-1 flex items-center">
@@ -498,8 +497,7 @@
                                                                                             stroke-width="2"
                                                                                             d="M9 5l7 7-7 7"></path>
                                                                                     </svg>
-                                                                                    <i
-                                                                                        class="fas fa-syringe text-teal-500 mr-2 text-xs"></i>
+                                                                                    <x-icon name="activity" size="xs" class="text-teal-500 mr-2" />
                                                                                     {{ $asCenter->name }}
                                                                                 </button>
                                                                                 <div class="flex space-x-1">
@@ -510,7 +508,7 @@
                                                                                     </button>
                                                                                     <button
                                                                                         wire:click="startEditAsCenter({{ $asCenter->id }}, '{{ addslashes($asCenter->name) }}')"
-                                                                                        class="bg-blue-600 hover:bg-blue-700 text-white p-1 rounded-md transition duration-200"
+                                                                                        class="bg-primary hover:bg-primary-hover text-white p-1 rounded-md transition duration-200"
                                                                                         aria-label="Edit ASC">
                                                                                         <svg class="w-3.5 h-3.5"
                                                                                             fill="none"
@@ -526,7 +524,7 @@
                                                                                     </button>
                                                                                     <button
                                                                                         @click="showDeleteModal = true"
-                                                                                        class="bg-red-600 hover:bg-red-700 text-white p-1 rounded-md transition duration-200"
+                                                                                        class="bg-danger hover:bg-danger/90 text-white p-1 rounded-md transition duration-200"
                                                                                         aria-label="Delete ASC">
                                                                                         <svg class="w-3.5 h-3.5"
                                                                                             fill="none"
@@ -546,12 +544,12 @@
                                                                                         class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50 px-4"
                                                                                         style="display: none;">
                                                                                         <div
-                                                                                            class="bg-slate-50 dark:bg-slate-800 p-6 border border-slate-200 dark:border-slate-700 rounded-lg max-w-md w-full">
+                                                                                            class="bg-subtle p-6 border border-line rounded-lg max-w-md w-full">
                                                                                             <h4
-                                                                                                class="text-lg font-semibold mb-4 text-center text-slate-900 dark:text-white">
+                                                                                                class="text-lg font-semibold mb-4 text-center text-ink">
                                                                                                 Confirm Deletion</h4>
                                                                                             <p
-                                                                                                class="mb-6 text-center text-slate-700 dark:text-slate-300">
+                                                                                                class="mb-6 text-center text-ink-secondary">
                                                                                                 Delete
                                                                                                 <strong>{{ $asCenter->name }}</strong>?
                                                                                                 This will also affect
@@ -563,11 +561,11 @@
                                                                                                 class="flex justify-center space-x-4">
                                                                                                 <button
                                                                                                     @click="showDeleteModal = false"
-                                                                                                    class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-slate-800 dark:text-white px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
+                                                                                                    class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-ink px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
                                                                                                 <button
                                                                                                     wire:click="deleteAsCenter({{ $asCenter->id }})"
                                                                                                     @click="showDeleteModal = false"
-                                                                                                    class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
+                                                                                                    class="bg-danger hover:bg-danger/90 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -579,12 +577,12 @@
                                                                     {{-- ===================== NESTED: AI RANGES (LEVEL 4 — LEAF) ===================== --}}
                                                                     @if ((int) $selectedAsCenter === $asCenter->id)
                                                                         <div wire:key="airange-branch-{{ $asCenter->id }}"
-                                                                            class="bg-white dark:bg-slate-900 p-2.5 border-t border-slate-200 dark:border-slate-700">
+                                                                            class="bg-surface p-2.5 border-t border-line">
                                                                             <div
                                                                                 class="ml-3 pl-4 border-l-2 border-teal-300 dark:border-teal-700 space-y-2.5">
 
                                                                                 <h6
-                                                                                    class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                                                                    class="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                                                                                     AI Ranges in
                                                                                     {{ $selectedAsCenterName }}
                                                                                 </h6>
@@ -595,7 +593,7 @@
                                                                                         <input type="text"
                                                                                             wire:model.defer="newAiRangeName"
                                                                                             placeholder="New AI Range name"
-                                                                                            class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white p-1.5 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 transition duration-200" />
+                                                                                            class="w-full bg-subtle border border-line text-ink p-1.5 text-xs rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 transition duration-200" />
                                                                                         @error('newAiRangeName')
                                                                                             <span
                                                                                                 class="text-red-500 text-xs">{{ $message }}</span>
@@ -628,7 +626,7 @@
                                                                                 <ul class="space-y-1.5">
                                                                                     @forelse ($aiRanges as $aiRange)
                                                                                         <li wire:key="airange-{{ $aiRange->id }}"
-                                                                                            class="bg-slate-50 dark:bg-slate-800 p-2 rounded-md border border-slate-200 dark:border-slate-700"
+                                                                                            class="bg-subtle p-2 rounded-md border border-line"
                                                                                             x-data="{ showDeleteModal: false }">
                                                                                             @if ($editingAiRangeId === $aiRange->id)
                                                                                                 <form
@@ -639,7 +637,7 @@
                                                                                                         <input
                                                                                                             type="text"
                                                                                                             wire:model.defer="editingAiRangeName"
-                                                                                                            class="w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
+                                                                                                            class="w-full bg-surface text-ink p-1.5 text-xs border border-line rounded-md focus:outline-none focus:ring-2 focus:ring-primary transition duration-200" />
                                                                                                         @error('editingAiRangeName')
                                                                                                             <span
                                                                                                                 class="text-red-500 text-xs">{{ $message }}</span>
@@ -649,7 +647,7 @@
                                                                                                         type="submit"
                                                                                                         wire:loading.attr="disabled"
                                                                                                         wire:target="updateAiRange"
-                                                                                                        class="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white p-1.5 rounded-md transition duration-200"
+                                                                                                        class="bg-primary hover:bg-primary-hover disabled:opacity-50 text-white p-1.5 rounded-md transition duration-200"
                                                                                                         aria-label="Save AI Range">
                                                                                                         <svg class="w-3.5 h-3.5"
                                                                                                             fill="none"
@@ -666,7 +664,7 @@
                                                                                                     <button
                                                                                                         type="button"
                                                                                                         wire:click="cancelEditAiRange"
-                                                                                                        class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-slate-800 dark:text-white p-1.5 rounded-md transition duration-200"
+                                                                                                        class="bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-700 text-ink p-1.5 rounded-md transition duration-200"
                                                                                                         aria-label="Cancel edit">
                                                                                                         <svg class="w-3.5 h-3.5"
                                                                                                             fill="none"
@@ -683,18 +681,17 @@
                                                                                                 </form>
                                                                                             @else
                                                                                                 <div
-                                                                                                    class="flex justify-between items-center text-slate-900 dark:text-white">
+                                                                                                    class="flex justify-between items-center text-ink">
                                                                                                     <span
                                                                                                         class="text-xs font-medium flex items-center">
-                                                                                                        <i
-                                                                                                            class="fas fa-syringe fa-flip-horizontal text-yellow-500 mr-2 text-xs"></i>
+                                                                                                        <x-icon name="activity" size="xs" class="text-yellow-500 mr-2" />
                                                                                                         {{ $aiRange->name }}
                                                                                                     </span>
                                                                                                     <div
                                                                                                         class="flex space-x-1">
                                                                                                         <button
                                                                                                             wire:click="startEditAiRange({{ $aiRange->id }}, '{{ addslashes($aiRange->name) }}')"
-                                                                                                            class="bg-blue-600 hover:bg-blue-700 text-white p-1 rounded-md transition duration-200"
+                                                                                                            class="bg-primary hover:bg-primary-hover text-white p-1 rounded-md transition duration-200"
                                                                                                             aria-label="Edit AI Range">
                                                                                                             <svg class="w-3 h-3"
                                                                                                                 fill="none"
@@ -710,7 +707,7 @@
                                                                                                         </button>
                                                                                                         <button
                                                                                                             @click="showDeleteModal = true"
-                                                                                                            class="bg-red-600 hover:bg-red-700 text-white p-1 rounded-md transition duration-200"
+                                                                                                            class="bg-danger hover:bg-danger/90 text-white p-1 rounded-md transition duration-200"
                                                                                                             aria-label="Delete AI Range">
                                                                                                             <svg class="w-3 h-3"
                                                                                                                 fill="none"
@@ -730,14 +727,14 @@
                                                                                                             class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50 px-4"
                                                                                                             style="display: none;">
                                                                                                             <div
-                                                                                                                class="bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white p-6 border border-slate-200 dark:border-slate-700 rounded-lg max-w-md w-full">
+                                                                                                                class="bg-subtle text-ink p-6 border border-line rounded-lg max-w-md w-full">
                                                                                                                 <h4
                                                                                                                     class="text-lg font-semibold mb-4 text-center">
                                                                                                                     Confirm
                                                                                                                     Deletion
                                                                                                                 </h4>
                                                                                                                 <p
-                                                                                                                    class="mb-6 text-center text-slate-700 dark:text-slate-300">
+                                                                                                                    class="mb-6 text-center text-ink-secondary">
                                                                                                                     Delete
                                                                                                                     <strong>{{ $aiRange->name }}</strong>?
                                                                                                                     This
@@ -750,11 +747,11 @@
                                                                                                                     class="flex justify-center space-x-4">
                                                                                                                     <button
                                                                                                                         @click="showDeleteModal = false"
-                                                                                                                        class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-slate-800 dark:text-white px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
+                                                                                                                        class="bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-ink px-6 py-2 rounded-md font-medium transition duration-200">Cancel</button>
                                                                                                                     <button
                                                                                                                         wire:click="deleteAiRange({{ $aiRange->id }})"
                                                                                                                         @click="showDeleteModal = false"
-                                                                                                                        class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
+                                                                                                                        class="bg-danger hover:bg-danger/90 text-white px-6 py-2 rounded-md font-medium transition duration-200">Delete</button>
                                                                                                                 </div>
                                                                                                             </div>
                                                                                                         </div>
@@ -764,7 +761,7 @@
                                                                                         </li>
                                                                                     @empty
                                                                                         <li
-                                                                                            class="text-center py-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">
+                                                                                            class="text-center py-2 text-xs text-ink-secondary bg-subtle rounded-md border border-line">
                                                                                             No AI ranges for this ASC
                                                                                             yet.
                                                                                         </li>
@@ -776,7 +773,7 @@
                                                                 </li>
                                                             @empty
                                                                 <li
-                                                                    class="text-center py-3 text-xs text-slate-500 dark:text-slate-400">
+                                                                    class="text-center py-3 text-xs text-ink-secondary">
                                                                     {{ $searchAsCenter ? 'No ASCs match your search.' : 'No ASCs for this district yet.' }}
                                                                 </li>
                                                             @endforelse
@@ -786,7 +783,7 @@
                                             @endif
                                         </li>
                                     @empty
-                                        <li class="text-center py-3 text-sm text-slate-500 dark:text-slate-400">
+                                        <li class="text-center py-3 text-sm text-ink-secondary">
                                             {{ $searchDistrict ? 'No districts match your search.' : 'No districts for this province yet.' }}
                                         </li>
                                     @endforelse
@@ -796,7 +793,7 @@
                     @endif
                 </li>
             @empty
-                <li class="text-center py-6 text-slate-500 dark:text-slate-400">
+                <li class="text-center py-6 text-ink-secondary">
                     {{ $searchProvince ? 'No provinces match your search.' : 'No provinces yet — add one above.' }}
                 </li>
             @endforelse

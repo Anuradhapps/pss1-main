@@ -1,50 +1,50 @@
-@props(['value', 'title', 'color' => 'blue'])
+@props(['value', 'title', 'color' => 'green', 'icon' => null])
 
 @php
     $styles = [
         'green' => [
-            'text' => 'text-primary dark:text-emerald-400',
-            'bg' => 'bg-primary/10 dark:bg-emerald-500/15',
+            'text' => 'text-primary',
+            'bg' => 'bg-primary-light',
             'border' => 'border-l-primary',
-            'icon' => 'fa-user-check',
+            'icon' => 'user-check',
         ],
         'red' => [
-            'text' => 'text-red-700 dark:text-red-400',
-            'bg' => 'bg-red-50 dark:bg-red-500/15',
-            'border' => 'border-l-red-600',
-            'icon' => 'fa-user-slash',
+            'text' => 'text-danger',
+            'bg' => 'bg-danger-light',
+            'border' => 'border-l-danger',
+            'icon' => 'user-x',
         ],
         'blue' => [
-            'text' => 'text-sky-700 dark:text-sky-400',
-            'bg' => 'bg-sky-50 dark:bg-sky-500/15',
-            'border' => 'border-l-sky-600',
-            'icon' => 'fa-users',
+            'text' => 'text-info',
+            'bg' => 'bg-info-light',
+            'border' => 'border-l-info',
+            'icon' => 'users',
         ],
         'yellow' => [
-            'text' => 'text-amber-700 dark:text-amber-400',
-            'bg' => 'bg-amber-50 dark:bg-amber-500/15',
-            'border' => 'border-l-amber-600',
-            'icon' => 'fa-user-clock',
+            'text' => 'text-warning',
+            'bg' => 'bg-warning-light',
+            'border' => 'border-l-warning',
+            'icon' => 'clock',
         ],
     ];
 
-    $style = $styles[$color] ?? $styles['blue'];
+    $style = $styles[$color] ?? $styles['green'];
+    $iconName = $icon ?? $style['icon'];
 @endphp
 
-<div
-    class="rounded-xl border border-slate-200/80 dark:border-slate-800 border-l-4 {{ $style['border'] }} bg-white dark:bg-slate-900 px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-200 hover:shadow-sm">
+<div class="rounded-ds-lg border border-line border-l-4 {{ $style['border'] }} bg-surface px-5 py-4 shadow-ds-xs transition-shadow duration-150 hover:shadow-ds-sm">
     <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
-            <p class="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <p class="truncate text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                 {{ $title }}
             </p>
-            <h2 class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
+            <h2 class="mt-1 text-2xl font-bold tracking-tight tabular-nums text-ink">
                 {{ is_numeric($value) ? number_format((int) $value) : $value }}
             </h2>
         </div>
 
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {{ $style['bg'] }}">
-            <i class="fas {{ $style['icon'] }} text-sm {{ $style['text'] }}" aria-hidden="true"></i>
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-ds-md {{ $style['bg'] }} {{ $style['text'] }}">
+            <x-icon :name="$iconName" size="md" />
         </div>
     </div>
 </div>

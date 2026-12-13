@@ -1,12 +1,12 @@
 <!-- GPS Location Refresh Section -->
 <div
-    class="flex flex-col items-start gap-3 p-4 mb-6 text-slate-800 bg-blue-50 dark:text-white dark:bg-slate-800 border-l-4 border-blue-500 rounded-r shadow-sm sm:flex-row sm:items-center transition-colors">
+    class="flex flex-col items-start gap-3 p-4 mb-6 text-ink bg-info-light border border-info/25 border-l-4 border-l-info rounded-ds-md shadow-ds-xs sm:flex-row sm:items-center">
     <button type="button" id="fill-location"
-        class="flex items-center px-5 py-2.5 font-semibold text-white transition duration-300 bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">
-        <i id="refresh-icon" class="mr-2 fas fa-sync-alt"></i>
+        class="inline-flex items-center gap-2 h-10 px-4 text-sm font-medium text-ink-inverse transition-colors duration-150 bg-primary rounded-ds-md hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 shrink-0">
+        <span id="refresh-icon"><x-icon name="refresh-cw" size="sm" /></span>
         <span id="refresh-text">Refresh Location</span>
     </button>
-    <p class="text-sm italic text-blue-700 dark:text-blue-300">Click 'Refresh Location' to auto-fill your current GPS coordinates. You may
+    <p class="text-[13px] text-ink-secondary">Click 'Refresh Location' to auto-fill your current GPS coordinates. You may
         enter them manually if needed.</p>
 </div>
 
@@ -39,7 +39,7 @@
         const text = document.getElementById('refresh-text');
 
         button.addEventListener('click', function() {
-            icon.classList.add('fa-spin');
+            icon.classList.add('animate-spin');
             text.textContent = 'Locating...';
             button.disabled = true;
 
@@ -76,7 +76,7 @@
             );
 
             function resetButton(status = 'Refresh Location') {
-                icon.classList.remove('fa-spin');
+                icon.classList.remove('animate-spin');
                 text.textContent = status;
                 button.disabled = false;
 

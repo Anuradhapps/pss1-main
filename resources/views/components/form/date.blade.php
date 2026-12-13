@@ -23,10 +23,10 @@
 
 <div class="w-full">
     @if ($label !== 'none')
-        <label for="{{ $name }}" class="block mb-1 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <label for="{{ $name }}" class="ds-label">
             {{ $label }}
             @if ($required)
-                <span class="text-red-500">*</span>
+                <span class="text-danger">*</span>
             @endif
         </label>
     @endif
@@ -34,13 +34,10 @@
     <div class="relative">
         <input x-data x-init="flatpickr($refs.input, {{ json_encode((object) $options) }})" x-ref="input" id="{{ $name }}" name="{{ $name }}"
             type="text" value="{{ $slot }}" placeholder="dd-mm-yyyy" {{ $required ? 'required' : '' }}
-            {{ $attributes->merge([
-                'class' =>
-                    'peer block w-full px-4 py-2 text-sm bg-white dark:bg-slate-800/50 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/50 focus:outline-none transition duration-200 ease-in-out',
-            ]) }} />
+            {{ $attributes->merge(['class' => 'ds-input']) }} />
 
         @error($name)
-            <p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+            <p class="mt-1.5 text-xs font-medium text-danger">{{ $message }}</p>
         @enderror
     </div>
 </div>

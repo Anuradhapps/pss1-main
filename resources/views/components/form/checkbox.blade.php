@@ -14,13 +14,13 @@
     }
 @endphp
 
-<div class="flex items-center mb-2 space-x-2">
+<div class="flex items-center mb-2 gap-2.5">
     <input type="checkbox" name="{{ $name }}" id="{{ $id }}" value="{{ $value }}"
         @checked($selected == $value)
         {{ $attributes->merge([
-            'class' => 'text-blue-600 border-gray-300 rounded focus:ring-blue-500',
+            'class' => 'h-4 w-4 accent-primary text-primary border-line-strong rounded-ds-sm focus:ring-2 focus:ring-primary/30 cursor-pointer',
         ]) }}>
-    <label for="{{ $id }}" class="text-sm text-gray-200 cursor-pointer">
+    <label for="{{ $id }}" class="text-sm text-ink cursor-pointer select-none">
         {{ $label }}
     </label>
 </div>

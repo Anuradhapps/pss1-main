@@ -1,20 +1,23 @@
-@props(['title', 'description' => null, 'icon' => null])
+@props(['title', 'description' => null, 'icon' => null, 'breadcrumbs' => null])
 
-<div
-    class="mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white dark:bg-slate-900 px-5 py-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-    <div class="flex items-center gap-3.5 min-w-0">
+<div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface px-6 py-5 rounded-ds-lg border border-line shadow-ds-xs">
+    <div class="flex items-center gap-4 min-w-0">
         @if ($icon)
-            <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-primary/10 dark:bg-emerald-500/15 border border-primary/15 flex items-center justify-center text-primary dark:text-emerald-400">
-                <i class="{{ $icon }} text-base" aria-hidden="true"></i>
+            <div class="w-11 h-11 shrink-0 rounded-ds-md bg-primary-light border border-primary/15 flex items-center justify-center text-primary">
+                <x-icon :name="$icon" size="lg" />
             </div>
         @endif
         <div class="min-w-0">
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight truncate">
+            @if ($breadcrumbs)
+                <div class="text-xs text-ink-muted mb-1 flex items-center gap-1.5">
+                    {{ $breadcrumbs }}
+                </div>
+            @endif
+            <h1 class="text-xl sm:text-2xl font-bold text-ink tracking-tight leading-tight truncate">
                 {{ $title }}
             </h1>
             @if ($description)
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">{{ $description }}</p>
+                <p class="text-[13px] text-ink-secondary mt-1">{{ $description }}</p>
             @endif
         </div>
     </div>

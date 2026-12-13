@@ -11,13 +11,13 @@
                 @method('PUT')
                 <x-form.input name="name" label="Pest Name" required>{{ old('name', $pest->name) }}</x-form.input>
 
-                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-line">
                     <a href="{{ route('pest.index') }}"
-                        class="px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                        class="px-4 py-2.5 text-sm font-semibold text-ink-secondary bg-surface border border-line rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
                         Cancel
                     </a>
                     <x-button type="submit">
-                        <i class="fas fa-save text-xs"></i>
+                        <x-icon name="save" size="xs" />
                         <span>Update Pest</span>
                     </x-button>
                 </div>

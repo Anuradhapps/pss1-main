@@ -19,15 +19,15 @@ class AllSeasonChart
             ->setTitle($pestData['location'] . ' — Seasonal Comparison')
             ->setSubtitle('Average pest damage risk codes across cropping seasons')
             ->setXAxis($pestData['pestNames'])
-            ->setGrid('#cbd5e1', 0.25)
+            ->setGrid('#E1E8E3', 0.25)
             ->setFontFamily('Inter, sans-serif')
             ->setColors([
-                '#15803D', // Forest Emerald
-                '#0369A1', // Calm Navy-Blue
-                '#D97706', // Muted Amber
-                '#DC2626', // Refined Crimson
-                '#0F766E', // Deep Teal
-                '#475569', // Slate Charcoal
+                '#176B50', // Forest Emerald
+                '#3478A5', // Calm Navy-Blue
+                '#B87922', // Muted Amber
+                '#C34D4D', // Refined Crimson
+                '#172B3A', // Deep Teal
+                '#68756F', // Slate Charcoal
             ])
             ->setDataLabels(false)
             ->setToolbar(true)

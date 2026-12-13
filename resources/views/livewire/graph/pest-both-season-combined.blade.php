@@ -1,8 +1,8 @@
 <div>
-    <div class="mx-auto bg-slate-50 dark:bg-slate-950/50 p-4 min-h-screen">
-        <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-slate-900/50 overflow-hidden mb-1">
+    <div class="mx-auto bg-canvas p-4 min-h-screen">
+        <div class="bg-surface/95 backdrop-blur-sm border border-line rounded-xl shadow-sm dark:shadow-slate-900/50 overflow-hidden mb-1">
             <!-- Gradient Header Bar -->
-            <div class="bg-gradient-to-r from-pink-600 to-emerald-600 py-2 px-4">
+            <div class="bg-gradient-to-r from-primary to-emerald-600 py-2 px-4">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                     <h1 class="text-xl md:text-2xl font-bold text-white tracking-tight">
                         Pest & Both Season combined Analysis
@@ -20,16 +20,16 @@
 
                         <a href="{{ url('/') }}"
                             class="inline-flex items-center px-3 py-1 rounded-full bg-red-500 hover:bg-red-600 transition-colors duration-200 text-sm font-semibold text-white">
-                            <i class="fas fa-home mr-2"></i> Home
+                            <x-icon name="layout-dashboard" size="sm" class="mr-2" /> Home
                         </a>
                     </div>
                 </div>
             </div>
 
             <!-- Description Box -->
-            <div class="px-4 bg-slate-50 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800">
+            <div class="px-4 bg-canvas border-t border-line">
                 <div class="prose prose-indigo max-w-none">
-                    <p class="text-slate-700 dark:text-slate-300 text-sm italic">
+                    <p class="text-ink-secondary text-sm italic">
                         Visualize weekly pest severity (0–9 scale) alongside average seasonal temperatures for
                         comparison.
                     </p>
@@ -68,13 +68,13 @@
         </div>
         @endif
 
-        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm dark:shadow-slate-900/50 border border-slate-200 dark:border-slate-800 mb-2 p-5">
+        <div class="bg-surface rounded-xl shadow-sm dark:shadow-slate-900/50 border border-line mb-2 p-5">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Cultivation
+                    <label class="block text-xs font-semibold text-ink-secondary uppercase tracking-wider mb-2">Cultivation
                         Year</label>
                     <select wire:model="selectedYear"
-                        class="w-full bg-slate-50 dark:bg-slate-950/50 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 block p-2.5">
+                        class="w-full bg-canvas border border-line-strong text-ink text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 block p-2.5">
                         <option value="all">All Available Years</option>
                         @foreach ($availableYears as $year)
                         <option value="{{ $year }}">{{ $year }}</option>
@@ -83,29 +83,29 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Season
+                    <label class="block text-xs font-semibold text-ink-secondary uppercase tracking-wider mb-2">Season
                         View</label>
                     <div class="flex rounded-md shadow-sm dark:shadow-slate-900/50" role="group">
                         <button type="button" wire:click="$set('selectedSeasonType', 'both')"
-                            class="flex-1 px-4 py-2 text-sm font-medium rounded-l-lg border transition-colors {{ $selectedSeasonType == 'both' ? 'bg-teal-600 text-white border-teal-600' : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:bg-slate-800' }}">
+                            class="flex-1 px-4 py-2 text-sm font-medium rounded-l-lg border transition-colors {{ $selectedSeasonType == 'both' ? 'bg-teal-600 text-white border-teal-600' : 'bg-surface text-ink border-line-strong hover:bg-subtle' }}">
                             Annual
                         </button>
                         <button type="button" wire:click="$set('selectedSeasonType', 'yala')"
-                            class="flex-1 px-4 py-2 text-sm font-medium border-t border-b transition-colors {{ $selectedSeasonType == 'yala' ? 'bg-teal-600 text-white border-teal-600' : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:bg-slate-800' }}">
+                            class="flex-1 px-4 py-2 text-sm font-medium border-t border-b transition-colors {{ $selectedSeasonType == 'yala' ? 'bg-teal-600 text-white border-teal-600' : 'bg-surface text-ink border-line-strong hover:bg-subtle' }}">
                             Yala Only
                         </button>
                         <button type="button" wire:click="$set('selectedSeasonType', 'maha')"
-                            class="flex-1 px-4 py-2 text-sm font-medium rounded-r-lg border transition-colors {{ $selectedSeasonType == 'maha' ? 'bg-teal-600 text-white border-teal-600' : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:bg-slate-800' }}">
+                            class="flex-1 px-4 py-2 text-sm font-medium rounded-r-lg border transition-colors {{ $selectedSeasonType == 'maha' ? 'bg-teal-600 text-white border-teal-600' : 'bg-surface text-ink border-line-strong hover:bg-subtle' }}">
                             Maha Only
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Region /
+                    <label class="block text-xs font-semibold text-ink-secondary uppercase tracking-wider mb-2">Region /
                         District</label>
                     <select wire:model="districtId"
-                        class="w-full bg-slate-50 dark:bg-slate-950/50 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 block p-2.5">
+                        class="w-full bg-canvas border border-line-strong text-ink text-sm rounded-lg focus:ring-teal-500 focus:border-teal-500 block p-2.5">
                         <option value="0">National Overview (All Districts)</option>
                         @foreach ($districts as $district)
                         <option value="{{ $district->id }}">{{ $district->name }}</option>
@@ -116,11 +116,11 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-            <div class="bg-white dark:bg-slate-900 rounded-xl p-1 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-slate-900/50 flex items-center gap-4">
-                <div class="p-3 bg-blue-50 text-blue-600 rounded-lg"><i class="fas fa-calendar-alt text-xl"></i></div>
+            <div class="bg-surface rounded-xl p-1 border border-line shadow-sm dark:shadow-slate-900/50 flex items-center gap-4">
+                <div class="p-3 bg-blue-50 text-blue-600 rounded-lg"><x-icon name="calendar" size="lg" /></div>
                 <div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase">Monitoring Window</p>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white mt-1">
+                    <p class="text-xs text-ink-secondary font-semibold uppercase">Monitoring Window</p>
+                    <p class="text-sm font-bold text-ink mt-1">
                         @if (count($dates) > 0)
                         {{ \Carbon\Carbon::parse($dates[0])->format('M d, Y') }} -
                         {{ \Carbon\Carbon::parse(end($dates))->format('M d, Y') }}
@@ -130,8 +130,8 @@
                     </p>
                 </div>
             </div>
-            <div class="bg-white dark:bg-slate-900 rounded-xl p-1done border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-slate-900/50 flex items-center gap-4">
-                <div class="p-3 bg-purple-50 text-purple-600 rounded-lg">
+            <div class="bg-surface rounded-xl p-1done border border-line shadow-sm dark:shadow-slate-900/50 flex items-center gap-4">
+                <div class="p-3 bg-primary-light text-primary rounded-lg">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
@@ -139,11 +139,11 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase">Weeks Tracked</p>
-                    <p class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">{{ count($dates) }}</p>
+                    <p class="text-xs text-ink-secondary font-semibold uppercase">Weeks Tracked</p>
+                    <p class="text-xl font-bold text-ink mt-0.5">{{ count($dates) }}</p>
                 </div>
             </div>
-            {{-- <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-slate-900/50 flex items-center gap-4">
+            {{-- <div class="bg-surface rounded-xl p-4 border border-line shadow-sm dark:shadow-slate-900/50 flex items-center gap-4">
                 <div class="p-3 bg-red-50 text-red-600 rounded-lg">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -152,8 +152,8 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase">Primary Threat</p>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white mt-1">{{ $analytics['highest_risk_pest'] }}</p>
+                    <p class="text-xs text-ink-secondary font-semibold uppercase">Primary Threat</p>
+                    <p class="text-sm font-bold text-ink mt-1">{{ $analytics['highest_risk_pest'] }}</p>
             <p class="text-xs text-red-500 font-medium">Index:
                 {{ number_format($analytics['highest_risk_level'], 1) }}
             </p>
@@ -165,11 +165,11 @@
 
 </div>
 
-<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm dark:shadow-slate-900/50 border border-slate-200 dark:border-slate-800 p-5">
+<div class="bg-surface rounded-xl shadow-sm dark:shadow-slate-900/50 border border-line p-5">
     <div class="flex justify-between items-center mb-4">
-        <h2 class="text-lg font-bold text-slate-800 dark:text-slate-200">Risk Trajectory Analysis</h2>
+        <h2 class="text-lg font-bold text-ink">Risk Trajectory Analysis</h2>
         {{-- <button onclick="exportChart()"
-                    class="text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-2">
+                    class="text-sm bg-subtle hover:bg-slate-200 dark:bg-slate-700 text-ink-secondary px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>

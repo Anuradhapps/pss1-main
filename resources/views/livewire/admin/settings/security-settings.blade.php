@@ -1,5 +1,5 @@
 <!-- Info Banner -->
-<div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-900 dark:border-primary/20 dark:bg-indigo-500/10 dark:text-indigo-100">
+<div class="rounded-ds-lg border border-primary/30 bg-primary-light p-4 text-sm text-indigo-900 dark:border-primary/20 dark:bg-primary dark:text-indigo-100">
     When a user is set to "Office Login Only", only the IPs listed below will be allowed access.
 </div>
 
@@ -7,8 +7,8 @@
 <x-form wire:submit.prevent="update" method="put" class="space-y-4">
 
     <!-- Current IP -->
-    <div class="text-sm text-slate-500 dark:text-slate-400">
-        Your current IP address is: <span class="font-medium text-slate-900 dark:text-white">{{ request()->ip() }}</span>
+    <div class="text-sm text-ink-secondary">
+        Your current IP address is: <span class="font-medium text-ink">{{ request()->ip() }}</span>
     </div>
 
     <!-- IP Rows -->
@@ -18,7 +18,7 @@
                 <div class="text-red-500 text-sm">{{ $message }}</div>
             @enderror
 
-            <div class="grid grid-cols-1 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[2fr_3fr_auto]">
+            <div class="grid grid-cols-1 items-center gap-4 rounded-ds-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[2fr_3fr_auto]">
                 <!-- IP Input -->
                 <x-form.input wire:model="ips.{{ $index }}.ip" label="IP Address" />
 

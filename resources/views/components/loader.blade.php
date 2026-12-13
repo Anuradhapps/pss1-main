@@ -1,7 +1,7 @@
 <div>
     <!-- Modern Full Screen Loader -->
     <div id="modernPageLoader"
-        class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-500 opacity-0 pointer-events-none bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+        class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-500 opacity-0 pointer-events-none bg-surface/95 backdrop-blur-md">
 
         <!-- Animated Icon Container -->
         <div class="relative flex items-center justify-center mb-6">
@@ -11,7 +11,7 @@
             
             <!-- Center Icon -->
             <div class="relative w-20 h-20 bg-emerald-100 dark:bg-emerald-500/20 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                <i class="fas fa-seedling text-4xl text-emerald-600 dark:text-emerald-400 animate-pulse"></i>
+                <x-icon name="sprout" size="feature" class="text-primary animate-pulse" />
             </div>
             
             <!-- Spinning border -->
@@ -22,8 +22,8 @@
         </div>
 
         <!-- Text -->
-        <h2 class="text-slate-800 dark:text-white text-2xl font-bold mb-2 tracking-wide animate-pulse">Loading NPSS...</h2>
-        <p class="text-slate-500 dark:text-slate-400 text-sm tracking-wide text-center">Preparing your workspace</p>
+        <h2 class="text-ink text-2xl font-bold mb-2 tracking-wide animate-pulse">Loading NPSS...</h2>
+        <p class="text-ink-secondary text-sm tracking-wide text-center">Preparing your workspace</p>
     </div>
 
     <script>

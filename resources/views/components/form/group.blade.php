@@ -6,7 +6,7 @@
 
 <div class="w-full mb-4">
     <label @if ($for) for="{{ $for }}" @endif
-        class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+        class="block text-sm font-medium text-ink-secondary">
         {{ $label }}
         @if ($required)
             <span class="text-red-500">*</span>

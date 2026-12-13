@@ -41,9 +41,9 @@ class ChartDistrict
             ->setSubtitle('District pest damage risk codes')
             ->addData('Risk Code', $pestCodes)
             ->setXAxis($pestNamess)
-            ->setColors(['#15803D'])
+            ->setColors(['#176B50'])
             ->setFontFamily('Inter, sans-serif')
-            ->setGrid('#cbd5e1', 0.25)
+            ->setGrid('#E1E8E3', 0.25)
             ->setDataLabels(false)
             ->setToolbar(true)
             ->setHeight(400);

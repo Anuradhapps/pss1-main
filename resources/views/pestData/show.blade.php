@@ -14,51 +14,49 @@
                     [
                         'label' => 'Recorded At',
                         'value' => $commonData->created_at?->format('Y-m-d H:i') ?? $commonData->created_at,
-                        'icon' => 'fa-clock',
-                        'bgClass' => 'bg-slate-100 dark:bg-slate-800',
-                        'textClass' => 'text-slate-600 dark:text-slate-300',
+                        'icon' => 'clock',
+                        'bgClass' => 'bg-subtle',
+                        'textClass' => 'text-ink-secondary',
                     ],
                     [
                         'label' => 'Collected Date',
                         'value' => $commonData->c_date,
-                        'icon' => 'fa-calendar-day',
-                        'bgClass' => 'bg-sky-50 dark:bg-sky-500/15',
-                        'textClass' => 'text-sky-700 dark:text-sky-400',
+                        'icon' => 'calendar',
+                        'bgClass' => 'bg-info-light',
+                        'textClass' => 'text-info',
                     ],
                     [
                         'label' => 'Temperature',
                         'value' => $commonData->temperature . ' °C',
-                        'icon' => 'fa-temperature-high',
-                        'bgClass' => 'bg-amber-50 dark:bg-amber-500/15',
-                        'textClass' => 'text-amber-700 dark:text-amber-400',
+                        'icon' => 'thermometer',
+                        'bgClass' => 'bg-warning-light',
+                        'textClass' => 'text-warning',
                     ],
                     [
                         'label' => 'Rainy Days',
                         'value' => $commonData->numbrer_r_day,
-                        'icon' => 'fa-cloud-rain',
-                        'bgClass' => 'bg-sky-50 dark:bg-sky-500/15',
-                        'textClass' => 'text-sky-700 dark:text-sky-400',
+                        'icon' => 'cloud-rain',
+                        'bgClass' => 'bg-info-light',
+                        'textClass' => 'text-info',
                     ],
                     [
                         'label' => 'Growth Stage Code',
                         'value' => $commonData->growth_s_c,
-                        'icon' => 'fa-seedling',
-                        'bgClass' => 'bg-primary/10 dark:bg-emerald-500/15',
-                        'textClass' => 'text-primary dark:text-emerald-400',
+                        'icon' => 'sprout',
+                        'bgClass' => 'bg-primary-light',
+                        'textClass' => 'text-primary',
                     ],
                 ];
             @endphp
 
             @foreach ($items as $item)
-                <div
-                    class="bg-white dark:bg-slate-900 rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-lg {{ $item['bgClass'] }} {{ $item['textClass'] }} flex items-center justify-center flex-shrink-0 text-base">
-                        <i class="fas {{ $item['icon'] }}"></i>
+                <div class="bg-surface rounded-ds-lg p-4 border border-line shadow-ds-xs flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-ds-md {{ $item['bgClass'] }} {{ $item['textClass'] }} flex items-center justify-center flex-shrink-0">
+                        <x-icon :name="$item['icon']" size="md" />
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">{{ $item['label'] }}</p>
-                        <p class="text-sm font-bold text-slate-900 dark:text-white tabular-nums truncate mt-0.5">{{ $item['value'] }}</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary truncate">{{ $item['label'] }}</p>
+                        <p class="text-sm font-bold text-ink tabular-nums truncate mt-0.5">{{ $item['value'] }}</p>
                     </div>
                 </div>
             @endforeach
@@ -66,16 +64,16 @@
 
         <!-- Pest Table Card -->
         <div
-            class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm rounded-xl overflow-hidden">
-            <div class="p-5 border-b border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50">
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                    <i class="fas fa-bug text-amber-500"></i> Pest Observations
+            class="bg-surface border border-line shadow-sm rounded-xl overflow-hidden">
+            <div class="p-5 border-b border-line bg-subtle">
+                <h3 class="text-lg font-bold text-ink flex items-center gap-2">
+                    <x-icon name="bug" size="sm" class="text-amber-500" /> Pest Observations
                 </h3>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left">
                     <thead
-                        class="text-xs text-slate-500 dark:text-slate-400 uppercase bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700">
+                        class="text-xs text-ink-secondary uppercase bg-subtle border-b border-line">
                         <tr>
                             <th class="px-6 py-4 font-bold">Pest Name</th>
                             @for ($i = 1; $i <= 10; $i++)
@@ -85,18 +83,18 @@
                             <th class="px-6 py-4 text-center font-bold">Severity Code</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                    <tbody class="divide-y divide-line">
                         @foreach ($pestsData as $pestData)
                             <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
-                                <td class="px-6 py-4 font-medium text-slate-900 dark:text-white">
+                                <td class="px-6 py-4 font-medium text-ink">
                                     {{ str_replace('_', ' ', $pestData->pest_name) }}</td>
                                 @for ($i = 1; $i <= 10; $i++)
                                     <td
-                                        class="hidden px-2 py-4 text-center text-slate-600 dark:text-slate-300 sm:table-cell">
+                                        class="hidden px-2 py-4 text-center text-ink-secondary sm:table-cell">
                                         {{ $pestData->pest_name == 'Thrips' ? '-' : $pestData->{'location_' . $i} }}
                                     </td>
                                 @endfor
-                                <td class="px-6 py-4 text-center font-bold text-slate-700 dark:text-slate-200">
+                                <td class="px-6 py-4 text-center font-bold text-ink">
                                     {{ $pestData->pest_name == 'Thrips' ? '-' : $pestData->total }}
                                 </td>
                                 <td class="px-6 py-4 text-center">
@@ -130,11 +128,11 @@
         <!-- Other Info Card -->
         @if ($commonData->otherinfo)
             <div
-                class="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 rounded-xl p-5 shadow-sm">
-                <h3 class="text-lg font-bold text-indigo-900 dark:text-indigo-400 flex items-center gap-2 mb-3">
-                    <i class="fas fa-clipboard-list"></i> Other Information
+                class="bg-primary-light dark:bg-primary border border-indigo-100 dark:border-primary/30 rounded-xl p-5 shadow-sm">
+                <h3 class="text-lg font-bold text-indigo-900 dark:text-primary flex items-center gap-2 mb-3">
+                    <x-icon name="clipboard-list" size="sm" /> Other Information
                 </h3>
-                <p class="text-indigo-800 dark:text-indigo-300 whitespace-pre-line">{{ $commonData->otherinfo }}</p>
+                <p class="text-primary dark:text-primary whitespace-pre-line">{{ $commonData->otherinfo }}</p>
             </div>
         @endif
     </div>

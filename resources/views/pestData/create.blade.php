@@ -52,13 +52,13 @@
 
         <div class="mt-6 mb-2 p-4 bg-sky-50 dark:bg-sky-500/10 border-l-4 border-sky-500 rounded-r-xl shadow-sm flex items-start gap-4 hover:shadow-md transition-shadow duration-300">
             <div class="mt-0.5 text-sky-500 dark:text-sky-400">
-                <i class="fas fa-info-circle text-2xl"></i>
+                <x-icon name="info" size="xl" />
             </div>
             <div>
                 <h5 class="text-base font-bold text-sky-900 dark:text-sky-300 mb-1">Pest Data Entry</h5>
                 <p class="text-sm text-sky-800 dark:text-sky-400">If you have identified a pest, click on its name below to expand the section and enter the collected values.</p>
-                <div class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-100 dark:bg-sky-500/20 px-3 py-1.5 rounded-lg border border-sky-200 dark:border-sky-500/30">
-                    <i class="fas fa-map-marker-alt"></i>
+                <div class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-300 bg-info-light px-3 py-1.5 rounded-lg border border-sky-200 dark:border-sky-500/30">
+                    <x-icon name="map-pin" size="sm" />
                     <span><span class="text-sky-900 dark:text-sky-100">SP</span> = Sample Point</span>
                 </div>
             </div>
@@ -66,16 +66,16 @@
 
         <div class="mt-2">
             <div class="mb-4 group">
-                <h2 class="flex items-center justify-between p-4 text-lg font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer toggleButton hover:border-primary dark:hover:border-primary hover:shadow-md transition-all">
+                <h2 class="flex items-center justify-between p-4 text-lg font-bold text-ink bg-surface border border-line rounded-xl cursor-pointer toggleButton hover:border-primary dark:hover:border-primary hover:shadow-md transition-all">
                     <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                            <i class="fas fa-seedling"></i>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-primary flex items-center justify-center">
+                            <x-icon name="sprout" size="sm" />
                         </div>
                         <span>Number Of Tillers</span>
                     </div>
-                    <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300 toggleIcon"></i>
+                    <x-icon name="chevron-down" size="sm" class="text-slate-400 transition-transform duration-300 toggleIcon" />
                 </h2>
-                <div class="hidden p-5 mt-2 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 rounded-xl toggleDiv shadow-inner">
+                <div class="hidden p-5 mt-2 border border-line bg-subtle rounded-xl toggleDiv shadow-inner">
                     <input type="text" hidden name="Number_Of_Tillers" value="Number_Of_Tillers">
                     <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-10">
                         @for ($i = 1; $i <= 10; $i++)
@@ -91,16 +91,16 @@
             @foreach ($pests as $pest)
                 @if ($pest->name == 'Thrips')
                     <div class="mb-4 group">
-                        <h2 class="flex items-center justify-between p-4 text-lg font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer toggleButton hover:border-primary dark:hover:border-primary hover:shadow-md transition-all">
+                        <h2 class="flex items-center justify-between p-4 text-lg font-bold text-ink bg-surface border border-line rounded-xl cursor-pointer toggleButton hover:border-primary dark:hover:border-primary hover:shadow-md transition-all">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                                    <i class="fas fa-bug"></i>
+                                <div class="w-8 h-8 rounded-lg bg-warning-light text-warning flex items-center justify-center">
+                                    <x-icon name="bug" size="sm" />
                                 </div>
                                 <span>{{ $pest->name }}</span>
                             </div>
-                            <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300 toggleIcon"></i>
+                            <x-icon name="chevron-down" size="sm" class="text-slate-400 transition-transform duration-300 toggleIcon" />
                         </h2>
-                        <div class="hidden p-5 mt-2 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 rounded-xl toggleDiv shadow-inner">
+                        <div class="hidden p-5 mt-2 border border-line bg-subtle rounded-xl toggleDiv shadow-inner">
                             <input type="text" hidden name="{{ $pest->name }}" value="{{ $pest->name }}">
                             <div class="w-full sm:max-w-md">
                                 <x-form.select id="{{ $pest->id }}all_location" label="Code:" class="block w-full"
@@ -130,77 +130,77 @@
                     </div>
                 @else
                     @php
-                        $pestIcon = 'fa-bug';
-                        $pestColor = 'bg-slate-100 dark:bg-slate-500/20 text-slate-600 dark:text-slate-400';
-                        
+                        $pestIcon = 'bug';
+                        $pestColor = 'bg-subtle text-ink-secondary';
+
                         switch($pest->name) {
                             case 'Gall Midge':
-                                $pestIcon = 'fa-disease';
-                                $pestColor = 'bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400';
+                                $pestIcon = 'bug';
+                                $pestColor = 'bg-info-light text-info';
                                 break;
                             case 'Leaffolder':
-                                $pestIcon = 'fa-leaf';
-                                $pestColor = 'bg-teal-100 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400';
+                                $pestIcon = 'sprout';
+                                $pestColor = 'bg-primary-light text-primary';
                                 break;
                             case 'Yellow Stem Borer':
-                                $pestIcon = 'fa-spider';
-                                $pestColor = 'bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-400';
+                                $pestIcon = 'sprout';
+                                $pestColor = 'bg-warning-light text-warning';
                                 break;
                             case 'BPH+WBPH':
-                                $pestIcon = 'fa-bacterium';
-                                $pestColor = 'bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400';
+                                $pestIcon = 'bug';
+                                $pestColor = 'bg-info-light text-info';
                                 break;
                             case 'Paddy Bug':
-                                $pestIcon = 'fa-bug';
-                                $pestColor = 'bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400';
+                                $pestIcon = 'bug';
+                                $pestColor = 'bg-danger-light text-danger';
                                 break;
                             case 'Black Bug':
-                                $pestIcon = 'fa-shield-virus';
-                                $pestColor = 'bg-stone-200 dark:bg-stone-600/20 text-stone-700 dark:text-stone-300';
+                                $pestIcon = 'shield-alert';
+                                $pestColor = 'bg-subtle text-ink';
                                 break;
                         }
                     @endphp
                     <div class="mb-4 group">
-                        <h2 class="flex items-center justify-between p-4 text-lg font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer toggleButton hover:border-primary dark:hover:border-primary hover:shadow-md transition-all">
+                        <h2 class="flex items-center justify-between p-4 text-base font-semibold text-ink bg-surface border border-line rounded-ds-lg cursor-pointer toggleButton hover:border-primary shadow-ds-xs transition-all">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-lg {{ $pestColor }} flex items-center justify-center">
-                                    <i class="fas {{ $pestIcon }}"></i>
+                                <div class="w-8 h-8 rounded-ds-md {{ $pestColor }} flex items-center justify-center">
+                                    <x-icon :name="$pestIcon" size="sm" />
                                 </div>
                                 <span>{{ $pest->name }}</span>
                             </div>
-                            <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300 toggleIcon"></i>
+                            <x-icon name="chevron-down" size="sm" class="text-slate-400 transition-transform duration-300 toggleIcon" />
                         </h2>
-                        <div class="hidden p-5 mt-2 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 rounded-xl toggleDiv shadow-inner">
+                        <div class="hidden p-5 mt-2 border border-line bg-subtle rounded-xl toggleDiv shadow-inner">
                             <input type="text" hidden name="{{ $pest->name }}" value="{{ $pest->name }}">
                             <div class="mb-4">
                                 @switch($pest->name)
                                     @case('Gall Midge')
-                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-red-700 dark:text-red-400">
-                                            <i class="fas fa-info-circle"></i> No of silver shoots
+                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-danger">
+                                            <x-icon name="info" size="sm" /> No of silver shoots
                                         </div>
                                     @break
 
                                     @case('Leaffolder')
-                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-red-700 dark:text-red-400">
-                                            <i class="fas fa-info-circle"></i> No of damaged tillers
+                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-danger">
+                                            <x-icon name="info" size="sm" /> No of damaged tillers
                                         </div>
                                     @break
 
                                     @case('Yellow Stem Borer')
-                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-red-700 dark:text-red-400">
-                                            <i class="fas fa-info-circle"></i> No of dead hearts + white heads
+                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-danger">
+                                            <x-icon name="info" size="sm" /> No of dead hearts + white heads
                                         </div>
                                     @break
 
                                     @case('BPH+WBPH')
-                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-red-700 dark:text-red-400">
-                                            <i class="fas fa-info-circle"></i> No of adults and nymphs
+                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-danger">
+                                            <x-icon name="info" size="sm" /> No of adults and nymphs
                                         </div>
                                     @break
 
                                     @case('Paddy Bug')
-                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-red-700 dark:text-red-400">
-                                            <i class="fas fa-info-circle"></i> No of adults and nymphs
+                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-100 dark:bg-red-500/10 text-sm font-semibold text-danger">
+                                            <x-icon name="info" size="sm" /> No of adults and nymphs
                                         </div>
                                     @break
 
@@ -224,15 +224,15 @@
 
             <div class="col-span-2 mt-6">
                 <div class="mb-4 group">
-                    <h2 class="flex items-center justify-between p-4 text-lg font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-t-xl transition-all">
+                    <h2 class="flex items-center justify-between p-4 text-lg font-bold text-ink bg-surface border border-line rounded-t-xl transition-all">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                                <i class="fas fa-clipboard-list"></i>
+                            <div class="w-8 h-8 rounded-lg bg-primary-light text-primary flex items-center justify-center">
+                                <x-icon name="clipboard-list" size="sm" />
                             </div>
                             <span>Other Information within the AI Range</span>
                         </div>
                     </h2>
-                    <div class="p-5 border border-t-0 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 rounded-b-xl shadow-inner">
+                    <div class="p-5 border border-t-0 border-line bg-subtle rounded-b-xl shadow-inner">
                         <x-form.textarea name="otherinfo" label="none" rows="4"
                             placeholder="Example: Any insects damage (% damage or extent), Any disease, Any weeds">{{ old('otherinfo') }}</x-form.textarea>
                     </div>

@@ -22,7 +22,7 @@
                 @foreach ($searchResults as $result)
                     <li class="p-1">
                         <a href="{{ $result['route'] }}"
-                            class="flex items-center px-4 py-4 transition duration-150 ease-in-out hover:bg-slate-100 dark:hover:bg-slate-700">{{ $result['section'] }}:
+                            class="flex items-center px-4 py-4 transition duration-150 ease-in-out hover:bg-subtle">{{ $result['section'] }}:
                             {{ $result['label'] }}</a>
                     </li>
                 @endforeach

@@ -1,17 +1,22 @@
-@props(['title'])
+@props(['title' => null, 'icon' => null])
 
-<div
-    class="rounded-xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900">
-
-    @if (isset($title))
-        <div class="mb-4 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <h2 class="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                {{ $title }}
-            </h2>
+<div {{ $attributes->merge(['class' => 'rounded-ds-lg border border-line bg-surface p-6 shadow-ds-xs transition-colors duration-200']) }}>
+    @if ($title)
+        <div class="mb-4 pb-3 border-b border-line flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                @if ($icon)
+                    <div class="w-8 h-8 rounded-ds-md bg-primary-light text-primary flex items-center justify-center shrink-0">
+                        <x-icon :name="$icon" size="sm" />
+                    </div>
+                @endif
+                <h2 class="text-base font-semibold tracking-tight text-ink truncate">
+                    {{ $title }}
+                </h2>
+            </div>
         </div>
     @endif
 
-    <div class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    <div class="space-y-4 text-sm leading-relaxed text-ink-secondary">
         {{ $slot }}
     </div>
 </div>

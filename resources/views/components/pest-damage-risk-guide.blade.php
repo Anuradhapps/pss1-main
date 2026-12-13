@@ -1,14 +1,14 @@
- <div class="my-2 bg-indigo-50/50 rounded-xl border border-indigo-200 overflow-hidden">
+ <div class="my-2 bg-primary-light rounded-xl border border-primary/30 overflow-hidden">
      <div class="flex items-center justify-between px-4 py-1 cursor-pointer" onclick="toggleRiskGuide()">
-         <h3 class="text-sm font-semibold text-indigo-800 flex items-center">
+         <h3 class="text-sm font-semibold text-primary flex items-center">
              <svg xmlns="http://www.w3.org/2000/svg"
-                 class="h-5 w-5 mr-2 text-indigo-600 transition-transform duration-200" id="riskGuideIcon" fill="none"
+                 class="h-5 w-5 mr-2 text-primary transition-transform duration-200" id="riskGuideIcon" fill="none"
                  viewBox="0 0 24 24" stroke="currentColor">
                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
              </svg>
              Pest Damage Risk Level Guide
          </h3>
-         <span class="text-xs font-medium text-indigo-600 bg-indigo-100 px-2 py-1 rounded-full">Click to
+         <span class="text-xs font-medium text-primary bg-primary-light px-2 py-1 rounded-full">Click to
              expand</span>
      </div>
 
